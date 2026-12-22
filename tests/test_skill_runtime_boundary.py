@@ -64,7 +64,7 @@ def test_default_filesystem_blocks_development_assets_and_retired_entries() -> N
     assert settings.fs_root == Path("skills")
     assert settings.skills_dir == Path("/")
     for path in (
-        "/AGENTS.md", "/docs/design/agent-design.md", "/evals/home-energy-plant/README.md",
+        "/AGENTS.md", "/docs/media/energy-flow.gif", "/evals/home-energy-plant/README.md",
         "/home-energy-plant/CHANGELOG.md", "/home-energy-plant/SKILL.md",
         "/home-energy-plant/assets/intent-schema.json",
         "/home-energy-plant/references/runtime/goal-understanding.md",
@@ -73,9 +73,9 @@ def test_default_filesystem_blocks_development_assets_and_retired_entries() -> N
         "/home-energy-plant/playbooks/ess-not-charging.md",
     ):
         assert backend.read(path).error is not None, path
-    assert backend.read("/../docs/design/agent-design.md").error is not None
+    assert backend.read("/../docs/media/energy-flow.gif").error is not None
     with pytest.raises(ValueError, match="(Path traversal|Invalid path)"):
-        backend.read("/shared/../docs/design/agent-design.md")
+        backend.read("/shared/../docs/media/energy-flow.gif")
     assert not (ROOT / "skills/home-energy-plant").exists()
     assert backend.read("/home-energy-plant/references/knowledge/home-energy-system.md").error
     shared = backend.read("/shared/home-energy/references/knowledge/home-energy-system.md")

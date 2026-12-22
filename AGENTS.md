@@ -12,20 +12,13 @@ below.
 
 Read only the context needed for the change:
 
-1. `docs/design/project-context-index.md` — current repositories, assets,
-   versions, compatibility, and validation entry points.
-2. `docs/architecture/system-architecture.md` — system components, trust
-   boundaries, ownership, and data flow.
-3. `docs/design/agent-design.md` — Agent context, planning, Skill, Prompt,
-   tool-use, evidence, and response design.
-4. `docs/requirements/home-energy-agent-prd.md` — product goals, supported
-   user outcomes, scope, and acceptance requirements.
-5. `agents/home-energy-agent/system-prompt.md` — versioned base System Prompt
+1. `README.md` and `CONTRIBUTING.md` — setup and validation.
+2. `agents/home-energy-agent/system-prompt.md` — versioned base System Prompt
    used at runtime.
-6. `agents/home-energy-agent/knowledge-index.md` — resident reference index;
+3. `agents/home-energy-agent/knowledge-index.md` — resident reference index;
    `skills/home-energy-analysis/SKILL.md` and
    `skills/home-energy-advice/SKILL.md` — on-demand task methods.
-7. `shared/home-energy/assets/tool-schemas.json` — normative
+4. `shared/home-energy/assets/tool-schemas.json` — normative
    Agent-facing Plant Tool contract.
 
 
@@ -127,29 +120,14 @@ Agent static and deterministic suite:
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -q
 ```
 
-Use the cross-repository commands and pinned compatibility information in
-`docs/design/project-context-index.md` when a change touches Tool execution,
-fixtures, contract synchronization, or real MCP acceptance. Do not run an LLM
-evaluation unless the task explicitly requires it.
+Verify contract compatibility with the relevant consumers when changing tools.
+Do not run an LLM evaluation unless explicitly requested.
 
 ## Documentation synchronization
 
-Update documentation by ownership, not by proximity:
-
-| Change | Required update |
-|---|---|
-| Product goal, supported user outcome, scope, or acceptance requirement | `docs/requirements/home-energy-agent-prd.md` |
-| Component ownership, trust boundary, or system data flow | `docs/architecture/system-architecture.md` |
-| Agent context, planning, Prompt/Skill/tool interaction, evidence, or response behavior | `docs/design/agent-design.md` |
-| Repository, authoritative asset, compatibility version, or entry point | `docs/design/project-context-index.md` |
-| Runtime System Prompt | Prompt file and `agents/home-energy-agent/CHANGELOG.md` |
-| Runtime Skill/shared knowledge | Skill file/reference and its changelog under `docs/skill-governance/` |
-| Tool schema or semantics | Normative contract, focused Tool design, consumer synchronization, and drift tests |
-| Durable architecture decision with meaningful alternatives | An ADR linked from the owning architecture or design document |
-
-A change is not complete when its current authoritative document contradicts
-the implementation. Historical records are not rewritten to look current; move
-them to the archive and link their replacement.
+Update README.md for setup or public behavior changes and CONTRIBUTING.md for
+validation changes. Keep the System Prompt changelog and Skill versions current.
+Synchronize tool contracts and run consumer drift tests for schema changes.
 
 ## Preserved local state
 

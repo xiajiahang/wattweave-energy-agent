@@ -2,7 +2,7 @@
 
 第一版实现统一的 Case → Run → Outcome → Grading → Report。支持单轮、多轮、正常结束快照续测及逐项 A/B 回归；旧 `evaluation.pipeline` 和历史数据保持独立。实施顺序见实施文档（未随本版提供），验收步骤见工程验收清单（未随本版提供）。
 
-本地界面支持批次、对话/工具/Judge 证据浏览、核心标准编辑和逐项人工裁决，启动与额外审核协议见 [Eval Workbench](../../../docs/design/eval-workbench.md)。Workbench 复用本 Suite 的校验和裁决；普通浏览、保存标准与人工评审不调用模型，Suite 文件与自动门禁保持原权威。
+本地界面支持批次、对话/工具/Judge 证据浏览、核心标准编辑和逐项人工裁决。Workbench 复用本 Suite 的校验和裁决；普通浏览、保存标准与人工评审不调用模型，Suite 文件与自动门禁保持原权威。
 
 ## 快速验收
 

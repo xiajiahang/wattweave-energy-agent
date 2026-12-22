@@ -1,29 +1,15 @@
 # WattWeave Energy Agent
 
-WattWeave 是基于 Deep Agents 的家庭能源对话助手，面向已经登录并绑定当前家庭 Plant 的终端用户。它能解释家庭用电和光伏发电情况，分析能量流向与费用变化，并结合五类确定性诊断给出建议。当前开源版提供七个只读 Plant 工具，可以查询电站配置，尚未开放配置写入。
+WattWeave 是基于 Deep Agents 的家庭能源对话助手，面向已经登录并绑定当前家庭 Plant 的终端用户。它使用全局执行约束、按需知识、分析/建议专项 Skill 和七个只读 Plant Tool，支持家庭能源知识、状态、能流、统计、分析、建议和五类确定性诊断。
 
 > [!IMPORTANT]
 > 当前项目处于开发与评估阶段。已实现 CLI/Python Agent、LIVE_MCP Adapter、确定性 Fixture Tool 链路及模拟 App 的 HTTP/SSE 聊天入口；真实用户身份授权与 IoT 云数据接入尚未完成。
 
 ## 项目展示
 
-### 家庭能源流向
+![家庭能源流向](docs/media/energy-flow.gif)
 
-白天，光伏发出的电去了哪里？入夜后，谁在给家庭供电？下面的模拟动画依次展示光伏供电、夜间电池放电和电网充电。
-
-[![光伏、电池、电网与家庭负载之间的能量流向](docs/media/energy-flow.gif)](https://xiajiahang-site.vercel.app/demos/home-energy/index.html)
-
-[切换场景查看交互演示](https://xiajiahang-site.vercel.app/demos/home-energy/index.html) · 房屋由 AI 生成，动画改编自 [Node-RED Energy Overview](https://github.com/pakerfeldt/node-red-dashboard-2-energy-overview)（[Apache-2.0](LICENSE)）。
-
-### 对话中的 UI 组件
-
-用户问“昨天电池电量怎么变化？”，助手用折线图展示充放电过程。追问“上周买电比前一周省钱吗？”，助手用分组柱状图逐日对比购电费用。悬停在图表上可以查看具体数值。
-
-<p align="center">
-  <a href="https://xiajiahang-site.vercel.app/demos/ui-tools/interaction.mp4"><img src="docs/media/interaction.gif" width="380" alt="聊天中生成电池电量折线图和两周购电费用对比柱状图"></a>
-</p>
-
-[播放完整视频（30 秒）](https://xiajiahang-site.vercel.app/demos/ui-tools/interaction.mp4) · [下载 MP4](docs/media/interaction.mp4) · [阅读项目设计文章](https://xiajiahang-site.vercel.app/projects/home-energy-agent/)
+[<img src="docs/media/interaction.gif" width="380" alt="UI 组件演示">](docs/media/interaction.mp4)
 
 ## 一条命令启动聊天
 
@@ -35,7 +21,7 @@ docker compose up -d --build --wait
 
 打开 [WattWeave](http://127.0.0.1:8080/)。默认 `mock` 返回固定答案，无需密钥。要体验真实 Agent，请在本地 `.env` 设置 `WATTWEAVE_MODE=demo`、`MODEL_NAME`、`OPENAI_BASE_URL` 和 `LLM_API_KEY`，再执行 `docker compose up -d --wait`。停止服务使用 `docker compose down`。
 
-**[独立 Demo 指南](docs/guides/standalone-demo.md)** 提供配置示例、可核对的问答、数据范围、费用说明及外部服务接入方法。Demo 不需要另外两个业务仓库。
+Demo 不需要另外两个业务仓库。
 
 ```mermaid
 flowchart LR
@@ -67,7 +53,7 @@ pnpm --dir frontend build
 
 ## 分发范围
 
-本项目采用 [Apache-2.0](LICENSE)，目前处于发布准备期。未附带内部设计归档、完整评测运行记录、平台注册记录或真实身份配置。评测脚本中的平台标识已替换为示例值，使用前需要自行配置。保留的评测摘要和预检样例仅供参考，不代表当前版本已通过线上评估。使用 `uv run --frozen --extra dev pytest -q -rs` 查看全部测试及跳过原因。模型观测测试的分词资源准备见[模型观测说明](docs/design/model-observability.md)。
+本项目采用 [Apache-2.0](LICENSE)，目前处于发布准备期。未附带内部设计归档、完整评测运行记录、平台注册记录或真实身份配置。评测脚本中的平台标识已替换为示例值，使用前需要自行配置。保留的评测摘要和预检样例仅供参考，不代表当前版本已通过线上评估。使用 `uv run --frozen --extra dev pytest -q -rs` 查看全部测试及跳过原因。
 
 ## 当前基线
 
@@ -78,18 +64,11 @@ pnpm --dir frontend build
 - 五类固定诊断由 Tool Service 中的确定性代码执行。
 - Agent 保持只读，不发送、排队或模拟设备控制。
 
-当前兼容版本由 [项目上下文索引](./docs/design/project-context-index.md#3-当前兼容版本)统一维护。
-
 ## 核心文档
 
 | 从这里开始 | 内容 |
 |---|---|
-| [文档导航](./docs/README.md) | 当前规格、运行与验证、历史记录及维护规则 |
-| [Project Context Index](./docs/design/project-context-index.md) | 三个仓库、权威资产、兼容版本、验证和下一评估入口 |
-| [System Architecture](./docs/architecture/system-architecture.md) | 系统组成、仓库职责、信任边界和数据流 |
-| [Agent Design](./docs/design/agent-design.md) | Agent 上下文、目标理解、规划、Skill、Tool 和回答机制 |
 | [AGENTS.md](./AGENTS.md) | Coding Agent 工作规则与文档同步要求 |
-| [PRD](./docs/requirements/home-energy-agent-prd.md) | 产品目标、用户范围和验收要求 |
 
 ## 项目结构
 
@@ -101,7 +80,6 @@ shared/home-energy/       shared references + machine contracts (not a Skill)
 src/wattweave_energy_agent/         Agent factory, context, middleware, tools, tracing
 evals/home-energy-plant/        versioned evaluation datasets and runners
 tests/                          deterministic and cross-repository tests
-docs/                           current architecture, design, requirements, history
 ```
 
 以下为外部依赖的示例目录名。本仓库不包含这些服务或其数据，接入真实数据需要自行提供符合契约的 MCP 服务。
@@ -125,7 +103,7 @@ cp .env.example .env
 
 ## 本地运行
 
-模拟 App 前端与 HTTP 服务的当前运行说明见[本地运行指南](./docs/guides/local-development.md)。外部服务模式需要 Redis 和 PostgreSQL。Mock 与 Demo 使用内存存储。额度设计见[使用限制与成本控制](./docs/design/home-energy-agent-usage-cost-control.md)。
+外部服务模式需要 Redis 和 PostgreSQL。Mock 与 Demo 使用内存存储。
 
 外部服务联调与生产使用同一 PostgreSQL 17 checkpointer。配置 `.env` 中的
 `WATTWEAVE_PG_*` 和 `WATTWEAVE_AGENT_DATABASE_URL` 后启动数据库：
@@ -162,7 +140,7 @@ CLI 交互必须显式提供可信 `conversation_id`，相同标识恢复同一�
 | `INTERCEPT_FIRST_TOOL_CALL` | 截获首次 Plant Tool 提议 |
 | `LIVE_MCP` | 通过 Adapter 执行七个 MCP Tool |
 
-这些 Mode 是运行/评估装配方式，不是用户 Intent Router。完整设计见 [Agent Design](./docs/design/agent-design.md)。
+这些 Mode 是运行/评估装配方式，不是用户 Intent Router。
 
 ## 验证
 
@@ -184,9 +162,6 @@ WATTWEAVE_PLANT_TOOL_SERVICE_ROOT=/path/to/wattweave-plant-tool-service \
   tests/test_aggregate_diagnosis_integration.py \
   tests/test_plant_mcp_integration.py
 ```
-
-完整的分仓库命令、兼容 commits 和评估入口见
-[Project Context Index](./docs/design/project-context-index.md)。
 
 ## 安全边界
 
