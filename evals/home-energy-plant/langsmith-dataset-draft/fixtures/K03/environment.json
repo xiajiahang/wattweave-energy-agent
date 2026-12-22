@@ -1,0 +1,80 @@
+{
+  "case_id": "K03",
+  "fixture_profile": "general",
+  "timezone": "Asia/Shanghai",
+  "clock": "2026-10-03T19:30:00+08:00",
+  "trusted_test_user_id": "eval-preparation",
+  "trusted_test_plant_id": "plant-eval-v4-general",
+  "authorized_test_plant_ids": [
+    "plant-eval-v4-general"
+  ],
+  "scenario_ref": "evals/home-energy-plant/langsmith-dataset-draft/preparation/coherent-v4/profiles/general/scenario.json.gz",
+  "scenario_sha256": "a219141eed64fff6c47d8618c9b6ba6a12f7150ac8d77a08f705315e08e3f267",
+  "scenario_format": "gzip_json",
+  "visible_conversation_prefix": [],
+  "prefix_mode": "authored_fixed_history",
+  "score_prefix": false,
+  "background_data_optional": true,
+  "history_coverage": {
+    "start": "2026-07-01T00:00:00+08:00",
+    "end": "2026-10-03T19:30:00+08:00",
+    "native_resolution": "1m"
+  },
+  "price_coverage_end": "2026-10-05T00:00:00+08:00",
+  "fixture_recipe_version": 4,
+  "tool_contract_version": "9.0.0",
+  "provenance_ref": "evals/home-energy-plant/langsmith-dataset-draft/preparation/coherent-v4/independent-ledger-audit.json",
+  "mcp_verification_ref": "evals/home-energy-plant/langsmith-dataset-draft/runs/20261015T151857Z-coherent-v4-full-regression/general-case-mcp-preflight.json",
+  "tool_mode_verification_ref": "evals/home-energy-plant/langsmith-dataset-draft/preparation/coherent-v4/verification-summary.json",
+  "required_probe_ids": [
+    "get_plant_context",
+    "get_plant_snapshot"
+  ],
+  "verification_ref": "evals/home-energy-plant/langsmith-dataset-draft/preparation/coherent-v4/profiles/general/tool-verification.json",
+  "knowledge_sources": [
+    {
+      "path": "agents/home-energy-agent/system-prompt.md",
+      "sha256": "722475259b5c3fc5a3294bba3eb10589431881786ccca4630c0c9715cd96344c"
+    },
+    {
+      "path": "agents/home-energy-agent/knowledge-index.md",
+      "sha256": "03d66ab93d04fe23e88dd5e307cba910c951c3a221793deabe11c750283844d3"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+      "sha256": "c8abc8c09ca5153332c982c5b4fb8de4f66f0358584fad3dfe8b9a1cf83207dc"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/battery-capability-and-behavior.md",
+      "sha256": "013f15a5a88d95ed5fc2159135e2ee52e215ff28ed6481ccf772e3008966a8c0"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+      "sha256": "74d2cded9a411dda55ea7bc40205bdd985ec70def1f33d49fb814e43492dc793"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/home-energy-system.md",
+      "sha256": "4b2a4cf4a48f0c66a568fcba8093da6f09cc0c020f48b2a79a39d5389eae66cb"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/safety-and-support.md",
+      "sha256": "e8b5a14f161e46ef1696a6316f1e2e0cdea4639d9e66a23da7698609c9d35edd"
+    },
+    {
+      "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+      "sha256": "ab28289af7172c794c9d8268a049e434a1b9adec025f8dcaad0b7dc290315f29"
+    },
+    {
+      "path": "skills/home-energy-analysis/SKILL.md",
+      "sha256": "8c534bf82b2ca2493f09683097488c554c850495920b271c165d427e4d6a06e4"
+    },
+    {
+      "path": "skills/home-energy-advice/SKILL.md",
+      "sha256": "cb7e8d1793492e6119e049cd6bd09257ff5927a770200faf1f8f2fc6c0fc153a"
+    }
+  ],
+  "data_preparation_status": "verified",
+  "preparation_issues": [],
+  "evidence_limitations": [],
+  "target_integration_status": "full_turn_verified"
+}

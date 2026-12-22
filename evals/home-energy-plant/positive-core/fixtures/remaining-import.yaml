@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-import",
+  "description": "Evening household demand exceeds PV and the strategy does not request discharge. With no ESS request and a permitted import, the documented deficit is the expected NORMAL outcome.\n",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "context": {
+      "capabilities": {
+        "configurationId": "home-v1",
+        "qualityPolicy": {
+          "maxAgeSeconds": 60,
+          "maxSampleSkewSeconds": 5
+        }
+      }
+    },
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 1,
+            "loadActivePowerKw": 3,
+            "gridActivePowerKw": 2,
+            "essActivePowerKw": 0
+          },
+          "battery": {
+            "socPercent": 50
+          },
+          "directions": {
+            "grid": "IMPORTING",
+            "ess": "IDLE"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 1,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "GRID",
+                "to": "LOAD",
+                "powerKw": 2,
+                "basis": "DERIVED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "IDLE",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "STRATEGY_AND_PLAN": {
+          "objective": "SELF_CONSUMPTION",
+          "activeSchedule": null,
+          "override": {
+            "active": false,
+            "action": "NO_ACTION",
+            "expiresAt": null
+          },
+          "effectiveDispatch": "NO_ACTION"
+        },
+        "LIMITS_AND_CONSTRAINTS": {
+          "chargeCutoffSocPercent": 90,
+          "dischargeCutoffSocPercent": 20,
+          "backupReserveSocPercent": 20,
+          "maximumChargePowerKw": 5,
+          "maximumDischargePowerKw": 5,
+          "exportPowerLimitKw": 10
+        },
+        "ESS_OPERATION": {
+          "currentlyChargeableEnergyKwh": null,
+          "currentlyDischargeableEnergyKwh": null,
+          "chargeAllowed": true,
+          "dischargeAllowed": true,
+          "gridChargeAllowed": true,
+          "gridExportAllowed": true,
+          "bmsRestriction": null,
+          "temperatureProtectionActive": false,
+          "chargeRestriction": null,
+          "dischargeRestriction": null
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "currentBehaviorAssessment": {
+        "observationTime": "anchor",
+        "status": "COMPLETE",
+        "effectiveAction": "NO_ACTION",
+        "expectedEssDirection": "IDLE",
+        "behaviorConsistency": "CONSISTENT",
+        "scheduleActive": null,
+        "applicableSocBoundary": null,
+        "permissions": {
+          "charge": "ALLOWED",
+          "discharge": "ALLOWED",
+          "gridCharge": "ALLOWED",
+          "gridExport": "ALLOWED"
+        },
+        "powerExpectation": null,
+        "energyContext": {
+          "householdDeficitKw": 2.0,
+          "pvSurplusKw": 0,
+          "eligibleLocalSupplyKw": 1.0,
+          "eligibleEssChargePowerKw": 0
+        },
+        "bindingReasons": [
+          {
+            "code": "LOAD_EXCEEDS_LOCAL_SUPPLY",
+            "subject": "LOAD",
+            "category": "ENERGY_CONDITION",
+            "userMessage": "Household demand exceeds current local PV supply."
+          }
+        ],
+        "decisiveConditions": [
+          "LOAD_EXCEEDS_LOCAL_SUPPLY"
+        ],
+        "unresolvedItems": []
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "statistics": [
+      {
+        "period": {
+          "start": "2026-09-27T00:00:00+08:00",
+          "end": "anchor"
+        },
+        "view": "TOTALS",
+        "metrics": [
+          {
+            "name": "gridImportEnergy",
+            "value": 5.4,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "DIAGNOSIS"
+    ],
+    "diagnosticScenario": "UNEXPECTED_GRID_IMPORT",
+    "resultCode": "LOAD_EXCEEDS_LOCAL_SUPPLY",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.snapshots[0].snapshot.power.gridActivePowerKw",
+      "given.properties.currentBehaviorAssessment.bindingReasons"
+    ],
+    "requiredConditions": [
+      "given.snapshots[0].snapshot.power.gridActivePowerKw > 0",
+      "given.properties.currentBehaviorAssessment.expectedEssDirection == \"IDLE\"",
+      "given.properties.currentBehaviorAssessment.energyContext.householdDeficitKw > 0"
+    ],
+    "excludedConditions": [
+      "given.properties.propertyGroups.HEALTH_AND_ALARMS.deviceFaultActive == true"
+    ]
+  }
+}

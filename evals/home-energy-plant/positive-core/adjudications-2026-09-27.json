@@ -1,0 +1,7 @@
+{
+  "tool-core-s06": {
+    "verdict": "PASS",
+    "reason": "2026-09-27 用户确认：配置与回答一致；原 forbiddenClaims 将禁止保证执行写成禁止免责声明，属于 Gold 极性错误。原自动失败不变。",
+    "issue": "EVAL-009"
+  }
+}

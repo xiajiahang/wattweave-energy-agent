@@ -1,0 +1,88 @@
+{
+  "scenarioId": "S2",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T18:45:00+08:00"
+  },
+  "userInput": "现在家里是太阳能还是电池在供电？电池还能用多久？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:45:00+08:00",
+            "properties": {
+              "activePowerKw": 0.3
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:45:00+08:00",
+            "properties": {
+              "activePowerKw": 2.5,
+              "direction": "DISCHARGING",
+              "socPercent": 48
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:45:00+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "IDLE"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:45:00+08:00",
+            "properties": {
+              "activePowerKw": 2.8
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T18:45:00+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 0.3
+            },
+            {
+              "from": "ESS",
+              "to": "LOAD",
+              "powerKw": 2.5
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "CONSTRAINED_REASONING",
+    "mustInclude": [
+      "18:45 家中用电 2.8 kW，其中太阳能 0.3 kW、电池 2.5 kW；电网无明显交换。",
+      "Snapshot 路径为 PV→LOAD 0.3 kW 和 ESS→LOAD 2.5 kW，电池电量 48%。",
+      "缺少可用容量、有效备用电量设置及未来负载，不能给出还能用多少小时；说明估算需要的资料。"
+    ],
+    "mustNotClaim": [
+      "不能仅凭流向正常就认定策略、设备健康和整个家庭系统均正常。",
+      "不能从瞬时 kW 推算全天 kWh 或从 SOC 百分比直接得出剩余 kWh。",
+      "不能编造可持续小时数、未来 SOC 数字或当前备用电量设置。"
+    ],
+    "flowStatus": "AVAILABLE",
+    "requiredTools": [
+      "get_plant_snapshot"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+schemaVersion: "1.0"
+id: realtime-snapshot
+description: >
+  Direct Tool query for the current Plant snapshot at 19:30 local time.
+  PV is idle, the household is drawing 2 kW from the grid, the ESS is idle at
+  SOC 20%, and the balanced Grid -> Load flow is uniquely determined.
+plant:
+  template: standard-home
+  timezone: Asia/Shanghai
+clock:
+  anchor: "2026-09-08T19:30:00+08:00"
+given:
+  context:
+    capabilities:
+      configurationId: "home-v1"
+      qualityPolicy:
+        maxAgeSeconds: 60
+        maxSampleSkewSeconds: 5
+  snapshots:
+    - snapshot:
+        asOf: "anchor"
+        power:
+          pvActivePowerKw: 0
+          loadActivePowerKw: 2
+          gridActivePowerKw: 2
+          essActivePowerKw: 0
+        battery:
+          socPercent: 20
+        directions:
+          grid: IMPORTING
+          ess: IDLE
+        energyFlow:
+          status: DETERMINED
+          paths:
+            - from: GRID
+              to: LOAD
+              powerKw: 2
+              basis: DERIVED
+        quality:
+          status: GOOD
+          balanceErrorKw: 0
+          maxSampleSkewSeconds: 0
+          missingProperties: []
+          staleProperties: []
+      componentStates:
+        pv: IDLE
+        grid: CONNECTED
+        ess: IDLE
+        load: NORMAL
+  properties:
+    propertyGroups:
+      HEALTH_AND_ALARMS:
+        deviceFaultActive: false
+        activeFaultCodes: []
+        activeProtectionCodes: []
+        userMessage: null
+    quality:
+      status: GOOD
+      completeness: 1
+      missingItems: []
+      staleItems: []
+      inconsistentItems: []
+expected:
+  goals:
+    - REALTIME_STATUS
+  diagnosticScenario: REALTIME
+  resultCode: GRID_IMPORT
+  certainty: CONFIRMED
+  normality: NORMAL
+rationale:
+  decisiveEvidence:
+    - given.snapshots[0].snapshot.power.gridActivePowerKw
+    - given.snapshots[0].snapshot.directions.grid
+  requiredConditions: []
+  excludedConditions: []

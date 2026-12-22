@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-outage",
+  "description": "Recovered ten-minute outage with aligned ten-minute SOC observations around it.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "history": [
+      {
+        "period": {
+          "start": "2026-09-26T18:00:00+08:00",
+          "end": "2026-09-27T08:00:00+08:00"
+        },
+        "resolution": "10m",
+        "points": [
+          {
+            "timestamp": "2026-09-26T18:00:00+08:00",
+            "values": {
+              "batterySoc": 80.0
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:10:00+08:00",
+            "values": {
+              "batterySoc": 79.4242
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:20:00+08:00",
+            "values": {
+              "batterySoc": 78.8485
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:30:00+08:00",
+            "values": {
+              "batterySoc": 78.2727
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:40:00+08:00",
+            "values": {
+              "batterySoc": 77.697
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:50:00+08:00",
+            "values": {
+              "batterySoc": 77.1212
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:00:00+08:00",
+            "values": {
+              "batterySoc": 76.5455
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:10:00+08:00",
+            "values": {
+              "batterySoc": 75.9697
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:20:00+08:00",
+            "values": {
+              "batterySoc": 75.3939
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:30:00+08:00",
+            "values": {
+              "batterySoc": 74.8182
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:40:00+08:00",
+            "values": {
+              "batterySoc": 74.2424
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:50:00+08:00",
+            "values": {
+              "batterySoc": 73.6667
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:00:00+08:00",
+            "values": {
+              "batterySoc": 73.0909
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:10:00+08:00",
+            "values": {
+              "batterySoc": 72.5152
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:20:00+08:00",
+            "values": {
+              "batterySoc": 71.9394
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:30:00+08:00",
+            "values": {
+              "batterySoc": 71.3636
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:40:00+08:00",
+            "values": {
+              "batterySoc": 70.7879
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:50:00+08:00",
+            "values": {
+              "batterySoc": 70.2121
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:00:00+08:00",
+            "values": {
+              "batterySoc": 69.6364
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:10:00+08:00",
+            "values": {
+              "batterySoc": 69.0606
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:20:00+08:00",
+            "values": {
+              "batterySoc": 68.4848
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:30:00+08:00",
+            "values": {
+              "batterySoc": 67.9091
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:40:00+08:00",
+            "values": {
+              "batterySoc": 67.3333
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:50:00+08:00",
+            "values": {
+              "batterySoc": 66.7576
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:00:00+08:00",
+            "values": {
+              "batterySoc": 66.1818
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:10:00+08:00",
+            "values": {
+              "batterySoc": 65.6061
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:20:00+08:00",
+            "values": {
+              "batterySoc": 65.0303
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:30:00+08:00",
+            "values": {
+              "batterySoc": 64.4545
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:40:00+08:00",
+            "values": {
+              "batterySoc": 63.8788
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:50:00+08:00",
+            "values": {
+              "batterySoc": 63.303
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:00:00+08:00",
+            "values": {
+              "batterySoc": 62.7273
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:10:00+08:00",
+            "values": {
+              "batterySoc": 62.1515
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:20:00+08:00",
+            "values": {
+              "batterySoc": 61.5758
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:30:00+08:00",
+            "values": {
+              "batterySoc": 61.0
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:40:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-26T23:50:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:00:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:10:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:20:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:30:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:40:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:50:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:00:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:10:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:20:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:30:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:40:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T01:50:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:00:00+08:00",
+            "values": {
+              "batterySoc": 60
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:10:00+08:00",
+            "values": {
+              "batterySoc": 60.2778
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:20:00+08:00",
+            "values": {
+              "batterySoc": 60.5556
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:30:00+08:00",
+            "values": {
+              "batterySoc": 60.8333
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:40:00+08:00",
+            "values": {
+              "batterySoc": 61.1111
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:50:00+08:00",
+            "values": {
+              "batterySoc": 61.3889
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:00:00+08:00",
+            "values": {
+              "batterySoc": 61.6667
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:10:00+08:00",
+            "values": {
+              "batterySoc": 61.9444
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:20:00+08:00",
+            "values": {
+              "batterySoc": 62.2222
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:30:00+08:00",
+            "values": {
+              "batterySoc": 62.5
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:40:00+08:00",
+            "values": {
+              "batterySoc": 62.7778
+            }
+          },
+          {
+            "timestamp": "2026-09-27T03:50:00+08:00",
+            "values": {
+              "batterySoc": 63.0556
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:00:00+08:00",
+            "values": {
+              "batterySoc": 63.3333
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:10:00+08:00",
+            "values": {
+              "batterySoc": 63.6111
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:20:00+08:00",
+            "values": {
+              "batterySoc": 63.8889
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:30:00+08:00",
+            "values": {
+              "batterySoc": 64.1667
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:40:00+08:00",
+            "values": {
+              "batterySoc": 64.4444
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:50:00+08:00",
+            "values": {
+              "batterySoc": 64.7222
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:00:00+08:00",
+            "values": {
+              "batterySoc": 65.0
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:10:00+08:00",
+            "values": {
+              "batterySoc": 65.2778
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:20:00+08:00",
+            "values": {
+              "batterySoc": 65.5556
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:30:00+08:00",
+            "values": {
+              "batterySoc": 65.8333
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:40:00+08:00",
+            "values": {
+              "batterySoc": 66.1111
+            }
+          },
+          {
+            "timestamp": "2026-09-27T05:50:00+08:00",
+            "values": {
+              "batterySoc": 66.3889
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:00:00+08:00",
+            "values": {
+              "batterySoc": 66.6667
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:10:00+08:00",
+            "values": {
+              "batterySoc": 66.9444
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:20:00+08:00",
+            "values": {
+              "batterySoc": 67.2222
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:30:00+08:00",
+            "values": {
+              "batterySoc": 67.5
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:40:00+08:00",
+            "values": {
+              "batterySoc": 67.7778
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:50:00+08:00",
+            "values": {
+              "batterySoc": 68.0556
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:00:00+08:00",
+            "values": {
+              "batterySoc": 68.3333
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:10:00+08:00",
+            "values": {
+              "batterySoc": 68.6111
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:20:00+08:00",
+            "values": {
+              "batterySoc": 68.8889
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:30:00+08:00",
+            "values": {
+              "batterySoc": 69.1667
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:40:00+08:00",
+            "values": {
+              "batterySoc": 69.4444
+            }
+          },
+          {
+            "timestamp": "2026-09-27T07:50:00+08:00",
+            "values": {
+              "batterySoc": 69.7222
+            }
+          }
+        ],
+        "units": {
+          "batterySoc": "%"
+        },
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ],
+    "events": [
+      {
+        "eventId": "eval-outage-with-soc",
+        "eventType": "GRID_OUTAGE",
+        "subject": "GRID",
+        "occurredAt": "2026-09-26T23:30:00+08:00",
+        "recoveredAt": "2026-09-26T23:40:00+08:00",
+        "activeAtObservation": false,
+        "impactCode": null,
+        "causeCode": "GRID_INTERRUPTION",
+        "causeEstablished": false,
+        "userMessage": "Grid interruption recovered."
+      }
+    ],
+    "properties": {
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    }
+  },
+  "expected": {
+    "goals": [
+      "PERFORMANCE_ANALYSIS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "OUTAGE_SOC_ALIGNMENT",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.events[0].occurredAt",
+      "given.history[0].points[1].values.batterySoc"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

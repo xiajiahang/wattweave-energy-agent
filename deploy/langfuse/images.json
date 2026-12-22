@@ -1,0 +1,32 @@
+{
+  "langfuse-worker": {
+    "image": "docker.langfuse.com/langfuse/langfuse-worker@sha256:3f7571ff3a725ebdcdf4c35e06bdf8c3f8325770691c673793ad61b328265e13",
+    "architecture": "arm64",
+    "created": "2026-10-09T10:24:08.970655951Z"
+  },
+  "langfuse-web": {
+    "image": "docker.langfuse.com/langfuse/langfuse@sha256:b1948c7c0931f277975b985e30e73536b1bca5822705ddd9a89ba7c1ed79b3ee",
+    "architecture": "arm64",
+    "created": "2026-10-09T10:25:39.727616565Z"
+  },
+  "clickhouse": {
+    "image": "clickhouse/clickhouse-server@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6",
+    "architecture": "arm64",
+    "created": "2026-05-01T05:41:27.768516437Z"
+  },
+  "minio": {
+    "image": "cgr.dev/chainguard/minio@sha256:bd4e677c44a05a8a70b6eb2c47423cffe7d8c854386343942c18a307f06d9957",
+    "architecture": "arm64",
+    "created": "2025-12-09T16:15:39Z"
+  },
+  "redis": {
+    "image": "redis@sha256:d665ad9dd15a25c100b77134516d4f9f46f06884983d86456f0a9c0434f3b49f",
+    "architecture": "arm64",
+    "created": "2025-12-08T23:09:19.262703341Z"
+  },
+  "postgres": {
+    "image": "postgres@sha256:dca7512acaa113409df7e40d977d801e53c0c8088e45d4311a45b4065ccfdcd3",
+    "architecture": "arm64",
+    "created": "2025-12-08T23:06:31.755329582Z"
+  }
+}

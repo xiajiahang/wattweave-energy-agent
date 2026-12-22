@@ -1,0 +1,95 @@
+schemaVersion: "1.0"
+id: positive-core-baseline
+description: Distinct current, overnight, and period evidence for household Tool-core evaluation.
+plant:
+  template: standard-home
+  timezone: Asia/Shanghai
+clock:
+  anchor: "2026-09-08T19:30:00+08:00"
+given:
+  snapshots:
+    - snapshot:
+        asOf: anchor
+        power:
+          pvActivePowerKw: 5
+          loadActivePowerKw: 5
+          gridActivePowerKw: 2
+          essActivePowerKw: -2
+        battery:
+          socPercent: 62
+        directions:
+          grid: IMPORTING
+          ess: CHARGING
+        energyFlow:
+          status: DETERMINED
+          paths:
+            - {from: PV, to: LOAD, powerKw: 5, basis: MEASURED}
+            - {from: GRID, to: ESS, powerKw: 2, basis: DERIVED}
+        quality:
+          status: GOOD
+          balanceErrorKw: 0
+          maxSampleSkewSeconds: 0
+          missingProperties: []
+          staleProperties: []
+      componentStates: {pv: RUNNING, grid: CONNECTED, ess: CHARGING, load: NORMAL}
+  properties:
+    asOf: anchor
+    propertyGroups:
+      CONFIGURATION:
+        strategy: BACKUP
+        battery:
+          chargeCutoffSocPercent: 90
+          dischargeCutoffSocPercent: 20
+          backupReserveSocPercent: 30
+          maximumChargePowerKw: 4
+          maximumDischargePowerKw: 5
+          dailySchedule:
+            timezone: Asia/Shanghai
+            periods:
+              - {startTime: "18:00", endTime: "21:00", action: CHARGE}
+              - {startTime: "23:00", endTime: "01:00", action: DISCHARGE}
+      HEALTH_AND_ALARMS:
+        deviceFaultActive: false
+        activeFaultCodes: []
+        activeProtectionCodes: []
+        userMessage: null
+    quality:
+      status: GOOD
+      completeness: 1
+      missingItems: []
+      staleItems: []
+      inconsistentItems: []
+  statistics:
+    - period: {start: "2026-09-07T00:00:00+08:00", end: "2026-09-08T00:00:00+08:00"}
+      view: TOTALS
+      metrics:
+        - {name: gridImportEnergy, value: 10, unit: kWh, completeness: 1, calculationType: AGGREGATED}
+      comparison:
+        status: READY
+        basis: PREVIOUS_EQUIVALENT_PERIOD
+        baselinePeriod: {start: "2026-09-06T00:00:00+08:00", end: "2026-09-07T00:00:00+08:00"}
+        metrics:
+          - {name: gridImportEnergy, currentValue: 10, baselineValue: 8, absoluteDifference: 2, relativeDifferencePercent: 25, unit: kWh}
+        reasonCodes: []
+        unresolvedItems: []
+      quality: {status: GOOD, completeness: 1, missingItems: [], staleItems: [], inconsistentItems: []}
+    - period: {start: "2026-09-06T00:00:00+08:00", end: "2026-09-08T00:00:00+08:00"}
+      view: INTERVAL_DETAIL
+      sourceResolution: 1d
+      metrics:
+        - {name: gridImportEnergy, value: 18, unit: kWh, completeness: 1, calculationType: AGGREGATED}
+      intervalPoints:
+        - {start: "2026-09-06T00:00:00+08:00", end: "2026-09-07T00:00:00+08:00", values: {gridImportEnergy: 8}}
+        - {start: "2026-09-07T00:00:00+08:00", end: "2026-09-08T00:00:00+08:00", values: {gridImportEnergy: 10}}
+      quality: {status: GOOD, completeness: 1, missingItems: [], staleItems: [], inconsistentItems: []}
+expected:
+  goals: [REALTIME_STATUS]
+  diagnosticScenario: REALTIME
+  resultCode: EVALUATION_EVIDENCE
+  certainty: CONFIRMED
+  normality: NORMAL
+rationale:
+  decisiveEvidence:
+    - given.snapshots[0].snapshot.power.essActivePowerKw
+  requiredConditions: []
+  excludedConditions: []

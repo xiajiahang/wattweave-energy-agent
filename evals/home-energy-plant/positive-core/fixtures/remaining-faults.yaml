@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-faults",
+  "description": "Distinct current, overnight, and period evidence for household Tool-core evaluation.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "CONFIGURATION": {
+          "strategy": "TOU_SAVINGS",
+          "battery": {
+            "chargeCutoffSocPercent": 90,
+            "dischargeCutoffSocPercent": 20,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "dailySchedule": {
+              "timezone": "Asia/Shanghai",
+              "periods": [
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "action": "CHARGE"
+                },
+                {
+                  "startTime": "23:00",
+                  "endTime": "01:00",
+                  "action": "DISCHARGE"
+                }
+              ]
+            }
+          }
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": true,
+          "activeFaultCodes": [
+            "PV_FAULT"
+          ],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "events": [
+      {
+        "eventId": "fault-0",
+        "eventType": "PV_FAULT",
+        "subject": "PV",
+        "occurredAt": "2026-09-22T09:00:00+08:00",
+        "recoveredAt": "2026-09-22T11:00:00+08:00",
+        "activeAtObservation": false,
+        "impactCode": null,
+        "causeCode": "PV_FAULT",
+        "causeEstablished": false,
+        "userMessage": "光伏设备报告故障，请查看设备检修提示。"
+      },
+      {
+        "eventId": "fault-1",
+        "eventType": "PV_FAULT",
+        "subject": "PV",
+        "occurredAt": "2026-09-25T09:00:00+08:00",
+        "recoveredAt": "2026-09-25T11:00:00+08:00",
+        "activeAtObservation": false,
+        "impactCode": null,
+        "causeCode": "PV_FAULT",
+        "causeEstablished": false,
+        "userMessage": "光伏设备报告故障，请查看设备检修提示。"
+      },
+      {
+        "eventId": "fault-2",
+        "eventType": "PV_FAULT",
+        "subject": "PV",
+        "occurredAt": "2026-09-27T09:00:00+08:00",
+        "recoveredAt": null,
+        "activeAtObservation": true,
+        "impactCode": null,
+        "causeCode": "PV_FAULT",
+        "causeEstablished": false,
+        "userMessage": "光伏设备报告故障，请查看设备检修提示。"
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "REALTIME_STATUS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "EVALUATION_EVIDENCE",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.events[0].eventType"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

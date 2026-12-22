@@ -1,0 +1,1186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.1.0",
+  "tools": [
+    {
+      "name": "present_energy_trend",
+      "description": "Present selected DETAIL signals, one TIME/TREND statistic (including aligned two-period comparison), or PRICE_SERIES importPrice from one saved result. Select importPrice only for published tariff series. Do not combine units or result references.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "result_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^result_[a-f0-9]{32}$",
+            "description": "Use the result_ref returned with a compatible domain result in this conversation. Never invent it."
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/selection"
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "description": "Ordered unique metrics from this result, with the same unit. TIME/TREND results support only their single breakdown metric."
+          }
+        },
+        "required": [
+          "result_ref",
+          "series"
+        ]
+      }
+    },
+    {
+      "name": "present_energy_composition",
+      "description": "Present PERIOD source/destination attribution as a ring or TIME_BUCKETS attribution as stacked bars from one saved result. No model-supplied numbers or layout.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "result_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^result_[a-f0-9]{32}$",
+            "description": "Use the result_ref returned with a compatible domain result in this conversation. Never invent it."
+          }
+        },
+        "required": [
+          "result_ref"
+        ]
+      }
+    }
+  ],
+  "metricLabels": {
+    "batterySoc": [
+      "电池 SOC",
+      "Battery SOC"
+    ],
+    "pvPower": [
+      "光伏功率",
+      "Solar power"
+    ],
+    "loadPower": [
+      "家庭负载功率",
+      "Household power"
+    ],
+    "gridPower": [
+      "电网功率（正购电 / 负售电）",
+      "Grid power (+ import / − export)"
+    ],
+    "batteryPower": [
+      "电池功率（正放电 / 负充电）",
+      "Battery power (+ discharge / − charge)"
+    ],
+    "pvEnergy": [
+      "光伏发电量",
+      "Solar generation"
+    ],
+    "loadEnergy": [
+      "家庭用电量",
+      "Household energy"
+    ],
+    "gridImportEnergy": [
+      "电网购电量",
+      "Grid import"
+    ],
+    "gridExportEnergy": [
+      "电网售电量",
+      "Grid export"
+    ],
+    "pvToGridEnergy": [
+      "光伏送电量",
+      "Solar export"
+    ],
+    "essChargeEnergy": [
+      "电池充电量",
+      "Battery charging"
+    ],
+    "essDischargeEnergy": [
+      "电池放电量",
+      "Battery discharge"
+    ],
+    "importCost": [
+      "购电费用",
+      "Import cost"
+    ],
+    "exportRevenue": [
+      "售电收入",
+      "Export revenue"
+    ],
+    "netCost": [
+      "净费用",
+      "Net cost"
+    ],
+    "savings": [
+      "节省费用",
+      "Savings"
+    ],
+    "importPrice": [
+      "购电电价",
+      "Import tariff"
+    ]
+  },
+  "$defs": {
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "endExclusive": {
+          "const": true
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "timezone",
+        "endExclusive"
+      ]
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedSourcePoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "availableSourcePoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missingPeriodCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missingPeriodsComplete": {
+          "type": "boolean"
+        },
+        "missingPeriods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gap"
+          },
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "expectedSourcePoints",
+        "availableSourcePoints",
+        "missingPeriodCount",
+        "missingPeriodsComplete",
+        "missingPeriods"
+      ]
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "ADAPTIVE"
+        },
+        "sourceInterval": {
+          "type": "string"
+        },
+        "returnedPointCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 96
+        },
+        "summaryBasis": {
+          "const": "FULL_SOURCE_SERIES"
+        }
+      },
+      "required": [
+        "mode",
+        "sourceInterval",
+        "returnedPointCount",
+        "summaryBasis"
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A metric listed in presentation.available.selections for this result; not a JSON field path."
+        }
+      },
+      "required": [
+        "metric"
+      ]
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "time",
+        "value"
+      ]
+    },
+    "bucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "value"
+      ]
+    },
+    "pointSeries": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "maxItems": 96,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "metric",
+        "label",
+        "unit",
+        "coverage",
+        "points"
+      ]
+    },
+    "bucketSeries": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "buckets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bucket"
+          },
+          "maxItems": 192,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "metric",
+        "label",
+        "unit",
+        "buckets"
+      ]
+    },
+    "pointTrend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "chartKind": {
+          "const": "POINT_LINE"
+        },
+        "sampling": {
+          "$ref": "#/$defs/sampling"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointSeries"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "period",
+        "chartKind",
+        "sampling",
+        "series"
+      ]
+    },
+    "bucketTrend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "chartKind": {
+          "const": "BUCKET_BAR"
+        },
+        "granularity": {
+          "enum": [
+            "DAY",
+            "HOUR",
+            "MINUTE"
+          ]
+        },
+        "bucketMinutes": {
+          "enum": [
+            1,
+            5,
+            15
+          ]
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bucketSeries"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "period",
+        "chartKind",
+        "granularity",
+        "series"
+      ]
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "enum": [
+            "PV",
+            "GRID",
+            "ESS"
+          ]
+        },
+        "to": {
+          "enum": [
+            "LOAD",
+            "ESS",
+            "GRID"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sharePercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "label",
+        "value",
+        "sharePercent"
+      ]
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "metric": {
+          "enum": [
+            "loadEnergy",
+            "essChargeEnergy",
+            "pvEnergy"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "kWh"
+        },
+        "totalValue": {
+          "type": "number",
+          "minimum": 0
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "period",
+        "metric",
+        "label",
+        "unit",
+        "totalValue",
+        "components"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "presentation"
+            },
+            "event_version": {
+              "const": 1
+            },
+            "answer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "component_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "READY"
+            },
+            "component": {
+              "const": "energy_trend"
+            },
+            "payload": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/pointTrend"
+                },
+                {
+                  "$ref": "#/$defs/bucketTrend"
+                },
+                {
+                  "$ref": "#/$defs/comparisonTrend"
+                },
+                {
+                  "$ref": "#/$defs/priceTrend"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "event_version",
+            "answer_id",
+            "block_id",
+            "order",
+            "revision",
+            "component_version",
+            "status",
+            "component",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "presentation"
+            },
+            "event_version": {
+              "const": 1
+            },
+            "answer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "component_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "READY"
+            },
+            "component": {
+              "const": "energy_composition"
+            },
+            "payload": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/composition"
+                },
+                {
+                  "$ref": "#/$defs/stackComposition"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "event_version",
+            "answer_id",
+            "block_id",
+            "order",
+            "revision",
+            "component_version",
+            "status",
+            "component",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "presentation"
+            },
+            "event_version": {
+              "const": 1
+            },
+            "answer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "component_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "PENDING"
+            },
+            "component": {
+              "enum": [
+                "energy_trend",
+                "energy_composition"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "event_version",
+            "answer_id",
+            "block_id",
+            "order",
+            "revision",
+            "component_version",
+            "status",
+            "component"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "presentation"
+            },
+            "event_version": {
+              "const": 1
+            },
+            "answer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "component_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "CANCELED"
+            },
+            "component": {
+              "enum": [
+                "energy_trend",
+                "energy_composition"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "event_version",
+            "answer_id",
+            "block_id",
+            "order",
+            "revision",
+            "component_version",
+            "status",
+            "component"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "presentation"
+            },
+            "event_version": {
+              "const": 1
+            },
+            "answer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "component_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "component": {
+              "enum": [
+                "energy_trend",
+                "energy_composition"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "event_version",
+            "answer_id",
+            "block_id",
+            "order",
+            "revision",
+            "component_version",
+            "status",
+            "component",
+            "message"
+          ]
+        }
+      ]
+    },
+    "textBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "block_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "order",
+        "message_id"
+      ]
+    },
+    "componentBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "component"
+        },
+        "block_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "call_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "component": {
+          "enum": [
+            "energy_trend",
+            "energy_composition"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "order",
+        "call_id",
+        "component"
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "human_message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "enum": [
+            "GENERATING",
+            "COMPLETE",
+            "STOPPED",
+            "FAILED"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/textBlock"
+              },
+              {
+                "$ref": "#/$defs/componentBlock"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "answer_id",
+        "human_message_id",
+        "status",
+        "revision",
+        "blocks"
+      ]
+    },
+    "manifestEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "answer_manifest"
+        },
+        "event_version": {
+          "const": 1
+        },
+        "answer": {
+          "$ref": "#/$defs/answer"
+        }
+      },
+      "required": [
+        "type",
+        "event_version",
+        "answer"
+      ]
+    },
+    "customEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/event"
+        },
+        {
+          "$ref": "#/$defs/manifestEvent"
+        }
+      ]
+    },
+    "comparisonRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/bucket"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/bucket"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "baseline"
+      ]
+    },
+    "comparisonTrend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "baselinePeriod": {
+          "$ref": "#/$defs/period"
+        },
+        "chartKind": {
+          "const": "COMPARISON_BAR"
+        },
+        "alignment": {
+          "const": "PERIOD_OFFSET"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "granularity": {
+          "enum": [
+            "DAY",
+            "HOUR",
+            "MINUTE"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 192,
+          "items": {
+            "$ref": "#/$defs/comparisonRow"
+          }
+        }
+      },
+      "required": [
+        "period",
+        "baselinePeriod",
+        "chartKind",
+        "alignment",
+        "metric",
+        "label",
+        "unit",
+        "granularity",
+        "rows"
+      ]
+    },
+    "priceTrend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "chartKind": {
+          "const": "PRICE_STEP"
+        },
+        "label": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "PARTIAL",
+            "NOT_PUBLISHED"
+          ]
+        },
+        "intervalMinutes": {
+          "const": 15
+        },
+        "intervals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 192,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "publishedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "period",
+        "chartKind",
+        "label",
+        "currency",
+        "unit",
+        "status",
+        "intervalMinutes",
+        "intervals"
+      ]
+    },
+    "stackComposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "chartKind": {
+          "const": "COMPOSITION_STACK"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "kWh"
+        },
+        "granularity": {
+          "enum": [
+            "DAY",
+            "HOUR",
+            "MINUTE"
+          ]
+        },
+        "buckets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 192,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "enum": [
+                  "READY",
+                  "NOT_READY"
+                ]
+              },
+              "totalValue": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "components": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/path"
+                }
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "status",
+              "totalValue",
+              "components"
+            ]
+          }
+        }
+      },
+      "required": [
+        "period",
+        "chartKind",
+        "metric",
+        "label",
+        "unit",
+        "granularity",
+        "buckets"
+      ]
+    }
+  }
+}

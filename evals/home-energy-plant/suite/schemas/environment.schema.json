@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "userId": {
+      "minLength": 1,
+      "title": "Userid",
+      "type": "string"
+    },
+    "plantId": {
+      "minLength": 1,
+      "title": "Plantid",
+      "type": "string"
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string"
+    },
+    "fixtureRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fixtureref"
+    }
+  },
+  "required": [
+    "userId",
+    "plantId",
+    "timezone"
+  ],
+  "title": "Environment",
+  "type": "object"
+}

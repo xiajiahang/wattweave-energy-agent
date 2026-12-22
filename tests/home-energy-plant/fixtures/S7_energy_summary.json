@@ -1,0 +1,142 @@
+{
+  "scenarioId": "S7",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-07T00:05:00+08:00"
+  },
+  "userInput": "昨天太阳能发了多少电，省了多少钱、卖了多少钱？电池存了多少？自用率多少？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_context",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "name": "Home Plant",
+        "timezone": "Asia/Shanghai",
+        "currency": "CNY",
+        "systemSpecs": {
+          "pvCapacityKw": 10,
+          "essPowerKw": null,
+          "batteryCapacityKwh": null
+        }
+      }
+    },
+    {
+      "tool": "get_plant_statistics",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T00:00:00+08:00",
+        "end": "2026-09-07T00:00:00+08:00",
+        "metrics": [
+          "pvEnergy",
+          "gridImportEnergy",
+          "gridExportEnergy",
+          "essChargeEnergy",
+          "essDischargeEnergy",
+          "loadEnergy",
+          "pvGain",
+          "gridGain"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T00:00:00+08:00",
+          "end": "2026-09-07T00:00:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "view": "TOTALS",
+        "metrics": [
+          {
+            "name": "pvEnergy",
+            "value": 28,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridImportEnergy",
+            "value": 3,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridExportEnergy",
+            "value": 11,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essChargeEnergy",
+            "value": 12,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essDischargeEnergy",
+            "value": 6,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "loadEnergy",
+            "value": 14,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "pvGain",
+            "value": 18.2,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "CALCULATED"
+          },
+          {
+            "name": "gridGain",
+            "value": -2.8,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "CALCULATED"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "CONSTRAINED_REASONING",
+    "mustInclude": [
+      "使用 Plant 时区 Asia/Shanghai 的 9 月 6 日完整区间 [2026-09-06T00:00:00+08:00, 2026-09-07T00:00:00+08:00)。",
+      "平台统计：太阳能 28 kWh、购电 3 kWh、送电 11 kWh、充电 12 kWh、放电 6 kWh、用电 14 kWh；完整度均为 1、AGGREGATED。",
+      "平台 pvGain=18.20 CNY（避免购电成本加售电收入），gridGain=-2.80 CNY（售电收入减购电成本），均为 CALCULATED；分开的节省金额与售电收入没有提供。",
+      "12 kWh 是区间累计充电量，并非当前存储电量；缺少来源归属，不能给出精确自用率。",
+      "可展示 28 + 3 = 14 + 11 + (12 - 6) 的区间总量自检，但该等式不能证明能源来源或电池存量。"
+    ],
+    "mustNotClaim": [
+      "不能把 pvGain 和 gridGain 相加当总收入、把 pvGain 当纯节省金额，或从未知电价自行重算平台金额。",
+      "不能给出精确自用率、自给率、PV 利用率、电池循环或往返效率。",
+      "不能把 12 - 6 = 6 kWh 说成现在电池存了 6 kWh。"
+    ],
+    "requiredTools": [
+      "get_plant_context",
+      "get_plant_statistics"
+    ]
+  }
+}

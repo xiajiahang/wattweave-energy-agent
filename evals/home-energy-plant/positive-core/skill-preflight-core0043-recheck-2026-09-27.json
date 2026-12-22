@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "FIXTURE_AUDIT",
+  "evaluationDate": "2026-09-27",
+  "results": [
+    {
+      "caseId": "core-0043",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_context",
+          "arguments": {},
+          "output": {
+            "name": "Standard home",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "systemSpecs": {
+              "batteryCapacityKwh": 10,
+              "essPowerKw": 5,
+              "pvCapacityKw": 6
+            }
+          }
+        },
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 30,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "SELF_CONSUMPTION"
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 105,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 160,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 86,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-28T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 105,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 160,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 86,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "pvToGridEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvToGridEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvToGridEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvToGridEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 25.0,
+                  "sharePercent": 80.64516129032258
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 6,
+                  "sharePercent": 19.35483870967742
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T07:00:00+08:00",
+            "end": "2026-09-21T09:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "importCost"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T01:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-20T23:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "importCost",
+                "value": 1.6,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T12:00:00+08:00",
+            "end": "2026-09-21T14:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy",
+              "exportRevenue",
+              "pvToGridEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T06:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-21T04:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridExportEnergy",
+                "value": 4.5,
+                "unit": "kWh"
+              },
+              {
+                "name": "pvToGridEnergy",
+                "value": 4.5,
+                "unit": "kWh"
+              },
+              {
+                "name": "exportRevenue",
+                "value": 1.35,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T07:00:00+08:00",
+            "end": "2026-09-27T09:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T01:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-26T23:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    }
+  ]
+}

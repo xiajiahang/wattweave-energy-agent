@@ -1,0 +1,16 @@
+{
+  "status": "source_verified_and_compiled",
+  "source_profile_unchanged": true,
+  "capacity_kwh": 10.0,
+  "efficiency": 0.94,
+  "minute_points": 136530,
+  "max_balance_error_kw": 4.440892098500626e-16,
+  "idle_window_points": 180,
+  "idle_window_soc": 20.0,
+  "statistics_regenerated": true,
+  "snapshot_aligned": true,
+  "platform_dataset_modified": false,
+  "independent_soc_transitions_verified": 136529,
+  "max_soc_error_percentage_points": 9.929078004233816e-07,
+  "independent_statistics_rows_verified": 245970
+}

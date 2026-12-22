@@ -1,0 +1,9 @@
+{
+  "task_id": "U09",
+  "title": "用电建议",
+  "goal": "根据最近一个月的情况，了解怎样安排家庭用电更合适。",
+  "initial_known_information": "部分家务用电时间可以调整，但不希望增加很多操作。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "得到与家庭情况有关、能理解的安排建议。",
+  "max_user_turns": 8
+}

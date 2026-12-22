@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "canonical-plant-schema.json",
+  "title": "PlantComponentSnapshot",
+  "description": "Latest stored component points. Group times and validity apply to every property. Power is non-negative magnitude; direction is explicit. No device connectivity inference.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "powerProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"activePowerKw":{"type":["number","null"],"minimum":0}},
+      "required": ["activePowerKw"]
+    },
+    "essProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"activePowerKw":{"type":["number","null"],"minimum":0},"direction":{"type":"string","enum":["CHARGING","DISCHARGING","IDLE","UNKNOWN"]},"socPercent":{"type":["number","null"],"minimum":0,"maximum":100}},
+      "required": ["activePowerKw","direction","socPercent"]
+    },
+    "gridProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"activePowerKw":{"type":["number","null"],"minimum":0},"direction":{"type":"string","enum":["IMPORTING","EXPORTING","IDLE","UNKNOWN"]}},
+      "required": ["activePowerKw","direction"]
+    },
+    "componentMetadata": {
+      "type": "object",
+      "properties": {"dataStatus":{"type":"string","enum":["FRESH","STALE","UNAVAILABLE"]},"updatedAt":{"type":["string","null"],"format":"date-time"}},
+      "required": ["dataStatus","updatedAt"]
+    },
+    "flowEndpoint": {
+      "type": "string",
+      "enum": ["PV","GRID","LOAD","ESS"]
+    },
+    "energyFlow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"status":{"type":"string","enum":["AVAILABLE","PARTIAL","UNAVAILABLE"]},"updatedAt":{"type":["string","null"],"format":"date-time"},"paths":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"from":{"$ref":"#/$defs/flowEndpoint"},"to":{"$ref":"#/$defs/flowEndpoint"},"powerKw":{"type":"number","minimum":0}},"required":["from","to","powerKw"]}}},
+      "required": ["status","updatedAt","paths"],
+      "allOf": [{"if":{"properties":{"status":{"const":"UNAVAILABLE"}}},"then":{"properties":{"updatedAt":{"type":"null"},"paths":{"maxItems":0}}},"else":{"properties":{"updatedAt":{"type":"string","format":"date-time"}}}},{"if":{"properties":{"status":{"const":"PARTIAL"}}},"then":{"properties":{"paths":{"minItems":1}}}}]
+    },
+    "powerComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"dataStatus":{"type":"string","enum":["FRESH","STALE","UNAVAILABLE"]},"updatedAt":{"type":["string","null"],"format":"date-time"},"properties":{"$ref":"#/$defs/powerProperties"}},
+      "required": ["dataStatus","updatedAt","properties"],
+      "allOf": [{"if":{"properties":{"dataStatus":{"const":"UNAVAILABLE"}}},"then":{"properties":{"updatedAt":{"type":"null"},"properties":{"properties":{"activePowerKw":{"type":"null"}}}}},"else":{"properties":{"updatedAt":{"type":"string","format":"date-time"}}}},{"if":{"properties":{"dataStatus":{"const":"FRESH"}}},"then":{"properties":{"properties":{"properties":{"activePowerKw":{"type":"number"}}}}}}]
+    },
+    "essComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"dataStatus":{"type":"string","enum":["FRESH","STALE","UNAVAILABLE"]},"updatedAt":{"type":["string","null"],"format":"date-time"},"properties":{"$ref":"#/$defs/essProperties"}},
+      "required": ["dataStatus","updatedAt","properties"],
+      "allOf": [{"if":{"properties":{"dataStatus":{"const":"UNAVAILABLE"}}},"then":{"properties":{"updatedAt":{"type":"null"},"properties":{"properties":{"activePowerKw":{"type":"null"},"direction":{"const":"UNKNOWN"},"socPercent":{"type":"null"}}}}},"else":{"properties":{"updatedAt":{"type":"string","format":"date-time"}}}},{"if":{"properties":{"dataStatus":{"const":"FRESH"}}},"then":{"properties":{"properties":{"properties":{"activePowerKw":{"type":"number"},"socPercent":{"type":"number"}}}}}}]
+    },
+    "gridComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"dataStatus":{"type":"string","enum":["FRESH","STALE","UNAVAILABLE"]},"updatedAt":{"type":["string","null"],"format":"date-time"},"properties":{"$ref":"#/$defs/gridProperties"}},
+      "required": ["dataStatus","updatedAt","properties"],
+      "allOf": [{"if":{"properties":{"dataStatus":{"const":"UNAVAILABLE"}}},"then":{"properties":{"updatedAt":{"type":"null"},"properties":{"properties":{"activePowerKw":{"type":"null"},"direction":{"const":"UNKNOWN"}}}}},"else":{"properties":{"updatedAt":{"type":"string","format":"date-time"}}}},{"if":{"properties":{"dataStatus":{"const":"FRESH"}}},"then":{"properties":{"properties":{"properties":{"activePowerKw":{"type":"number"}}}}}}]
+    }
+  },
+  "properties": {
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"pv":{"$ref":"#/$defs/powerComponent"},"ess":{"$ref":"#/$defs/essComponent"},"grid":{"$ref":"#/$defs/gridComponent"},"load":{"$ref":"#/$defs/powerComponent"}},
+      "required": ["pv","ess","grid","load"]
+    },
+    "energyFlow": {
+      "$ref": "#/$defs/energyFlow"
+    }
+  },
+  "required": ["components","energyFlow"]
+}

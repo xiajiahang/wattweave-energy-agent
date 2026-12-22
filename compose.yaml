@@ -1,0 +1,44 @@
+services:
+  chat:
+    build: .
+    image: wattweave:local
+    ports:
+      - "127.0.0.1:${WATTWEAVE_PORT:-8080}:8080"
+    environment:
+      WATTWEAVE_MODE: ${WATTWEAVE_MODE:-mock}
+      MODEL_NAME: ${MODEL_NAME:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      WATTWEAVE_PLANT_MCP_ENDPOINT: ${WATTWEAVE_PLANT_MCP_ENDPOINT:-}
+      WATTWEAVE_AGENT_USAGE_REDIS_URL: ${WATTWEAVE_AGENT_USAGE_REDIS_URL:-}
+      WATTWEAVE_AGENT_DATABASE_URL: ${WATTWEAVE_AGENT_DATABASE_URL:-}
+      WATTWEAVE_AGENT_PLANT_REGISTRY: ${WATTWEAVE_AGENT_PLANT_REGISTRY:-[]}
+      WATTWEAVE_AGENT_DEV_AUTH_TOKEN: ${WATTWEAVE_AGENT_DEV_AUTH_TOKEN:-dev-token}
+      WATTWEAVE_AGENT_DEV_USER_ID: ${WATTWEAVE_AGENT_DEV_USER_ID:-dev-user}
+      ENABLE_TRACING: "false"
+      LANGSMITH_TRACING: "false"
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/info',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+  postgres:
+    profiles: [storage]
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${WATTWEAVE_PG_USER:-wattweave}
+      POSTGRES_PASSWORD: ${WATTWEAVE_PG_PASSWORD:-wattweave_local_only}
+      POSTGRES_DB: ${WATTWEAVE_PG_DATABASE:-wattweave_agent}
+    ports:
+      - "127.0.0.1:${WATTWEAVE_PG_PORT:-5432}:5432"
+    volumes:
+      - wattweave-agent-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  wattweave-agent-postgres:

@@ -1,0 +1,9 @@
+{
+  "task_id": "U06",
+  "title": "电池待机",
+  "goal": "弄清10月12日中午有太阳能盈余时，电池为什么没有充电。",
+  "initial_known_information": "当天中午看过App，光伏有盈余，但电池显示待机。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解原因，并知道是否需要自己处理。",
+  "max_user_turns": 8
+}

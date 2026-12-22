@@ -1,0 +1,46 @@
+{
+  "components": {
+    "pv": {
+      "dataStatus": "FRESH",
+      "updatedAt": "2026-09-08T19:30:00+08:00",
+      "properties": {
+        "activePowerKw": 0
+      }
+    },
+    "ess": {
+      "dataStatus": "FRESH",
+      "updatedAt": "2026-09-08T19:30:00+08:00",
+      "properties": {
+        "activePowerKw": 0,
+        "direction": "IDLE",
+        "socPercent": 20
+      }
+    },
+    "grid": {
+      "dataStatus": "FRESH",
+      "updatedAt": "2026-09-08T19:30:00+08:00",
+      "properties": {
+        "activePowerKw": 2,
+        "direction": "IMPORTING"
+      }
+    },
+    "load": {
+      "dataStatus": "FRESH",
+      "updatedAt": "2026-09-08T19:30:00+08:00",
+      "properties": {
+        "activePowerKw": 2
+      }
+    }
+  },
+  "energyFlow": {
+    "paths": [
+      {
+        "from": "GRID",
+        "powerKw": 2,
+        "to": "LOAD"
+      }
+    ],
+    "status": "AVAILABLE",
+    "updatedAt": "2026-09-08T19:30:00+08:00"
+  }
+}

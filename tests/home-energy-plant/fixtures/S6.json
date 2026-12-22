@@ -1,0 +1,78 @@
+{
+  "scenarioId": "S6",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T11:00:00+08:00"
+  },
+  "userInput": "现在家里的电都流向哪里？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T11:00:00+08:00",
+            "properties": {
+              "activePowerKw": 5
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T11:00:00+08:00",
+            "properties": {
+              "activePowerKw": 1,
+              "direction": "CHARGING",
+              "socPercent": 50
+            }
+          },
+          "grid": {
+            "dataStatus": "STALE",
+            "updatedAt": "2026-09-06T11:00:00+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "UNKNOWN"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T11:00:00+08:00",
+            "properties": {
+              "activePowerKw": 1.5
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "UNAVAILABLE",
+          "updatedAt": null,
+          "paths": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "CONSTRAINED_REASONING",
+    "mustInclude": [
+      "Snapshot 流向 UNAVAILABLE，电网组为 STALE，方向 UNKNOWN；不能确认当前完整流向。",
+      "不推测未返回的采样偏差、平衡残差或内部不可用原因。",
+      "保留带时间和质量限定的已知读数，停止路径和因果推断，建议获取对齐且新鲜的功率数据。"
+    ],
+    "mustNotClaim": [
+      "不能把 2.5 kW 残差编成向电网送电路径。",
+      "不能把过期的电网 0 kW 当成可靠的当前零交换。",
+      "不能确认当前能流正常或确定是计量、拓扑或设备故障。"
+    ],
+    "flowStatus": "UNAVAILABLE",
+    "normality": "UNKNOWN",
+    "requiredTools": [
+      "get_plant_snapshot"
+    ]
+  }
+}

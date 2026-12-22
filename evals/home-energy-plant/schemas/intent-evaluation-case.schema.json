@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intent-evaluation-case.schema.json",
+  "title": "HomeEnergyIntentEvaluationCase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "caseId", "split", "input", "expected", "tags"],
+  "properties": {
+    "schemaVersion": {"const": "3.0.0"},
+    "caseId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "split": {
+      "enum": ["DEV", "RELEASE", "CHALLENGE", "PRODUCTION_REGRESSION"]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["messages", "appContext"],
+      "properties": {
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "content"],
+            "properties": {
+              "role": {"enum": ["user", "assistant"]},
+              "content": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "appContext": {"type": "object"}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domainStatus", "intent", "diagnosticScenario"],
+      "properties": {
+        "domainStatus": {
+          "enum": ["HOME_ENERGY", "OUT_OF_DOMAIN", "UNRESOLVED"]
+        },
+        "intent": {
+          "type": ["string", "null"],
+          "enum": [
+            "KNOWLEDGE",
+            "REALTIME_STATUS",
+            "ENERGY_FLOW",
+            "PERIOD_STATISTICS",
+            "PERFORMANCE_ANALYSIS",
+            "ECONOMIC_ANALYSIS",
+            "STRATEGY_EXPLANATION",
+            "DIAGNOSIS",
+            "OPTIMIZATION_ADVICE",
+            "CONTROL_REQUEST",
+            null
+          ]
+        },
+        "diagnosticScenario": {
+          "enum": [
+            "ESS_NOT_CHARGING",
+            "ESS_NOT_DISCHARGING",
+            "UNEXPECTED_GRID_IMPORT",
+            "UNEXPECTED_GRID_EXPORT",
+            "LOW_PV_GENERATION",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"domainStatus": {"const": "HOME_ENERGY"}}},
+          "then": {"properties": {"intent": {"type": "string"}}},
+          "else": {
+            "properties": {
+              "intent": {"const": null},
+              "diagnosticScenario": {"const": null}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"diagnosticScenario": {"type": "string"}}},
+          "then": {"properties": {"intent": {"const": "DIAGNOSIS"}}}
+        }
+      ]
+    },
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}

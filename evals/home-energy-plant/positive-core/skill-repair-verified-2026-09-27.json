@@ -1,0 +1,3866 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "FIXTURE_AUDIT",
+  "evaluationDate": "2026-09-27",
+  "results": [
+    {
+      "caseId": "core-0035",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_context",
+          "arguments": {},
+          "output": {
+            "name": "Standard home",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "systemSpecs": {
+              "batteryCapacityKwh": 10,
+              "essPowerKw": 5,
+              "pvCapacityKw": 6
+            }
+          }
+        },
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 30,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "SELF_CONSUMPTION"
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 175,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 91,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ],
+            "comparison": {
+              "mode": "PREVIOUS_EQUIVALENT_PERIOD"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": -14,
+                  "changePercent": -11.6667,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 28,
+                  "changePercent": 16,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 42,
+                  "changePercent": 46.1538,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ],
+            "comparison": {
+              "mode": "SPECIFIED_PERIOD",
+              "start": "2026-09-07T00:00:00+08:00",
+              "end": "2026-09-14T00:00:00+08:00"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": -14,
+                  "changePercent": -11.6667,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 28,
+                  "changePercent": 16,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 42,
+                  "changePercent": 46.1538,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 31.57894736842105
+                },
+                {
+                  "startTime": "14:00",
+                  "endTime": "18:00",
+                  "value": 35,
+                  "sharePercent": 26.31578947368421
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 21,
+                  "sharePercent": 15.789473684210526
+                }
+              ],
+              "remainingSharePercent": 26.31578947368421
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 91,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 46.15384615384615
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                },
+                {
+                  "startTime": "18:00",
+                  "endTime": "20:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                }
+              ],
+              "remainingSharePercent": 23.076923076923077
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 57.0,
+                  "sharePercent": 53.77358490566038
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 28,
+                  "sharePercent": 26.41509433962264
+                },
+                {
+                  "startTime": "14:00",
+                  "endTime": "18:00",
+                  "value": 14,
+                  "sharePercent": 13.20754716981132
+                }
+              ],
+              "remainingSharePercent": 6.60377358490566
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 29.0,
+                  "sharePercent": 80.55555555555556
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 7,
+                  "sharePercent": 19.444444444444446
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T14:00:00+08:00",
+            "end": "2026-09-14T18:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T10:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T06:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 7,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T14:00:00+08:00",
+            "end": "2026-09-07T18:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-07T10:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-07T06:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 4,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T20:00:00+08:00",
+            "end": "2026-09-14T22:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T20:00:00+08:00",
+            "end": "2026-09-07T22:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-07T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-07T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "date": "2026-09-14",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-15",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-16",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-17",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-18",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-19",
+                  "value": 19
+                },
+                {
+                  "date": "2026-09-20",
+                  "value": 19
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-15T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-15T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 19,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "pvEnergy",
+              "loadEnergy"
+            ],
+            "comparison": {
+              "mode": "SPECIFIED_PERIOD",
+              "start": "2026-09-07T00:00:00+08:00",
+              "end": "2026-09-14T00:00:00+08:00"
+            },
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": -14,
+                  "changePercent": -11.6667,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 28,
+                  "changePercent": 16,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 42,
+                  "changePercent": 46.1538,
+                  "status": "READY"
+                }
+              ]
+            },
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 31.57894736842105
+                },
+                {
+                  "startTime": "14:00",
+                  "endTime": "18:00",
+                  "value": 35,
+                  "sharePercent": 26.31578947368421
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 21,
+                  "sharePercent": 15.789473684210526
+                }
+              ],
+              "remainingSharePercent": 26.31578947368421
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0036",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_context",
+          "arguments": {},
+          "output": {
+            "name": "Standard home",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "systemSpecs": {
+              "batteryCapacityKwh": 10,
+              "essPowerKw": 5,
+              "pvCapacityKw": 6
+            }
+          }
+        },
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 30,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "SELF_CONSUMPTION"
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 29.0,
+                  "sharePercent": 80.55555555555556
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 7,
+                  "sharePercent": 19.444444444444446
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 31.57894736842105
+                },
+                {
+                  "startTime": "14:00",
+                  "endTime": "18:00",
+                  "value": 35,
+                  "sharePercent": 26.31578947368421
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 21,
+                  "sharePercent": 15.789473684210526
+                }
+              ],
+              "remainingSharePercent": 26.31578947368421
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T20:00:00+08:00",
+            "end": "2026-09-14T22:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "pvEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "pvEnergy",
+              "items": [
+                {
+                  "date": "2026-09-14",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-15",
+                  "value": 15.5
+                },
+                {
+                  "date": "2026-09-16",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-17",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-18",
+                  "value": 15.5
+                },
+                {
+                  "date": "2026-09-19",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-20",
+                  "value": 15
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy",
+              "selfConsumptionRate",
+              "selfSufficiencyRate"
+            ],
+            "comparison": {
+              "mode": "PREVIOUS_EQUIVALENT_PERIOD"
+            },
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "EXTREMES",
+              "metric": "pvEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              },
+              {
+                "name": "selfConsumptionRate",
+                "value": 66.0377,
+                "unit": "%"
+              },
+              {
+                "name": "selfSufficiencyRate",
+                "value": 34.4828,
+                "unit": "%"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": -14,
+                  "changePercent": -11.6667,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 28,
+                  "changePercent": 16,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 42,
+                  "changePercent": 46.1538,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "selfConsumptionRate",
+                  "baselineValue": 70.0,
+                  "difference": -3.9623,
+                  "changePercent": -5.6604,
+                  "status": "READY"
+                },
+                {
+                  "name": "selfSufficiencyRate",
+                  "baselineValue": 48.0,
+                  "difference": -13.5172,
+                  "changePercent": -28.1608,
+                  "status": "READY"
+                }
+              ]
+            },
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "EXTREMES",
+              "metric": "pvEnergy",
+              "highest": [
+                {
+                  "date": "2026-09-15",
+                  "value": 15.5
+                },
+                {
+                  "date": "2026-09-18",
+                  "value": 15.5
+                }
+              ],
+              "lowest": [
+                {
+                  "date": "2026-09-14",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-16",
+                  "value": 15
+                },
+                {
+                  "date": "2026-09-17",
+                  "value": 15
+                }
+              ],
+              "tiesOmitted": true
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0042",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T00:00:00+08:00",
+            "end": "2026-09-28T00:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-28T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T23:00:00+08:00",
+                  "importPrice": 0.4,
+                  "start": "2026-09-27T21:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T10:00:00+08:00",
+            "end": "2026-09-28T00:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-28T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T10:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T23:00:00+08:00",
+                  "importPrice": 0.4,
+                  "start": "2026-09-27T21:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T12:00:00+08:00",
+            "end": "2026-09-27T23:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T23:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T12:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T23:00:00+08:00",
+                  "importPrice": 0.4,
+                  "start": "2026-09-27T21:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T12:00:00+08:00",
+            "end": "2026-09-27T22:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T22:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T12:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T12:00:00+08:00",
+            "end": "2026-09-27T16:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T16:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T12:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T12:00:00+08:00",
+            "end": "2026-09-27T14:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T14:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T12:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T14:00:00+08:00",
+                  "importPrice": 0.9,
+                  "start": "2026-09-27T12:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T20:00:00+08:00",
+            "end": "2026-09-27T23:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T23:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T20:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-27T23:00:00+08:00",
+                  "importPrice": 0.4,
+                  "start": "2026-09-27T21:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T20:00:00+08:00",
+            "end": "2026-09-27T22:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T22:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T20:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T22:00:00+08:00",
+                  "importPrice": 0.6,
+                  "start": "2026-09-27T20:00:00+08:00"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T21:00:00+08:00",
+            "end": "2026-09-27T23:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T23:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T21:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-28T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-27T23:00:00+08:00",
+                  "importPrice": 0.4,
+                  "start": "2026-09-27T21:00:00+08:00"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0043",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_context",
+          "arguments": {},
+          "output": {
+            "name": "Standard home",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "systemSpecs": {
+              "batteryCapacityKwh": 10,
+              "essPowerKw": 5,
+              "pvCapacityKw": 6
+            }
+          }
+        },
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 30,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "SELF_CONSUMPTION"
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 105,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 160,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 86,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-28T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 105,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 160,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 86,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "pvToGridEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvToGridEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvToGridEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvToGridEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 25.0,
+                  "sharePercent": 80.64516129032258
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 6,
+                  "sharePercent": 19.35483870967742
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T07:00:00+08:00",
+            "end": "2026-09-21T09:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "importCost"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T01:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-20T23:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "importCost",
+                "value": 1.6,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T12:00:00+08:00",
+            "end": "2026-09-21T14:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy",
+              "exportRevenue",
+              "pvToGridEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T06:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-21T04:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridExportEnergy",
+                "value": 4.5,
+                "unit": "kWh"
+              },
+              {
+                "name": "pvToGridEnergy",
+                "value": 4.5,
+                "unit": "kWh"
+              },
+              {
+                "name": "exportRevenue",
+                "value": 1.35,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T07:00:00+08:00",
+            "end": "2026-09-27T09:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T01:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-26T23:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 103,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 150,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 78,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T00:00:00+08:00",
+            "end": "2026-09-28T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 10,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 8,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 105,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 160,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 86,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 31,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 25.0,
+                  "sharePercent": 80.64516129032258
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 6,
+                  "sharePercent": 19.35483870967742
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_timeseries",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "signals": [
+              "pvPower",
+              "loadPower",
+              "gridImportPower",
+              "gridExportPower"
+            ]
+          },
+          "output": {
+            "period": {
+              "start": "2026-09-20T16:00:00+00:00",
+              "end": "2026-09-27T02:00:00+00:00",
+              "timezone": "Asia/Shanghai",
+              "endExclusive": true
+            },
+            "sampling": {
+              "mode": "ADAPTIVE",
+              "sourceInterval": "1h",
+              "returnedPointCount": 37,
+              "summaryBasis": "FULL_SOURCE_SERIES"
+            },
+            "summary": {
+              "pvPower": {
+                "unit": "kW",
+                "coverage": {
+                  "expectedSourcePoints": 154,
+                  "availableSourcePoints": 154,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "average": 0.6818181814285714,
+                "peak": {
+                  "time": "2026-09-21T12:00:00+08:00",
+                  "value": 4.25
+                }
+              },
+              "loadPower": {
+                "unit": "kW",
+                "coverage": {
+                  "expectedSourcePoints": 154,
+                  "availableSourcePoints": 154,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "average": 1.0389610398701299,
+                "peak": {
+                  "time": "2026-09-21T07:00:00+08:00",
+                  "value": 1.5
+                }
+              },
+              "gridImportPower": {
+                "unit": "kW",
+                "coverage": {
+                  "expectedSourcePoints": 154,
+                  "availableSourcePoints": 154,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "average": 0.5584415593506493,
+                "peak": {
+                  "time": "2026-09-21T07:00:00+08:00",
+                  "value": 1.0
+                }
+              },
+              "gridExportPower": {
+                "unit": "kW",
+                "coverage": {
+                  "expectedSourcePoints": 154,
+                  "availableSourcePoints": 154,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "average": 0.2012987009090909,
+                "peak": {
+                  "time": "2026-09-21T12:00:00+08:00",
+                  "value": 2.25
+                }
+              }
+            },
+            "points": [
+              {
+                "time": "2026-09-21T00:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.85714286,
+                "gridImportPower": 0.85714286,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-21T01:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.85714286,
+                "gridImportPower": 0.85714286,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-21T07:00:00+08:00",
+                "pvPower": 0.5,
+                "loadPower": 1.5,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-21T09:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-21T12:00:00+08:00",
+                "pvPower": 4.25,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.25
+              },
+              {
+                "time": "2026-09-21T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-22T07:00:00+08:00",
+                "pvPower": 0.5,
+                "loadPower": 1.5,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-22T09:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-22T12:00:00+08:00",
+                "pvPower": 4.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.0
+              },
+              {
+                "time": "2026-09-22T20:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-22T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-23T07:00:00+08:00",
+                "pvPower": 0.5,
+                "loadPower": 1.5,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-23T09:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-23T12:00:00+08:00",
+                "pvPower": 4.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.0
+              },
+              {
+                "time": "2026-09-23T18:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.0,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-23T20:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-23T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-24T09:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-24T12:00:00+08:00",
+                "pvPower": 4.25,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.25
+              },
+              {
+                "time": "2026-09-24T15:00:00+08:00",
+                "pvPower": 1.0,
+                "loadPower": 1.25,
+                "gridImportPower": 0.25,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-24T18:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.0,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-24T20:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-24T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-25T09:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-25T12:00:00+08:00",
+                "pvPower": 4.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.0
+              },
+              {
+                "time": "2026-09-25T13:00:00+08:00",
+                "pvPower": 4.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.0
+              },
+              {
+                "time": "2026-09-25T14:00:00+08:00",
+                "pvPower": 1.0,
+                "loadPower": 1.25,
+                "gridImportPower": 0.25,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-25T18:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.0,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-25T20:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-25T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-26T11:00:00+08:00",
+                "pvPower": 1.33333333,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.33333333
+              },
+              {
+                "time": "2026-09-26T12:00:00+08:00",
+                "pvPower": 4.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 2.0
+              },
+              {
+                "time": "2026-09-26T14:00:00+08:00",
+                "pvPower": 1.0,
+                "loadPower": 1.25,
+                "gridImportPower": 0.25,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-26T18:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.0,
+                "gridImportPower": 1.0,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-26T20:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 1.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-26T22:00:00+08:00",
+                "pvPower": 0.0,
+                "loadPower": 0.5,
+                "gridImportPower": 0.5,
+                "gridExportPower": 0.0
+              },
+              {
+                "time": "2026-09-27T09:00:00+08:00",
+                "pvPower": 1.0,
+                "loadPower": 1.0,
+                "gridImportPower": 0.0,
+                "gridExportPower": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-21T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-27T10:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-21T02:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-21T00:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-21T04:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-21T02:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-21T06:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-21T04:00:00+08:00"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0052",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_context",
+          "arguments": {},
+          "output": {
+            "name": "Standard home",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "systemSpecs": {
+              "batteryCapacityKwh": 10,
+              "essPowerKw": 5,
+              "pvCapacityKw": 6
+            }
+          }
+        },
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 30,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "SELF_CONSUMPTION"
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 175,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 91,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 210,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ],
+            "comparison": {
+              "mode": "PREVIOUS_EQUIVALENT_PERIOD"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 210,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 35,
+                  "changePercent": 20,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 35,
+                  "changePercent": 38.4615,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ],
+            "comparison": {
+              "mode": "SPECIFIED_PERIOD",
+              "start": "2026-09-07T00:00:00+08:00",
+              "end": "2026-09-14T00:00:00+08:00"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 210,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 35,
+                  "changePercent": 20,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 35,
+                  "changePercent": 38.4615,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 33.33333333333333
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 35,
+                  "sharePercent": 27.77777777777778
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 14,
+                  "sharePercent": 11.11111111111111
+                }
+              ],
+              "remainingSharePercent": 27.77777777777778
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 91,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 46.15384615384615
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                },
+                {
+                  "startTime": "18:00",
+                  "endTime": "20:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                }
+              ],
+              "remainingSharePercent": 23.076923076923077
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "pvEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "pvEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 57.0,
+                  "sharePercent": 47.5
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 28,
+                  "sharePercent": 23.333333333333332
+                },
+                {
+                  "startTime": "14:00",
+                  "endTime": "18:00",
+                  "value": 28,
+                  "sharePercent": 23.333333333333332
+                }
+              ],
+              "remainingSharePercent": 5.833333333333333
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 29.0,
+                  "sharePercent": 80.55555555555556
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 7,
+                  "sharePercent": 19.444444444444446
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T14:00:00+08:00",
+            "end": "2026-09-14T18:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T10:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T06:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 4,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 6,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 2,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T14:00:00+08:00",
+            "end": "2026-09-07T18:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-07T10:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-07T06:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 4,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T20:00:00+08:00",
+            "end": "2026-09-14T22:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 7,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T20:00:00+08:00",
+            "end": "2026-09-07T22:00:00+08:00",
+            "metrics": [
+              "pvEnergy",
+              "loadEnergy",
+              "gridImportEnergy",
+              "gridExportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-07T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-07T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 3,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 1,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 0,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "date": "2026-09-14",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-15",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-16",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-17",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-18",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-19",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-20",
+                  "value": 18
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T12:00:00+08:00",
+            "end": "2026-09-14T14:00:00+08:00",
+            "metrics": [
+              "pvToGridEnergy",
+              "exportRevenue"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T06:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T04:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvToGridEnergy",
+                "value": 4,
+                "unit": "kWh"
+              },
+              {
+                "name": "exportRevenue",
+                "value": 1.2,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T20:00:00+08:00",
+            "end": "2026-09-14T22:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "importCost"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T14:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-14T12:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 5,
+                "unit": "kWh"
+              },
+              {
+                "name": "importCost",
+                "value": 4,
+                "unit": "CNY"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "pvEnergy",
+              "loadEnergy",
+              "gridExportEnergy",
+              "netCost"
+            ],
+            "comparison": {
+              "mode": "SPECIFIED_PERIOD",
+              "start": "2026-09-07T00:00:00+08:00",
+              "end": "2026-09-14T00:00:00+08:00"
+            },
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 210,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              },
+              {
+                "name": "netCost",
+                "value": 90,
+                "unit": "CNY"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 35,
+                  "changePercent": 20,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 35,
+                  "changePercent": 38.4615,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "netCost",
+                  "baselineValue": 62,
+                  "difference": 28,
+                  "changePercent": 45.1613,
+                  "status": "READY"
+                }
+              ]
+            },
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "date": "2026-09-14",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-15",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-16",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-17",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-18",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-19",
+                  "value": 18
+                },
+                {
+                  "date": "2026-09-20",
+                  "value": 18
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "gridExportEnergy",
+              "pvEnergy",
+              "loadEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 240.0,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 385,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 217,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 72.0,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 84,
+                  "sharePercent": 38.70967741935484
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 42,
+                  "sharePercent": 19.35483870967742
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 28,
+                  "sharePercent": 12.903225806451612
+                }
+              ],
+              "remainingSharePercent": 29.03225806451613
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "gridExportEnergy",
+              "pvEnergy",
+              "loadEnergy"
+            ],
+            "comparison": {
+              "mode": "SPECIFIED_PERIOD",
+              "start": "2026-09-07T00:00:00+08:00",
+              "end": "2026-09-14T00:00:00+08:00"
+            },
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 210,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 35,
+                  "changePercent": 20,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 35,
+                  "changePercent": 38.4615,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridExportEnergy",
+                  "baselineValue": 36,
+                  "difference": 0,
+                  "changePercent": 0,
+                  "status": "READY"
+                }
+              ]
+            },
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 33.33333333333333
+                },
+                {
+                  "startTime": "20:00",
+                  "endTime": "22:00",
+                  "value": 35,
+                  "sharePercent": 27.77777777777778
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 14,
+                  "sharePercent": 11.11111111111111
+                }
+              ],
+              "remainingSharePercent": 27.77777777777778
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "gridExportEnergy",
+              "pvEnergy",
+              "loadEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-14T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-07T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 120,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 175,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 91,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridImportEnergy",
+              "items": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 42,
+                  "sharePercent": 46.15384615384615
+                },
+                {
+                  "startTime": "07:00",
+                  "endTime": "09:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                },
+                {
+                  "startTime": "18:00",
+                  "endTime": "20:00",
+                  "value": 14,
+                  "sharePercent": 15.384615384615385
+                }
+              ],
+              "remainingSharePercent": 23.076923076923077
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridExportEnergy",
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 126,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridExportEnergy",
+                "value": 36,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "DISTRIBUTION",
+              "metric": "gridExportEnergy",
+              "items": [
+                {
+                  "startTime": "12:00",
+                  "endTime": "14:00",
+                  "value": 29.0,
+                  "sharePercent": 80.55555555555556
+                },
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "value": 7,
+                  "sharePercent": 19.444444444444446
+                },
+                {
+                  "startTime": "00:00",
+                  "endTime": "07:00",
+                  "value": 0,
+                  "sharePercent": 0.0
+                }
+              ],
+              "remainingSharePercent": 0
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "priceAnalysis": "LOW_PRICE_WINDOWS"
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "priceEvidence": {
+              "currency": "CNY",
+              "knownThrough": "2026-09-21T00:00:00+08:00",
+              "priceUnit": "CNY/kWh",
+              "purpose": "LOW_PRICE_WINDOWS",
+              "status": "READY",
+              "windows": [
+                {
+                  "end": "2026-09-14T02:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-14T00:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-14T04:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-14T02:00:00+08:00"
+                },
+                {
+                  "end": "2026-09-14T06:00:00+08:00",
+                  "importPrice": 0.8,
+                  "start": "2026-09-14T04:00:00+08:00"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    }
+  ]
+}

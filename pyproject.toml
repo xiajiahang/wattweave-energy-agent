@@ -1,0 +1,83 @@
+[project]
+name = "wattweave-energy-agent"
+version = "0.1.0"
+description = "WATTWEAVE in-app household energy assistant built on DeepAgents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+
+
+dependencies = [
+    # DeepAgents (LangGraph-based agent harness); 0.7.x verified:
+    # AgentMiddleware subclass instances required; the default GP subagent
+    # is explicitly disabled by the Agent factory's harness profile.
+    "deepagents>=0.7.0",
+    # LangChain / LangGraph
+    "langchain>=0.3.0",
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-postgres>=3.0,<4",
+    "psycopg[binary,pool]>=3.2,<4",
+    "phonenumbers>=9,<10",
+    "python-stdnum>=2,<3",
+    # OpenAI-compatible provider (works with any OpenAI-shape endpoint,
+    # including api.minimax.cn). Anthropic is intentionally not pinned —
+    # add ``langchain-anthropic`` if you ever switch.
+    "langchain-openai>=0.2.0",
+    "tiktoken>=0.7,<1",
+    # Pydantic for schema contracts
+    "pydantic>=2.8.0",
+    # Settings
+    "pydantic-settings>=2.5.0",
+    # Observability (LangSmith auto-tracing reads LANGSMITH_* env vars)
+    "langsmith>=0.3.0",
+    "langfuse>=4.17,<5",
+    # Live Plant Tool transport + local v3 request/response validation.
+    "mcp>=2.2,<3",
+    "jsonschema[format-nongpl]>=4.18,<5",
+    # Chat server (LangGraph protocol subset over FastAPI/SSE)
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "redis>=5,<9",
+]
+
+[project.optional-dependencies]
+demo = ["fakeredis[lua]>=2.30,<3"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "types-jsonschema>=4,<5",
+    "httpx>=0.27",
+    "fakeredis[lua]>=2.30,<3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wattweave_energy_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "ASYNC"]
+ignore = ["S101"]  # allow assert in tests
+
+[tool.ruff.lint.per-file-ignores]
+# schemas.py mirrors the canonical plant JSON schema — camelCase is the wire format.
+"src/wattweave_energy_agent/tools/schemas.py" = ["N815"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: cross-repository test requiring Generator and Tool Service checkouts",
+]

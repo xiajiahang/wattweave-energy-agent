@@ -1,0 +1,627 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "FIXTURE_AUDIT",
+  "evaluationDate": "2026-09-27",
+  "results": [
+    {
+      "caseId": "core-0034",
+      "passed": false,
+      "failures": [
+        "get_plant_statistics: MCP error"
+      ],
+      "responses": [
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "EXTREMES",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T02:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-20T16:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 34.5,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "EXTREMES",
+              "metric": "gridImportEnergy",
+              "highest": [
+                {
+                  "date": "2026-09-24",
+                  "value": 8
+                }
+              ],
+              "lowest": [
+                {
+                  "date": "2026-09-27",
+                  "value": 1.5
+                }
+              ],
+              "tiesOmitted": false
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-21T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "DAY",
+              "focus": "TREND",
+              "metric": "gridImportEnergy"
+            }
+          },
+          "output": {
+            "code": "INVALID_ARGUMENT",
+            "message": "DAY trend requires 1–31 complete Plant-local days.",
+            "retryable": false
+          },
+          "isError": true
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0047",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_events",
+          "arguments": {
+            "start": "2026-09-26T18:00:00+08:00",
+            "end": "2026-09-27T06:00:00+08:00",
+            "subjects": [
+              "GRID"
+            ]
+          },
+          "output": {
+            "period": {
+              "start": "2026-09-26T18:00:00+08:00",
+              "end": "2026-09-27T06:00:00+08:00",
+              "timezone": "Asia/Shanghai",
+              "endExclusive": true
+            },
+            "asOf": "2026-09-27T02:00:00+00:00",
+            "totalEvents": 1,
+            "detailsComplete": true,
+            "events": [
+              {
+                "type": "GRID_OUTAGE",
+                "subject": "GRID",
+                "occurredAt": "2026-09-26T23:30:00+08:00",
+                "recoveredAt": "2026-09-26T23:40:00+08:00",
+                "status": "RECOVERED",
+                "message": "Grid interruption recovered."
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_timeseries",
+          "arguments": {
+            "start": "2026-09-26T23:30:00+08:00",
+            "end": "2026-09-26T23:50:00+08:00",
+            "signals": [
+              "batterySoc"
+            ]
+          },
+          "output": {
+            "period": {
+              "start": "2026-09-26T15:30:00+00:00",
+              "end": "2026-09-26T15:50:00+00:00",
+              "timezone": "Asia/Shanghai",
+              "endExclusive": true
+            },
+            "sampling": {
+              "mode": "ADAPTIVE",
+              "sourceInterval": "10m",
+              "returnedPointCount": 2,
+              "summaryBasis": "FULL_SOURCE_SERIES"
+            },
+            "summary": {
+              "batterySoc": {
+                "unit": "%",
+                "coverage": {
+                  "expectedSourcePoints": 2,
+                  "availableSourcePoints": 2,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "first": {
+                  "time": "2026-09-26T23:30:00+08:00",
+                  "value": 61.0
+                },
+                "last": {
+                  "time": "2026-09-26T23:40:00+08:00",
+                  "value": 60.0
+                },
+                "minimum": {
+                  "time": "2026-09-26T23:40:00+08:00",
+                  "value": 60.0
+                },
+                "maximum": {
+                  "time": "2026-09-26T23:30:00+08:00",
+                  "value": 61.0
+                },
+                "changePercentagePoints": -1.0
+              }
+            },
+            "points": [
+              {
+                "time": "2026-09-26T23:30:00+08:00",
+                "batterySoc": 61.0
+              },
+              {
+                "time": "2026-09-26T23:40:00+08:00",
+                "batterySoc": 60.0
+              }
+            ]
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0048",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-26T00:00:00+08:00",
+            "end": "2026-09-27T00:00:00+08:00",
+            "metrics": [
+              "loadEnergy"
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "EXTREMES",
+              "metric": "loadEnergy"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-26T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "loadEnergy",
+                "value": 22,
+                "unit": "kWh"
+              }
+            ],
+            "breakdown": {
+              "groupBy": "TIME_OF_DAY",
+              "focus": "EXTREMES",
+              "metric": "loadEnergy",
+              "highest": [
+                {
+                  "startTime": "19:00",
+                  "endTime": "20:00",
+                  "value": 6
+                }
+              ],
+              "lowest": [
+                {
+                  "startTime": "00:00",
+                  "endTime": "01:00",
+                  "value": 0.5
+                },
+                {
+                  "startTime": "01:00",
+                  "endTime": "02:00",
+                  "value": 0.5
+                },
+                {
+                  "startTime": "02:00",
+                  "endTime": "03:00",
+                  "value": 0.5
+                }
+              ],
+              "tiesOmitted": true
+            }
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-26T19:00:00+08:00",
+            "end": "2026-09-26T20:00:00+08:00",
+            "metrics": [
+              "essDischargeEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-26T12:00:00+00:00",
+              "endExclusive": true,
+              "start": "2026-09-26T11:00:00+00:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "essDischargeEnergy",
+                "value": 1.25,
+                "unit": "kWh"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_plant_timeseries",
+          "arguments": {
+            "start": "2026-09-26T19:00:00+08:00",
+            "end": "2026-09-26T20:00:00+08:00",
+            "signals": [
+              "batteryDischargePower"
+            ]
+          },
+          "output": {
+            "period": {
+              "start": "2026-09-26T11:00:00+00:00",
+              "end": "2026-09-26T12:00:00+00:00",
+              "timezone": "Asia/Shanghai",
+              "endExclusive": true
+            },
+            "sampling": {
+              "mode": "ADAPTIVE",
+              "sourceInterval": "30m",
+              "returnedPointCount": 2,
+              "summaryBasis": "FULL_SOURCE_SERIES"
+            },
+            "summary": {
+              "batteryDischargePower": {
+                "unit": "kW",
+                "coverage": {
+                  "expectedSourcePoints": 2,
+                  "availableSourcePoints": 2,
+                  "missingPeriodCount": 0,
+                  "missingPeriodsComplete": true,
+                  "missingPeriods": []
+                },
+                "average": 1.25,
+                "peak": {
+                  "time": "2026-09-26T19:00:00+08:00",
+                  "value": 1.5
+                }
+              }
+            },
+            "points": [
+              {
+                "time": "2026-09-26T19:00:00+08:00",
+                "batteryDischargePower": 1.5
+              },
+              {
+                "time": "2026-09-26T19:30:00+08:00",
+                "batteryDischargePower": 1.0
+              }
+            ]
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0049",
+      "passed": false,
+      "failures": [
+        "get_plant_statistics: comparison.metrics.0.difference: expected 42, got -14",
+        "get_plant_statistics: comparison.metrics.1.difference: expected -14, got 28",
+        "get_plant_statistics: comparison.metrics.2.difference: expected 28, got 42"
+      ],
+      "responses": [
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-14T00:00:00+08:00",
+            "end": "2026-09-21T00:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy",
+              "pvEnergy",
+              "loadEnergy"
+            ],
+            "comparison": {
+              "mode": "PREVIOUS_EQUIVALENT_PERIOD"
+            }
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-21T00:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-14T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "pvEnergy",
+                "value": 106,
+                "unit": "kWh"
+              },
+              {
+                "name": "loadEnergy",
+                "value": 203,
+                "unit": "kWh"
+              },
+              {
+                "name": "gridImportEnergy",
+                "value": 133,
+                "unit": "kWh"
+              }
+            ],
+            "comparison": {
+              "baselinePeriod": {
+                "end": "2026-09-14T00:00:00+08:00",
+                "endExclusive": true,
+                "start": "2026-09-07T00:00:00+08:00",
+                "timezone": "Asia/Shanghai"
+              },
+              "metrics": [
+                {
+                  "name": "pvEnergy",
+                  "baselineValue": 120,
+                  "difference": -14,
+                  "changePercent": -11.6667,
+                  "status": "READY"
+                },
+                {
+                  "name": "loadEnergy",
+                  "baselineValue": 175,
+                  "difference": 28,
+                  "changePercent": 16,
+                  "status": "READY"
+                },
+                {
+                  "name": "gridImportEnergy",
+                  "baselineValue": 91,
+                  "difference": 42,
+                  "changePercent": 46.1538,
+                  "status": "READY"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/app-data-and-metrics.md",
+          "content": "# App Data and Metrics\n\nUse this reference to explain what WATTWEAVE household energy data points represent,\nwhich time boundary each one describes, and what conclusions they do or do not\nsupport. Start from the data point the user is asking about. Units are metadata,\nnot the subject of a general lesson. Use household-facing names here; load the\n[Plant data contract](../runtime/plant-data-contract.md) only when canonical\nfields, signs, enums, or Tool integration details matter.\n\n## Current Plant data points\n\nCurrent data describes one observation time, not an accumulated day or month.\n\n| Data point | Unit | What it represents | Interpretation boundary |\n|---|---:|---|---|\n| **Solar power** | kW | Power currently produced by PV inside the Plant boundary | It is not expected or available solar power and does not by itself show period generation. |\n| **Home-use power** | kW | Current aggregate demand represented by WATTWEAVE for the Plant's Load boundary | It is not a per-appliance breakdown unless a separate supported point provides one. |\n| **Grid exchange power and direction** | kW | Current power imported from or exported to the Grid | Import and export are opposite directions of one bidirectional boundary; use the reported direction or canonical sign rule. |\n| **ESS exchange power and direction** | kW | Current power entering the ESS while charging or leaving it while discharging | It describes current exchange, not stored energy, usable capacity, or period throughput. |\n| **Battery level (SOC)** | % | Current battery energy state reported by WATTWEAVE | It does not replace the platform-provided currently chargeable or dischargeable energy and does not state remaining runtime by itself. |\n| **Component states** | — | Current normalized operating states for PV, Grid, ESS, and Load | A state describes observed operation; it does not alone prove the strategy or cause behind it. |\n| **Observation time and quality** | — | When the current values apply and whether they are fresh, complete, and mutually usable | Values from different times or with inadequate quality must not be presented as one current state. |\n\n## Realtime energy-flow data\n\nWATTWEAVE supplies current source-to-sink paths, their availability scope, and the\npower on each reported path. This is distinct from the aggregate PV, Load, Grid,\nand ESS powers and is authoritative for questions such as “where is the power\ncoming from?” or “where is it going?”. Use the reported paths; do not reconstruct\nan authoritative split from the aggregate powers.\n\nRealtime paths describe what is happening at the observation time. They do not\nalone explain why it is happening and do not describe energy accumulated across\na period. Load [Home energy system](home-energy-system.md) for the household flow\nmodel and the boundary between current flow and causal explanation.\n\n## Period energy data points\n\nPeriod data accumulates energy over an explicit interval in the Plant timezone.\n\n| Data point | Unit | What it represents during the requested interval |\n|---|---:|---|\n| **Solar generation** | kWh | Energy produced by PV |\n| **Home consumption** | kWh | Energy consumed at the Plant's Load boundary |\n| **Grid import** | kWh | Energy received from the Grid |\n| **Grid export** | kWh | Energy sent to the Grid |\n| **ESS charge energy** | kWh | Energy entering the declared ESS accounting boundary |\n| **ESS discharge energy** | kWh | Energy leaving the same declared ESS accounting boundary |\n\nGrid import and export can both be greater than zero in one period because they\naccumulate different moments. ESS charge and discharge are directional\nthroughput totals, not opening or closing battery inventory; subtracting them\ndoes not by itself give an exact stored-energy change. The six totals measure\ndifferent boundaries and need not be equal. They cannot reconstruct the exact\nsource-to-sink paths at a particular instant.\n\nA total and a time series are two views of a period metric. Hourly, daily, or\nmonthly resolution changes how the values are grouped, not what the data point\nmeans.\n\n## Platform-calculated metrics\n\nWhen WATTWEAVE exposes a calculated metric, use its product definition rather than\nsubstituting a familiar industry formula.\n\n| Metric family | The household question it answers |\n|---|---|\n| **Solar self-consumption** | How much generated solar was retained or used within the household system rather than exported, under the WATTWEAVE attribution rule |\n| **Self-sufficiency** | How much household demand was supplied by eligible local energy rather than the Grid, under the WATTWEAVE attribution rule |\n| **Grid dependency** | How strongly household demand relied on imported Grid energy under the declared definition |\n| **PV utilization** | How actual PV production compared with the platform-defined available or harvestable solar-energy reference |\n| **ESS efficiency or equivalent cycles** | How storage throughput relates to the declared conversion boundary or usable capacity under the selected convention |\n| **Cost, export revenue, and total economic result** | What the applicable tariff and settlement rules produced for the interval |\n| **Savings** | The difference from a declared counterfactual baseline, not merely the difference from an unmatched earlier bill |\n\nThese names are not interchangeable. Exact definitions can depend on energy\nattribution, ESS opening and closing inventory, tariffs, usable capacity,\ncomplete inputs, and a non-zero denominator. Load [Data interpretation](../runtime/plant-data-contract.md)\nwhen interpreting metric compatibility, and [Bills and energy saving](bills-and-energy-saving.md)\nwhen explaining household cost, revenue, or savings.\n\n## Time scope and fair comparison\n\nInterpret calendar periods in the Plant timezone and preserve the returned\ninterval:\n\n- realtime values apply at their `asOf` time;\n- “today” and “this month” are normally incomplete, accumulating periods;\n- yesterday and a previous calendar month are normally completed periods;\n- a billing period can differ from a calendar month;\n- a comparison is meaningful only when intervals, accounting definitions, and\n  completeness are sufficiently aligned.\n\nDo not compare today-so-far with all of yesterday, or month-to-date with a full\nprevious month, as though the durations were equal. Align the cutoff or state\nthe limitation.\n\n## Value and availability states\n\nA measured zero means the data point was available and its value was zero.\nMissing or null means no usable value was supplied in the result; unsupported\nmeans the Plant does not provide that point; stale means the observation is too\nold for the requested conclusion; incomplete means a period is only partly\ncovered. A Tool error is an execution failure, not any of those measured states.\n\nName the affected point and limitation. Do not turn missing, stale, incomplete,\nunsupported, or failed data into zero or into evidence of a device fault.\n\n## Plant evidence boundary\n\nThe meaning of a WATTWEAVE data point is stable domain knowledge. Any claim about\nthis household's current value, direction, path, period total, ratio, economic\nresult, or data condition requires the corresponding Plant evidence with its\nobservation time or interval and quality.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/bills-and-energy-saving.md",
+          "content": "# Bills and Energy Saving\n\nUse this reference to explain how household energy behavior affects electricity\ncost, export revenue, and saving opportunities. It provides economic mechanisms\nand user-facing boundaries; it does not define the official utility bill or\nprove facts about the current household.\n\n## Core economic relationships\n\n- Grid import creates an energy cost when an effective import price applies.\n- Grid export creates revenue when an effective export price applies.\n- PV used directly by the home can avoid an eligible Grid purchase. This avoided\n  purchase is not export revenue.\n- A battery moves energy between times; it does not create energy. Its financial\n  value depends on when it charges and discharges, the available PV and prices,\n  and the effective strategy and constraints.\n- Savings is the difference from a defined comparison baseline. Cost, revenue,\n  or a lower bill in isolation is not a savings calculation.\n\nUse platform-calculated cost, revenue, and effective prices when available.\nAlign all energy and price intervals in the Plant timezone and never aggregate\nacross a price change as though one rate applied. Do not assume a tariff type,\ntax rule, export arrangement, or regional billing rule that the platform did not\nprovide. A WATTWEAVE economic metric is not the official utility bill unless the\nproduct explicitly labels it that way.\n\n## Timing opportunities and their limits\n\nLower import unit prices and using otherwise-exported solar can offer timing\nopportunities, subject to the user's needs, export value, storage losses, and\napplicable strategy. Low total cost does not necessarily mean a low unit price.\n\nHistorical solar export describes a past surplus, not a guarantee for a future\ndate. Aggregate Load cannot identify appliances or prove they are safe or\nconvenient to move. Personalized timing decisions need the user's relevant\nflexibility and applicable energy/price evidence; the advice Skill owns that\ndecision process, not a fixed sequence of economic queries.\n\n## What can be claimed\n\nGeneral explanations and low-risk saving directions do not need a Plant lookup.\nA claim about this household's best time, current opportunity, cost, revenue, or\nstrategy interaction needs the relevant Plant evidence. Read\n[strategies and settings](strategies-and-settings.md) when battery operation or\nan active strategy materially affects the advice.\n\nAn exact saving requires a platform-supported counterfactual with complete,\ntime-aligned inputs and a stated baseline. Without it, describe the opportunity\ndirectionally and identify what evidence is missing; do not invent a percentage,\ncurrency amount, appliance, external correlation, or guaranteed outcome.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0050",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "diagnose_plant_behavior",
+          "arguments": {
+            "diagnosticType": "UNEXPECTED_GRID_IMPORT",
+            "time": {
+              "target": {
+                "kind": "OBSERVATION",
+                "observedAt": "2026-09-27T10:00:00+08:00"
+              }
+            }
+          },
+          "output": {
+            "diagnosticType": "UNEXPECTED_GRID_IMPORT",
+            "time": {
+              "target": {
+                "kind": "OBSERVATION",
+                "observedAt": "2026-09-27T10:00:00+08:00"
+              }
+            },
+            "outcome": {
+              "code": "LOAD_EXCEEDS_LOCAL_SUPPLY",
+              "certainty": "CONFIRMED",
+              "normality": "NORMAL",
+              "recommendedActionCode": "MONITOR_OPERATION"
+            },
+            "findings": [
+              {
+                "code": "GRID_IMPORT_OBSERVED",
+                "values": {
+                  "direction": "IMPORTING",
+                  "actualPowerKw": 2.0
+                }
+              },
+              {
+                "code": "LOAD_DEFICIT_ESTABLISHED",
+                "values": {}
+              }
+            ],
+            "missing": []
+          }
+        },
+        {
+          "tool": "get_plant_statistics",
+          "arguments": {
+            "start": "2026-09-27T00:00:00+08:00",
+            "end": "2026-09-27T10:00:00+08:00",
+            "metrics": [
+              "gridImportEnergy"
+            ]
+          },
+          "output": {
+            "period": {
+              "end": "2026-09-27T10:00:00+08:00",
+              "endExclusive": true,
+              "start": "2026-09-27T00:00:00+08:00",
+              "timezone": "Asia/Shanghai"
+            },
+            "metrics": [
+              {
+                "name": "gridImportEnergy",
+                "value": 5.4,
+                "unit": "kWh"
+              }
+            ]
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/battery-capability-and-behavior.md",
+          "content": "# Battery Capability and Behavior\n\nUse this reference to explain how WATTWEAVE battery state, user SOC boundaries,\nconfigured power ceilings, active actions, and energy conditions combine to\nproduce charging, discharging, limited-power, stopped, or idle behavior. It is\na household relationship model, not evidence about the current Plant and not a\ndiagnostic procedure.\n\nWATTWEAVE provides user-facing effective energy, power, permission, and restriction\ndata. Use those platform results as authoritative for the household answer. Do\nnot replace them with calculations from rated specifications or raw device\nproperties. Do not use SOC and current effective energy to derive, demonstrate,\nor reverse-calculate a capacity—even as an illustration. Do not claim which\ninternal factors produced an effective value unless the platform supplies that\nexplanation.\n\n## Read the battery as related facts\n\n| Dimension | What it answers |\n|---|---|\n| **Current state** | What are the current SOC, charge/discharge direction, actual power, and operating state? |\n| **SOC boundaries** | Do the user's charge cutoff and discharge cutoff permit continued operation in that direction? |\n| **Effective energy capability** | How much energy can currently still be charged into or discharged from the battery, as reported by WATTWEAVE? |\n| **Configured power ceiling** | What maximum charging or discharging power is currently configured? |\n| **Permission and restriction** | Is the direction currently permitted, limited, protected, or unavailable? |\n| **Request** | Does an active strategy, plan, or authorized override currently request charging, discharging, or idle? |\n| **Energy conditions** | Is there a permitted source and destination for the requested energy flow under the current PV, Load, and Grid conditions? |\n| **Observation** | Does aligned realtime evidence show that the requested action actually occurred? |\n\nOne dimension does not prove another. Energy or headroom does not create a\nrequest; permission does not prove execution; a plan does not prove capability;\nand an observed action does not reveal its cause by itself.\n\n## Charge and discharge cutoff SOC\n\nThe user's charge cutoff SOC is the normal upper boundary for continuing to\ncharge, and the discharge cutoff SOC is the normal lower boundary for continuing\nto discharge. Together they describe the user's selected operating window:\n\n```text\ndischarge cutoff SOC <= normal operating SOC <= charge cutoff SOC\n```\n\nReaching the applicable cutoff can explain why charging or discharging stops.\nA charge cutoff below 100% or a discharge cutoff above 0% can therefore produce\nnormal stop behavior before the display reaches those endpoints.\n\nBeing inside the operating window only means that SOC does not itself block the\ndirection. It does not command charging or discharging. Use WATTWEAVE effective\npermission at the observation time rather than inventing equality tolerances or\nsubstituting another SOC boundary.\n\n## Effective energy and power\n\nUse the platform-provided currently chargeable and dischargeable energy to\nanswer how much energy remains available in each direction. These two values are\nindependent effective results. If they differ, report the returned values. If\nthe user asks why, use a platform explanation or supporting Plant evidence;\notherwise leave the cause unknown rather than attributing it to ratings, health,\nlosses, or another internal factor.\n\nUse configured maximum charge and discharge power to describe the upper boundary\nselected for each direction. It is not the power the battery should currently\nreach. Realtime ESS power reports the actual behavior, and can be lower than the\nconfigured maximum without indicating a restriction or execution failure.\nAvailable energy answers “how much”; realtime power describes “how quickly” at\nthe observation time.\n\n## Plans and current requests\n\nA daily repeating battery plan expresses an action for its declared time and\ndirection under the Plant timezone. Charging uses the shared charge cutoff SOC;\ndischarging uses the shared discharge cutoff SOC, not a separate per-window\ntarget. It becomes a current request only when its\nactivation conditions are satisfied. Do not infer that a future plan starts\nearly unless the returned plan explicitly defines preparatory behavior.\n\nEven an active plan remains subject to charge/discharge cutoffs, available\nenergy, configured maximum power, permission, protection, and valid energy\npaths. A plan establishes its returned time and direction—not a\nrealtime target power. Use only the plan semantics the platform returns; do not\ninvent plan types, priority, power targets, or preparatory behavior.\n\nLoad [Strategies and settings](strategies-and-settings.md) when the user asks\nwhat a plan or objective means. Use this reference when the question is how that\nrequest relates to battery capability or observed behavior.\n\n## Interpreting common battery phenomena\n\n| Observed phenomenon | Bounded interpretation |\n|---|---|\n| Charging or discharging stops at a cutoff SOC | It can be expected when the applicable boundary is effective and time-aligned. |\n| Battery is idle while SOC is inside the operating window | SOC permits possible operation but does not prove an active request, suitable energy condition, or execution. Idle alone is not a fault. |\n| Available energy or permission exists but no action occurs | “Can operate” is different from “is currently requested” and “is observed operating.” |\n| Actual power is below the configured maximum | The maximum is a ceiling, not an expected-power baseline; this comparison alone cannot establish a shortfall or its cause. |\n| Battery charges from Grid or exports to Grid | This can be intentional only when the effective objective or plan, capability, and Grid rules support it; do not infer it from a generic mode description. |\n| Chargeable and dischargeable energy differ | Preserve both platform values; explain the difference only with supporting Plant evidence, otherwise leave its cause unknown. |\n| A plan appears active but the expected action is absent | Use the platform-resolved expected direction, applicable boundaries, permission, energy conditions, observation, and quality before assessing a mismatch. |\n\n## Diagnosis boundary\n\nUse the aggregate diagnosis for this household's not-charging, not-discharging,\nor unexpectedly low charging/discharging behavior. The platform establishes the\npremise, applicable conditions, mismatch, and cause; this relationship model is\nnot an instruction to reproduce that assessment with primitive calls.\n\nActual power below a configured ceiling alone is not an execution gap. A\nconfirmed low-power cause needs the platform's aligned restriction or causal\nfinding, not a comparison with the maximum.\n\nIf any material element is missing, stale, conflicting, or unsupported, preserve\nthe known facts and leave the unsupported conclusion unknown. Do not diagnose a\nfault from SOC, idle state, available energy, a plan name, or a Tool failure\nalone.\n\n## Plant evidence boundary\n\nUse this reference alone for general battery explanations. Claims about this\nhousehold require time-aligned Plant evidence for the relevant SOC, cutoffs,\navailable charge/discharge energy, configured maximum power, permission or\nrestriction, expected action, current energy conditions, observed behavior, and data quality. Retrieve\nonly the subset needed for the user's conclusion. Apply this internal model\nsilently: answer only the dimensions relevant to the question, and do not quote\nor cite this reference as a user-facing standard.\n"
+        },
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        }
+      ]
+    },
+    {
+      "caseId": "core-0051",
+      "passed": true,
+      "failures": [],
+      "responses": [
+        {
+          "tool": "get_plant_configuration",
+          "arguments": {},
+          "output": {
+            "battery": {
+              "backupReserveSocPercent": 20,
+              "chargeCutoffSocPercent": 90,
+              "dailySchedule": {
+                "periods": [
+                  {
+                    "action": "CHARGE",
+                    "endTime": "12:00",
+                    "startTime": "09:00"
+                  },
+                  {
+                    "action": "DISCHARGE",
+                    "endTime": "01:00",
+                    "startTime": "23:00"
+                  }
+                ],
+                "timezone": "Asia/Shanghai"
+              },
+              "dischargeCutoffSocPercent": 20,
+              "maximumChargePowerKw": 5,
+              "maximumDischargePowerKw": 5
+            },
+            "strategy": "TOU_SAVINGS"
+          }
+        },
+        {
+          "tool": "get_plant_snapshot",
+          "arguments": {},
+          "output": {
+            "components": {
+              "pv": {
+                "dataStatus": "FRESH",
+                "updatedAt": "2026-09-27T10:00:00+08:00",
+                "properties": {
+                  "activePowerKw": 5
+                }
+              },
+              "ess": {
+                "dataStatus": "FRESH",
+                "updatedAt": "2026-09-27T10:00:00+08:00",
+                "properties": {
+                  "activePowerKw": 2,
+                  "direction": "CHARGING",
+                  "socPercent": 62
+                }
+              },
+              "grid": {
+                "dataStatus": "FRESH",
+                "updatedAt": "2026-09-27T10:00:00+08:00",
+                "properties": {
+                  "activePowerKw": 0,
+                  "direction": "IDLE"
+                }
+              },
+              "load": {
+                "dataStatus": "FRESH",
+                "updatedAt": "2026-09-27T10:00:00+08:00",
+                "properties": {
+                  "activePowerKw": 3
+                }
+              }
+            },
+            "energyFlow": {
+              "paths": [
+                {
+                  "from": "PV",
+                  "powerKw": 3,
+                  "to": "LOAD"
+                },
+                {
+                  "from": "PV",
+                  "powerKw": 2,
+                  "to": "ESS"
+                }
+              ],
+              "status": "AVAILABLE",
+              "updatedAt": "2026-09-27T10:00:00+08:00"
+            }
+          }
+        }
+      ],
+      "knowledgeEvidence": [
+        {
+          "path": "shared/home-energy/references/knowledge/strategies-and-settings.md",
+          "content": "# Strategies and Settings\n\nUse this reference to explain the four WATTWEAVE household strategies, the settings\nthat belong to them, and the tradeoffs a household is choosing. It describes\nproduct behavior, not the current strategy or observed action of a specific\nPlant.\n\nA strategy expresses what the system is trying to achieve. A plan or optimized\ndecision can request an action, but the action still depends on current battery\ncapability, effective constraints, energy conditions, and device state. A\nstrategy name alone never proves a realtime energy path or battery action.\n\n## The four WATTWEAVE strategies\n\n| Strategy | Who decides the timing | Household objective |\n|---|---|---|\n| **Self-Consumption** | WATTWEAVE applies the strategy preference under current conditions | Use more solar within the household before avoidable Grid exchange |\n| **TOU / Savings** | The user configures charge/discharge windows and target SOC | Shift battery operation between known price periods to reduce cost |\n| **Dynamic Tariff** | WATTWEAVE dynamically optimizes the action | Improve economic value under changing electricity prices and current or forecast conditions |\n| **Backup** | The user selects a Backup Reserve SOC and WATTWEAVE preserves it during normal operation | Keep energy available for a Grid outage while allowing ordinary use above the reserve |\n\nThese are the supported strategy names. A household goal such as reducing Grid\ndependency may help choose a strategy, but it is not an additional WATTWEAVE\nstrategy. No strategy guarantees zero import, zero export, a particular action,\nor a financial result.\n\n### Self-Consumption\n\nWhen conditions and constraints permit, Self-Consumption prefers:\n\n```text\nPV serves Load -> eligible PV surplus charges Battery -> remaining surplus goes to Grid\n```\n\nStored energy may also supply an eligible household deficit. This sequence is\nthe strategy's dispatch preference, not proof of the current source-to-sink\npaths. Use the complete realtime paths returned by WATTWEAVE to describe what is\nactually happening.\n\n### TOU / Savings\n\nTOU / Savings executes the user's daily repeating battery charge and discharge\nwindows in the Plant timezone, using the shared charge and discharge cutoff SOC\nrespectively. It is a user-scheduled\nstrategy for known price periods: the user chooses when charging or discharging\nis requested and the intended target.\n\nA future window is not a current request. The shared directional cutoff is the\ntarget, not proof it was reached; there is no independent SOC target per window.\nThe platform application layer\nvalidates and resolves configuration interactions; the Agent uses the effective\nconfiguration returned by WATTWEAVE and does not reconstruct setting precedence.\n\n### Dynamic Tariff\n\nDynamic Tariff is a platform optimization strategy, not a fixed schedule entered\nby the user. WATTWEAVE combines dynamic electricity prices with relevant solar and\nLoad forecasts, current SOC, battery capability, and system constraints to\ndecide when charging, discharging, or idle offers the appropriate economic\nvalue.\n\nDo not reduce this strategy to “low price charge, high price discharge” as a\nguaranteed rule. Do not expose or invent the internal optimization algorithm,\nand do not promise savings, revenue, or a specific action from a price signal\nalone.\n\n### Backup\n\nBackup uses an independent **Backup Reserve SOC** to preserve energy for a Grid\noutage. While the Grid is connected, energy above that reserve may be used for\nordinary household discharge; normal operation does not intentionally discharge\nbelow the reserve.\n\nThe reserve is not a rule that the battery must remain full or idle while\nGrid-connected. When an outage occurs, use of the retained energy remains\nsubject to the system's effective capability and protection boundaries. Load\n[Safety and support](safety-and-support.md) for household outage guidance.\n\n## Settings and their roles\n\n| Setting or result | Meaning |\n|---|---|\n| **Current strategy** | The active household objective; retrieve it before making a claim about this Plant. |\n| **TOU charge/discharge window** | A user-defined interval in which its direction and target are requested. |\n| **Plan target SOC** | The shared charge or discharge cutoff for that direction, not a separate per-window setting or proof of execution. |\n| **Backup Reserve SOC** | The Backup-specific boundary retained during normal Grid-connected operation. |\n| **Charge/discharge cutoff SOC** | General directional operating boundaries described in [Battery capability and behavior](battery-capability-and-behavior.md). |\n| **Effective permission and limits** | Platform-provided constraints on whether and how the requested action can occur now. |\n\nThe platform application layer returns valid effective configuration. Use it as\nprovided; do not invent conflicts, rank settings, or calculate which setting\nshould override another.\n\n## Helping a household choose\n\n| Primary household goal | Strategy to explain first | Main tradeoff to disclose |\n|---|---|---|\n| Use more solar at home | Self-Consumption | Export, charging, and Grid use still depend on current conditions and constraints. |\n| Follow known peak/off-peak periods | TOU / Savings | The result depends on the user's windows, targets, tariff, and available battery capability. |\n| Respond to changing electricity prices automatically | Dynamic Tariff | Economic opportunities vary; the platform decision is not a guaranteed gain. |\n| Keep energy for outages | Backup | A higher reserve leaves less energy available for ordinary Grid-connected use. |\n\nGeneral comparisons need no Plant lookup. Personalized advice requires the\ncurrent strategy and effective settings plus only the tariffs, energy pattern,\nbattery capability, and restrictions material to the user's goal. Do not\nrecommend an exact setting without that evidence.\n\n## Plant evidence and control boundary\n\nUse current configuration before stating which strategy, plan, cutoff, or\nreserve is configured. Configuration does not establish current permission or\nexecution. Use aggregate diagnosis for supported behavior questions; do not\nrecreate controller decisions, schedule precedence, or the optimizer from\nprice, SOC, or a strategy name. Current settings do not prove past settings,\nand association with a period result does not establish strategy effectiveness.\n\nV1 is read-only. Explain settings and choices, but never claim a strategy,\nschedule, target SOC, or reserve change was sent, queued, or completed.\n"
+        }
+      ]
+    }
+  ]
+}

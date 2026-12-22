@@ -1,0 +1,9 @@
+{
+  "task_id": "U02",
+  "title": "余电上网",
+  "goal": "看到有电送到电网，想弄清为什么没有全部留在家里。",
+  "initial_known_information": "App显示现在有电送到电网；不知道为什么。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解当前上网的解释及电池在其中的作用。",
+  "max_user_turns": 8
+}

@@ -1,0 +1,187 @@
+{
+  "version": "1.0.0",
+  "scope": "REMAINING_GOAL_V1_INCREMENTAL",
+  "dataset": "cases.v1.jsonl",
+  "caseIds": [
+    "core-0028",
+    "core-0029",
+    "core-0030",
+    "core-0031",
+    "core-0032",
+    "core-0033",
+    "core-0034",
+    "core-0037",
+    "core-0038",
+    "core-0039",
+    "core-0040",
+    "core-0041",
+    "core-0044",
+    "core-0045",
+    "core-0046",
+    "core-0047",
+    "core-0048",
+    "core-0049",
+    "core-0050",
+    "core-0051"
+  ],
+  "executedCaseIds": [
+    "core-0028",
+    "core-0029",
+    "core-0030",
+    "core-0031",
+    "core-0032",
+    "core-0033",
+    "core-0034",
+    "core-0037",
+    "core-0038",
+    "core-0039",
+    "core-0040",
+    "core-0044",
+    "core-0045",
+    "core-0046",
+    "core-0047",
+    "core-0048",
+    "core-0049",
+    "core-0050",
+    "core-0051"
+  ],
+  "blockedCaseIds": [
+    "core-0041"
+  ],
+  "runAuthorized": true,
+  "status": "COMPLETED_WITH_BLOCKED_CASE",
+  "evaluationDate": "2026-09-27",
+  "plantLocalNow": "2026-09-27T10:00:00+08:00",
+  "concurrency": 2,
+  "agentModel": "gpt-6-sol",
+  "reasoningEffort": "low",
+  "judgeModel": "MiniMax-M3",
+  "langsmithRequired": true,
+  "cases": [
+    {
+      "caseId": "core-0028",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0029",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0030",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0031",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0032",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0033",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0034",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0037",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0038",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0039",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0040",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0041",
+      "fixtureStatus": "PENDING_VALIDATION",
+      "executionStatus": "NOT_READY"
+    },
+    {
+      "caseId": "core-0044",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0045",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0046",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0047",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0048",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0049",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0050",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    },
+    {
+      "caseId": "core-0051",
+      "fixtureStatus": "VERIFIED",
+      "executionStatus": "EVALUATED"
+    }
+  ],
+  "preflightEvidence": [
+    "remaining-preflight-verified-2026-09-27.json",
+    "remaining-discharge-preflight-2026-09-27.json"
+  ],
+  "pipelineConfigs": [
+    "pipeline-remaining.json",
+    "pipeline-remaining-discharge.json"
+  ],
+  "resultSummary": "runs/2026-09-27-remaining-incremental/combined/results.json",
+  "report": "REMAINING-INCREMENTAL-2026-09-27.md",
+  "oracle": "REMAINING-INCREMENTAL-ORACLE.md",
+  "counts": {
+    "authorized": 20,
+    "executed": 19,
+    "autoPassed": 17,
+    "autoFailed": 2,
+    "unscored": 0,
+    "blocked": 1
+  },
+  "manualAcceptance": "PENDING",
+  "reviewCases": [
+    "core-0028",
+    "core-0039"
+  ],
+  "nextRunAuthorized": false
+}

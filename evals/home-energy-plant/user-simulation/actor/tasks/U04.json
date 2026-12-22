@@ -1,0 +1,9 @@
+{
+  "task_id": "U04",
+  "title": "月度比较",
+  "goal": "比较8月和9月的能源表现，弄清主要变化。",
+  "initial_known_information": "记得夏天用电较多，但不知道两个月具体差了多少。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解主要变化和回答能够支持的解释。",
+  "max_user_turns": 8
+}

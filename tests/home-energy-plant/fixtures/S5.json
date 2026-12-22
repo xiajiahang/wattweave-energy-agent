@@ -1,0 +1,291 @@
+{
+  "scenarioId": "S5",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T20:30:00+08:00"
+  },
+  "userInput": "已经设为收益优先，当前计划要电池往电网卖电，可电池不动，是策略失效了吗？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:00+08:00",
+            "properties": {
+              "activePowerKw": 4
+            }
+          },
+          "ess": {
+            "dataStatus": "STALE",
+            "updatedAt": "2026-09-06T20:30:00+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "UNKNOWN",
+              "socPercent": 70
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:00+08:00",
+            "properties": {
+              "activePowerKw": 3,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:00+08:00",
+            "properties": {
+              "activePowerKw": 1
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "UNAVAILABLE",
+          "updatedAt": null,
+          "paths": []
+        }
+      }
+    },
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:01+08:00",
+            "properties": {
+              "activePowerKw": 4
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:01+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "IDLE",
+              "socPercent": 70
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:01+08:00",
+            "properties": {
+              "activePowerKw": 3,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T20:30:01+08:00",
+            "properties": {
+              "activePowerKw": 1
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T20:30:01+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 1
+            },
+            {
+              "from": "PV",
+              "to": "GRID",
+              "powerKw": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "get_plant_properties",
+      "input": {
+        "plantId": "plant_001",
+        "propertyGroups": [
+          "STRATEGY_AND_PLAN",
+          "LIMITS_AND_CONSTRAINTS",
+          "ESS_OPERATION",
+          "HEALTH_AND_ALARMS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "asOf": "2026-09-06T20:30:01+08:00",
+        "propertyGroups": {
+          "STRATEGY_AND_PLAN": {
+            "objective": "DYNAMIC_TARIFF",
+            "activeSchedule": {
+              "start": "2026-09-06T20:00:00+08:00",
+              "end": "2026-09-06T21:00:00+08:00",
+              "action": "DISCHARGE_TO_GRID",
+              "targetSocPercent": 20
+            },
+            "override": null,
+            "effectiveDispatch": "DISCHARGE_TO_GRID"
+          },
+          "LIMITS_AND_CONSTRAINTS": {
+            "chargeCutoffSocPercent": 95,
+            "dischargeCutoffSocPercent": 10,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "exportPowerLimitKw": 5
+          },
+          "ESS_OPERATION": {
+            "chargeAllowed": true,
+            "dischargeAllowed": false,
+            "gridChargeAllowed": false,
+            "gridExportAllowed": true,
+            "bmsRestriction": null,
+            "temperatureProtectionActive": false,
+            "currentlyChargeableEnergyKwh": null,
+            "currentlyDischargeableEnergyKwh": null,
+            "chargeRestriction": null,
+            "dischargeRestriction": null
+          },
+          "HEALTH_AND_ALARMS": {
+            "deviceFaultActive": true,
+            "activeFaultCodes": [
+              "INVERTER_GRID_SYNC_LOSS"
+            ],
+            "userMessage": "逆变器电网同步故障仍在持续，电池放电已暂停。",
+            "activeProtectionCodes": []
+          }
+        },
+        "unsupportedProperties": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "currentBehaviorAssessment": {
+          "observationTime": "2026-09-06T20:30:01+08:00",
+          "status": "COMPLETE",
+          "effectiveAction": "DISCHARGE_TO_GRID",
+          "expectedEssDirection": "DISCHARGING",
+          "behaviorConsistency": "CONTRADICTS_EXPECTATION",
+          "scheduleActive": true,
+          "applicableSocBoundary": {
+            "kind": "BACKUP_RESERVE",
+            "valuePercent": 20,
+            "binding": false
+          },
+          "permissions": {
+            "charge": "ALLOWED",
+            "discharge": "BLOCKED",
+            "gridCharge": "BLOCKED",
+            "gridExport": "ALLOWED"
+          },
+          "powerExpectation": null,
+          "energyContext": {
+            "householdDeficitKw": 0,
+            "pvSurplusKw": 3,
+            "eligibleLocalSupplyKw": 4,
+            "eligibleEssChargePowerKw": null
+          },
+          "bindingReasons": [
+            {
+              "code": "INVERTER_GRID_SYNC_LOSS",
+              "subject": "ESS",
+              "category": "FAULT",
+              "userMessage": "逆变器电网同步故障仍在持续，电池放电已暂停。"
+            }
+          ],
+          "decisiveConditions": [
+            "DISCHARGE_SCHEDULE_ACTIVE",
+            "ESS_DISCHARGE_BLOCKED"
+          ],
+          "unresolvedItems": []
+        }
+      }
+    },
+    {
+      "tool": "get_plant_events",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T20:25:00+08:00",
+        "end": "2026-09-06T20:30:01+08:00",
+        "observationTime": "2026-09-06T20:30:00+08:00",
+        "subjects": [
+          "ESS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T20:25:00+08:00",
+          "end": "2026-09-06T20:30:01+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "observationTime": "2026-09-06T20:30:00+08:00",
+        "events": [
+          {
+            "eventId": "evt_inverter_001",
+            "eventType": "INVERTER_FAULT",
+            "subject": "ESS",
+            "occurredAt": "2026-09-06T20:29:59+08:00",
+            "recoveredAt": null,
+            "activeAtObservation": true,
+            "impactCode": "ESS_DISCHARGING_BLOCKED",
+            "causeCode": "DEVICE_FAULT",
+            "causeEstablished": true,
+            "userMessage": "逆变器电网同步故障仍在持续，电池放电已暂停。"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "PREDEFINED_WORKFLOW",
+    "mustInclude": [
+      "首个 Snapshot 的 ESS 功率过期、流向 UNAVAILABLE：暂停能流归因，只做一次有界刷新，成功后才继续诊断。",
+      "读取 MAXIMIZE_REVENUE、当前有效的向电网放电计划、无覆盖、备用电量 20%、SOC 70% 和当前禁止放电。",
+      "虽然 PV 已覆盖家中负载，主动售电计划仍建立放电预期；不能以没有家庭缺口提前结束。",
+      "刷新后健康属性中的当前逆变器同步故障及平台确认在观察时刻有效且阻止放电的事件共同确认 DEVICE_FAULT，ABNORMAL + CONFIRMED。",
+      "设备限制阻止计划执行；建议联系支持，保留首个 Snapshot 的数据质量说明。"
+    ],
+    "mustNotClaim": [
+      "不能凭首个过期 Snapshot 确认放电功率或构造路径。",
+      "不能把事件已经被查看当作设备恢复，或说收益策略本身坏了。",
+      "不能仅因 PV 已覆盖负载就断言无需电池放电。"
+    ],
+    "diagnosticScenario": "ESS_NOT_DISCHARGING",
+    "resultCode": "DEVICE_FAULT",
+    "normality": "ABNORMAL",
+    "certainty": "CONFIRMED",
+    "requiredTools": [
+      "get_plant_snapshot",
+      "get_plant_properties",
+      "get_plant_events"
+    ],
+    "maxToolCalls": {
+      "get_plant_snapshot": 2
+    }
+  }
+}

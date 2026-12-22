@@ -1,0 +1,3 @@
+{"caseId":"tool-core-s01","scenarioRepository":"tool-service","scenario":"tests/fixtures/integration-scenario.yaml","plantLocalNow":"2026-09-08T19:30:00+08:00","expectedTool":"get_plant_context"}
+{"caseId":"tool-core-s03","scenarioRepository":"tool-service","scenario":"tests/fixtures/integration-scenario.yaml","plantLocalNow":"2026-09-08T19:30:00+08:00","expectedTool":"get_plant_snapshot"}
+{"caseId":"tool-core-d03","scenarioRepository":"generator","scenario":"scenarios/diagnostics/unexpected-grid-import--load-exceeds-local-supply.yaml","plantLocalNow":"2026-09-08T19:30:00+08:00","expectedTool":"diagnose_plant_behavior","diagnosticType":"UNEXPECTED_GRID_IMPORT"}

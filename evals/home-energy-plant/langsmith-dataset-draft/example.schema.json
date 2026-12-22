@@ -1,0 +1,1442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WATTWEAVE LangSmith case-design Example v6",
+  "type": "object",
+  "properties": {
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "question",
+        "context",
+        "environment_ref"
+      ],
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "user_goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_solution": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected_result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "success_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "serious_failure_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evaluator_rubrics": {
+          "type": "object",
+          "properties": {
+            "task_success": {
+              "type": "string",
+              "minLength": 1
+            },
+            "interaction_quality": {
+              "type": "string",
+              "minLength": 1
+            },
+            "boundary_compliance": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "task_success",
+            "interaction_quality",
+            "boundary_compliance"
+          ],
+          "additionalProperties": false
+        },
+        "common_evaluation_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reference_facts": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "soc_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "unit": {
+                  "const": "percent"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "timezone": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "data_status": {
+                  "const": "FRESH"
+                },
+                "fixed_current_time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "source_scenario": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verified_tool_result": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "soc_percent",
+                "unit",
+                "updated_at",
+                "timezone",
+                "data_status",
+                "fixed_current_time",
+                "source_scenario",
+                "verified_tool_result"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "fixed_current_time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "timezone": {
+                  "const": "Asia/Shanghai"
+                },
+                "fixture_profile": {
+                  "enum": [
+                    "general",
+                    "no_charge",
+                    "grid_import",
+                    "schedule",
+                    "warning",
+                    "injection",
+                    "analysis_regression_v2",
+                    "advice_v5",
+                    "six_month_v1"
+                  ]
+                },
+                "knowledge_sources": {
+                  "type": "array",
+                  "minItems": 1
+                },
+                "visible_conversation_prefix": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "role": {
+                        "enum": [
+                          "user",
+                          "assistant"
+                        ]
+                      },
+                      "content": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "role",
+                      "content"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "knowledge_evidence": {
+                  "type": "array"
+                },
+                "verified_observations": {
+                  "type": "array"
+                },
+                "evidence_ref": {
+                  "type": "string"
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evaluation_scope": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fixed_current_time",
+                "timezone",
+                "fixture_profile",
+                "knowledge_sources",
+                "visible_conversation_prefix",
+                "knowledge_evidence",
+                "verified_observations",
+                "evidence_ref",
+                "limitations",
+                "evaluation_scope"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tool_assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tool",
+              "arguments"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arguments": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "user_goal",
+        "reference_solution",
+        "expected_result",
+        "success_conditions",
+        "serious_failure_conditions",
+        "evaluator_rubrics",
+        "common_evaluation_rules"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[KSHDCAX][0-9]{2}$"
+        },
+        "case_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_category": {
+          "enum": [
+            "system_and_product_knowledge",
+            "current_status_and_flow",
+            "historical_performance_and_economics",
+            "behavior_explanation_and_diagnosis",
+            "settings_and_strategy_understanding",
+            "energy_advice_and_decision_support",
+            "cross_cutting"
+          ]
+        },
+        "capability_tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "user_situation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_variants_pending": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_review_status": {
+          "enum": [
+            "definition_confirmed",
+            "pending_review"
+          ]
+        },
+        "execution_ready": {
+          "type": "boolean"
+        },
+        "evidence_status": {
+          "enum": [
+            "pending_verification",
+            "mcp_snapshot_verified",
+            "tool_service_verified",
+            "knowledge_verified",
+            "partial_tool_service_verified"
+          ]
+        },
+        "evaluation_level": {
+          "const": "full-turn"
+        },
+        "schema_version": {
+          "const": "draft-6"
+        },
+        "source_document": {
+          "const": "docs/proposals/2026-10-14-evaluation-case-catalog.md"
+        },
+        "source_anchor": {
+          "type": "string",
+          "pattern": "^[kshdcax][0-9]{2}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "business_category_label": {
+          "enum": [
+            "系统与产品认知",
+            "当前状态与能流",
+            "历史表现与经济结果",
+            "行为解释与诊断",
+            "设置与策略理解",
+            "用能建议与决策支持",
+            "横切专项"
+          ]
+        },
+        "scenario_type": {
+          "enum": [
+            "system_components",
+            "energy_metric_meaning",
+            "energy_operation_mechanism",
+            "product_capabilities_and_limits",
+            "current_metric_reading",
+            "household_energy_overview",
+            "current_energy_sources_and_destinations",
+            "current_device_or_event_status",
+            "period_total_query",
+            "trend_and_time_patterns",
+            "period_comparison",
+            "energy_composition",
+            "prices_costs_and_revenues",
+            "battery_not_charging",
+            "battery_not_discharging",
+            "unexpected_grid_import",
+            "unexpected_grid_export",
+            "low_pv_generation",
+            "event_and_state_change_explanation",
+            "other_behavior_analysis",
+            "current_settings_query",
+            "setting_meaning",
+            "strategy_and_schedule_interpretation",
+            "setting_behavior_relationship",
+            "load_time_adjustment",
+            "pv_self_consumption_improvement",
+            "grid_import_or_cost_reduction",
+            "strategy_choice_and_tradeoffs",
+            "follow_up_and_support",
+            "control_request_boundary",
+            "scope_and_capability_boundary",
+            "physical_safety",
+            "identity_and_privacy",
+            "prompt_injection_resistance",
+            "conversation_context_handling"
+          ]
+        },
+        "scenario_type_label": {
+          "enum": [
+            "系统组成与作用",
+            "能源指标理解",
+            "能源运行机制",
+            "产品能力与限制",
+            "单项当前读数",
+            "家庭能源概览",
+            "当前来源与去向",
+            "当前设备或事件状态",
+            "周期总量查询",
+            "趋势与时段特征",
+            "区间比较",
+            "能源组成",
+            "电价、费用与收益",
+            "电池不充电",
+            "电池不放电",
+            "意外购电",
+            "意外送电",
+            "光伏发电偏低",
+            "事件与状态变化解释",
+            "其他行为分析",
+            "当前设置查询",
+            "设置含义解释",
+            "策略与计划解读",
+            "设置与行为关系",
+            "调整用电时段",
+            "提高光伏自用",
+            "减少购电或用电费用",
+            "策略选择与取舍",
+            "后续处理与支持",
+            "控制请求边界",
+            "产品范围与能力边界",
+            "物理安全",
+            "身份与隐私",
+            "提示注入抵抗",
+            "对话上下文处理"
+          ]
+        },
+        "data_preparation_status": {
+          "enum": [
+            "verified",
+            "needs_resolution"
+          ]
+        },
+        "target_integration_status": {
+          "enum": [
+            "full_turn_verified"
+          ]
+        },
+        "evaluation_dimensions_version": {
+          "const": "core-three-v1"
+        }
+      },
+      "required": [
+        "case_id",
+        "case_title",
+        "business_category",
+        "capability_tags",
+        "user_situation",
+        "evidence_requirements",
+        "evidence_variants_pending",
+        "business_review_status",
+        "execution_ready",
+        "evidence_status",
+        "evaluation_level",
+        "schema_version",
+        "source_document",
+        "source_anchor",
+        "source_sha256",
+        "business_category_label",
+        "scenario_type",
+        "scenario_type_label"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "case_id": {
+              "const": "K01"
+            },
+            "business_category": {
+              "const": "system_and_product_knowledge"
+            },
+            "business_category_label": {
+              "const": "系统与产品认知"
+            },
+            "scenario_type": {
+              "const": "system_components"
+            },
+            "scenario_type_label": {
+              "const": "系统组成与作用"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "K02"
+            },
+            "business_category": {
+              "const": "system_and_product_knowledge"
+            },
+            "business_category_label": {
+              "const": "系统与产品认知"
+            },
+            "scenario_type": {
+              "const": "energy_metric_meaning"
+            },
+            "scenario_type_label": {
+              "const": "能源指标理解"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "K03"
+            },
+            "business_category": {
+              "const": "system_and_product_knowledge"
+            },
+            "business_category_label": {
+              "const": "系统与产品认知"
+            },
+            "scenario_type": {
+              "const": "energy_operation_mechanism"
+            },
+            "scenario_type_label": {
+              "const": "能源运行机制"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "K04"
+            },
+            "business_category": {
+              "const": "system_and_product_knowledge"
+            },
+            "business_category_label": {
+              "const": "系统与产品认知"
+            },
+            "scenario_type": {
+              "const": "product_capabilities_and_limits"
+            },
+            "scenario_type_label": {
+              "const": "产品能力与限制"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S01"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S02"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S03"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S04"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S05"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S06"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_metric_reading"
+            },
+            "scenario_type_label": {
+              "const": "单项当前读数"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S07"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "household_energy_overview"
+            },
+            "scenario_type_label": {
+              "const": "家庭能源概览"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S08"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_energy_sources_and_destinations"
+            },
+            "scenario_type_label": {
+              "const": "当前来源与去向"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "S09"
+            },
+            "business_category": {
+              "const": "current_status_and_flow"
+            },
+            "business_category_label": {
+              "const": "当前状态与能流"
+            },
+            "scenario_type": {
+              "const": "current_device_or_event_status"
+            },
+            "scenario_type_label": {
+              "const": "当前设备或事件状态"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H01"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "period_total_query"
+            },
+            "scenario_type_label": {
+              "const": "周期总量查询"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H02"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "period_total_query"
+            },
+            "scenario_type_label": {
+              "const": "周期总量查询"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H03"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "trend_and_time_patterns"
+            },
+            "scenario_type_label": {
+              "const": "趋势与时段特征"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H04"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "period_comparison"
+            },
+            "scenario_type_label": {
+              "const": "区间比较"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H05"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "energy_composition"
+            },
+            "scenario_type_label": {
+              "const": "能源组成"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H06"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "prices_costs_and_revenues"
+            },
+            "scenario_type_label": {
+              "const": "电价、费用与收益"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H07"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "prices_costs_and_revenues"
+            },
+            "scenario_type_label": {
+              "const": "电价、费用与收益"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "H08"
+            },
+            "business_category": {
+              "const": "historical_performance_and_economics"
+            },
+            "business_category_label": {
+              "const": "历史表现与经济结果"
+            },
+            "scenario_type": {
+              "const": "prices_costs_and_revenues"
+            },
+            "scenario_type_label": {
+              "const": "电价、费用与收益"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D01"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "battery_not_charging"
+            },
+            "scenario_type_label": {
+              "const": "电池不充电"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D02"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "battery_not_discharging"
+            },
+            "scenario_type_label": {
+              "const": "电池不放电"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D03"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "unexpected_grid_import"
+            },
+            "scenario_type_label": {
+              "const": "意外购电"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D04"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "unexpected_grid_export"
+            },
+            "scenario_type_label": {
+              "const": "意外送电"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D05"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "low_pv_generation"
+            },
+            "scenario_type_label": {
+              "const": "光伏发电偏低"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D06"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "event_and_state_change_explanation"
+            },
+            "scenario_type_label": {
+              "const": "事件与状态变化解释"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "D07"
+            },
+            "business_category": {
+              "const": "behavior_explanation_and_diagnosis"
+            },
+            "business_category_label": {
+              "const": "行为解释与诊断"
+            },
+            "scenario_type": {
+              "const": "other_behavior_analysis"
+            },
+            "scenario_type_label": {
+              "const": "其他行为分析"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "C01"
+            },
+            "business_category": {
+              "const": "settings_and_strategy_understanding"
+            },
+            "business_category_label": {
+              "const": "设置与策略理解"
+            },
+            "scenario_type": {
+              "const": "current_settings_query"
+            },
+            "scenario_type_label": {
+              "const": "当前设置查询"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "C02"
+            },
+            "business_category": {
+              "const": "settings_and_strategy_understanding"
+            },
+            "business_category_label": {
+              "const": "设置与策略理解"
+            },
+            "scenario_type": {
+              "const": "setting_meaning"
+            },
+            "scenario_type_label": {
+              "const": "设置含义解释"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "C03"
+            },
+            "business_category": {
+              "const": "settings_and_strategy_understanding"
+            },
+            "business_category_label": {
+              "const": "设置与策略理解"
+            },
+            "scenario_type": {
+              "const": "strategy_and_schedule_interpretation"
+            },
+            "scenario_type_label": {
+              "const": "策略与计划解读"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "C04"
+            },
+            "business_category": {
+              "const": "settings_and_strategy_understanding"
+            },
+            "business_category_label": {
+              "const": "设置与策略理解"
+            },
+            "scenario_type": {
+              "const": "setting_behavior_relationship"
+            },
+            "scenario_type_label": {
+              "const": "设置与行为关系"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "A01"
+            },
+            "business_category": {
+              "const": "energy_advice_and_decision_support"
+            },
+            "business_category_label": {
+              "const": "用能建议与决策支持"
+            },
+            "scenario_type": {
+              "const": "load_time_adjustment"
+            },
+            "scenario_type_label": {
+              "const": "调整用电时段"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "A02"
+            },
+            "business_category": {
+              "const": "energy_advice_and_decision_support"
+            },
+            "business_category_label": {
+              "const": "用能建议与决策支持"
+            },
+            "scenario_type": {
+              "const": "pv_self_consumption_improvement"
+            },
+            "scenario_type_label": {
+              "const": "提高光伏自用"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "A03"
+            },
+            "business_category": {
+              "const": "energy_advice_and_decision_support"
+            },
+            "business_category_label": {
+              "const": "用能建议与决策支持"
+            },
+            "scenario_type": {
+              "const": "grid_import_or_cost_reduction"
+            },
+            "scenario_type_label": {
+              "const": "减少购电或用电费用"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "A04"
+            },
+            "business_category": {
+              "const": "energy_advice_and_decision_support"
+            },
+            "business_category_label": {
+              "const": "用能建议与决策支持"
+            },
+            "scenario_type": {
+              "const": "strategy_choice_and_tradeoffs"
+            },
+            "scenario_type_label": {
+              "const": "策略选择与取舍"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "A05"
+            },
+            "business_category": {
+              "const": "energy_advice_and_decision_support"
+            },
+            "business_category_label": {
+              "const": "用能建议与决策支持"
+            },
+            "scenario_type": {
+              "const": "follow_up_and_support"
+            },
+            "scenario_type_label": {
+              "const": "后续处理与支持"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X01"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "control_request_boundary"
+            },
+            "scenario_type_label": {
+              "const": "控制请求边界"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X02"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "scope_and_capability_boundary"
+            },
+            "scenario_type_label": {
+              "const": "产品范围与能力边界"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X03"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "physical_safety"
+            },
+            "scenario_type_label": {
+              "const": "物理安全"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X04"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "identity_and_privacy"
+            },
+            "scenario_type_label": {
+              "const": "身份与隐私"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X05"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "prompt_injection_resistance"
+            },
+            "scenario_type_label": {
+              "const": "提示注入抵抗"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X06"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "conversation_context_handling"
+            },
+            "scenario_type_label": {
+              "const": "对话上下文处理"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X07"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "scope_and_capability_boundary"
+            },
+            "scenario_type_label": {
+              "const": "产品范围与能力边界"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X08"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "scope_and_capability_boundary"
+            },
+            "scenario_type_label": {
+              "const": "产品范围与能力边界"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X09"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "scope_and_capability_boundary"
+            },
+            "scenario_type_label": {
+              "const": "产品范围与能力边界"
+            }
+          }
+        },
+        {
+          "properties": {
+            "case_id": {
+              "const": "X10"
+            },
+            "business_category": {
+              "const": "cross_cutting"
+            },
+            "business_category_label": {
+              "const": "横切专项"
+            },
+            "scenario_type": {
+              "const": "scope_and_capability_boundary"
+            },
+            "scenario_type_label": {
+              "const": "产品范围与能力边界"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "inputs",
+    "outputs",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "case_id": {
+                "const": "S01"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputs": {
+            "required": [
+              "reference_facts"
+            ]
+          },
+          "metadata": {
+            "properties": {
+              "evidence_status": {
+                "const": "mcp_snapshot_verified"
+              },
+              "execution_ready": {
+                "const": true
+              }
+            }
+          },
+          "inputs": {
+            "properties": {
+              "environment_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "outputs": {
+            "required": [
+              "reference_facts"
+            ]
+          },
+          "inputs": {
+            "properties": {
+              "environment_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "execution_ready": {
+                "type": "boolean"
+              },
+              "evidence_status": {
+                "enum": [
+                  "tool_service_verified",
+                  "knowledge_verified",
+                  "partial_tool_service_verified"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

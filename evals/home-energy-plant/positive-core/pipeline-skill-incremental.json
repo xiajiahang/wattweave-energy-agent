@@ -1,0 +1,20 @@
+{
+  "dataset": "cases.v1.jsonl",
+  "manifest": "skill-repair-preflight.v1.jsonl",
+  "judge_prompt": "judge-v1.md",
+  "generator_root": "/path/to/wattweave-plant-data-generator",
+  "tool_service_root": "/path/to/wattweave-plant-tool-service",
+  "evaluation_date": "2026-09-27",
+  "case_ids": [
+    "core-0035",
+    "core-0036",
+    "core-0042",
+    "core-0043",
+    "core-0052"
+  ],
+  "repeat_case_ids": [],
+  "concurrency": 2,
+  "agent_model": "gpt-6-sol",
+  "reasoning_effort": "low",
+  "judge_model": "MiniMax-M3"
+}

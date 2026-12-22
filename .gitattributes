@@ -1,0 +1,6 @@
+# Preserve upstream library/license bytes and generated diagram receipts.
+docs/writing/demo/video/assets/gsap.min.js -whitespace
+docs/writing/demo/video/launch/assets/gsap.min.js -whitespace
+docs/writing/demo/video/assets/*-OFL.txt -whitespace
+docs/writing/demo/video/launch/assets/*-OFL.txt -whitespace
+.archify/**/*.html -whitespace

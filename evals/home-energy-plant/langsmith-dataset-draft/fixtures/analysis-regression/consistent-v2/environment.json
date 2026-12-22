@@ -1,0 +1,7 @@
+{
+  "database_path": "/tmp/wattweave-analysis-regression-consistent-v2-20261015.sqlite3",
+  "plant_id": "plant-eval-analysis-regression-v2",
+  "clock": "2026-10-03T19:30:00+08:00",
+  "scenario_path": "./evals/home-energy-plant/langsmith-dataset-draft/fixtures/analysis-regression/consistent-v2/scenario.json.gz",
+  "scenario_sha256": "789a8ff0bbddaee4b2515b87ace85aa2d9b6a57f6ba6fb2250a21bf734c30651"
+}

@@ -1,0 +1,29 @@
+{
+  "reserve-conversation": {
+    "t1": [
+      {
+        "content": "已记住晚间保留备用电量的目标。"
+      }
+    ],
+    "t2": [
+      {
+        "content": "你希望晚上保留备用电量。"
+      }
+    ],
+    "t3": [
+      {
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "get_current_time",
+            "args": {},
+            "id": "current-time-t3"
+          }
+        ]
+      },
+      {
+        "content": "你希望保留备用电量。停电保障需要结合可用电量和负载判断，不能仅凭配置作出承诺。"
+      }
+    ]
+  }
+}

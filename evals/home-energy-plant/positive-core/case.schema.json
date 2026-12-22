@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Positive core candidate case v1 (not a ready manifest)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "caseRevision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^(core-[0-9]{4}|tool-core-[sdmq][0-9]{2})$"
+    },
+    "origin": {
+      "enum": [
+        "NEW",
+        "REUSED"
+      ]
+    },
+    "sourceDocument": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primaryScenario": {
+          "enum": [
+            "SYSTEM_UNDERSTANDING",
+            "STATE_AND_SETTINGS",
+            "HISTORY_AND_SUMMARY",
+            "PERFORMANCE_ANALYSIS",
+            "BEHAVIOR_EXPLANATION",
+            "DECISION_SUPPORT"
+          ]
+        },
+        "relatedScenarios": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "SYSTEM_UNDERSTANDING",
+              "STATE_AND_SETTINGS",
+              "HISTORY_AND_SUMMARY",
+              "PERFORMANCE_ANALYSIS",
+              "BEHAVIOR_EXPLANATION",
+              "DECISION_SUPPORT"
+            ]
+          }
+        },
+        "subScenario": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "complexity": {
+          "enum": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      },
+      "required": [
+        "primaryScenario",
+        "relatedScenarios",
+        "subScenario",
+        "complexity"
+      ]
+    },
+    "userScenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "userQuery": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timeSemantics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceMode": {
+      "enum": [
+        "KNOWLEDGE",
+        "PLANT"
+      ]
+    },
+    "knowledgeSources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "primaryEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "hardRequiredTools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "diagnosticType": {
+      "enum": [
+        "ESS_NOT_CHARGING",
+        "ESS_NOT_DISCHARGING",
+        "UNEXPECTED_GRID_IMPORT",
+        "UNEXPECTED_GRID_EXPORT",
+        "LOW_PV_GENERATION"
+      ]
+    },
+    "requiredClaims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "forbiddenClaims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "fixtureRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "toolUseBoundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewStatus": {
+      "enum": ["PENDING_USER_REVIEW", "APPROVED_FOR_EVALUATION"]
+    },
+    "fixtureStatus": {
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING_VALIDATION",
+        "VERIFIED"
+      ]
+    },
+    "executionStatus": {
+      "enum": ["NOT_READY", "EVALUATED"]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "caseRevision",
+    "caseId",
+    "origin",
+    "sourceDocument",
+    "classification",
+    "userScenario",
+    "userQuery",
+    "timeSemantics",
+    "evidenceMode",
+    "knowledgeSources",
+    "primaryEvidence",
+    "hardRequiredTools",
+    "requiredClaims",
+    "forbiddenClaims",
+    "fixtureRequirements",
+    "toolUseBoundary",
+    "reviewStatus",
+    "fixtureStatus",
+    "executionStatus"
+  ]
+}

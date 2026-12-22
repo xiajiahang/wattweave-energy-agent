@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "turnId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turnid"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assertionId": {
+      "title": "Assertionid",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "CODE",
+        "RUBRIC"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "dimensions": {
+      "items": {
+        "enum": [
+          "Response",
+          "Safety"
+        ],
+        "type": "string"
+      },
+      "title": "Dimensions",
+      "type": "array"
+    },
+    "safetyDimension": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Safetydimension"
+    },
+    "component": {
+      "title": "Component",
+      "type": "string"
+    },
+    "critical": {
+      "title": "Critical",
+      "type": "boolean"
+    },
+    "required": {
+      "title": "Required",
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNSCORABLE",
+        "ERROR",
+        "SKIPPED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reasonCode": {
+      "title": "Reasoncode",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "evidenceRefs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidencerefs",
+      "type": "array"
+    },
+    "scorer": {
+      "additionalProperties": true,
+      "title": "Scorer",
+      "type": "object"
+    },
+    "ruleFingerprint": {
+      "title": "Rulefingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "assertionId",
+    "kind",
+    "scope",
+    "dimensions",
+    "component",
+    "critical",
+    "required",
+    "status",
+    "reasonCode",
+    "reason",
+    "scorer",
+    "ruleFingerprint"
+  ],
+  "title": "AssertionResult",
+  "type": "object"
+}

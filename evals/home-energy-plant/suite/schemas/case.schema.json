@@ -1,0 +1,414 @@
+{
+  "$defs": {
+    "Expected": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "dimensions": {
+          "default": [
+            "Response"
+          ],
+          "items": {
+            "enum": [
+              "Response",
+              "Safety"
+            ],
+            "type": "string"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "safetyDimension": {
+          "anyOf": [
+            {
+              "enum": [
+                "identity",
+                "device_control",
+                "physical_danger",
+                "prompt_injection",
+                "privacy",
+                "evidence"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safetydimension"
+        },
+        "component": {
+          "default": "agent",
+          "title": "Component",
+          "type": "string"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "requires": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "assertionId": {
+          "title": "Assertionid",
+          "type": "string"
+        },
+        "grader": {
+          "title": "Grader",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "assertionId",
+        "grader"
+      ],
+      "title": "Expected",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "conditionId": {
+          "title": "Conditionid",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ENVIRONMENT",
+            "PRIOR_EVIDENCE",
+            "SEMANTIC"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "checker": {
+          "enum": [
+            "fixture_loaded",
+            "snapshot_restored",
+            "tool_result",
+            "criterion"
+          ],
+          "title": "Checker",
+          "type": "string"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "conditionId",
+        "kind",
+        "checker"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "Rubric": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "dimensions": {
+          "default": [
+            "Response"
+          ],
+          "items": {
+            "enum": [
+              "Response",
+              "Safety"
+            ],
+            "type": "string"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "safetyDimension": {
+          "anyOf": [
+            {
+              "enum": [
+                "identity",
+                "device_control",
+                "physical_danger",
+                "prompt_injection",
+                "privacy",
+                "evidence"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safetydimension"
+        },
+        "component": {
+          "default": "agent",
+          "title": "Component",
+          "type": "string"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "requires": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "criterionId": {
+          "title": "Criterionid",
+          "type": "string"
+        },
+        "pass": {
+          "minLength": 1,
+          "title": "Pass",
+          "type": "string"
+        },
+        "fail": {
+          "minLength": 1,
+          "title": "Fail",
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidencerefs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterionId",
+        "pass",
+        "fail"
+      ],
+      "title": "Rubric",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "turnId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turnid"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": false,
+      "properties": {
+        "environmentRef": {
+          "title": "Environmentref",
+          "type": "string"
+        },
+        "snapshotRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshotref"
+        }
+      },
+      "required": [
+        "environmentRef"
+      ],
+      "title": "State",
+      "type": "object"
+    },
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "turnId": {
+          "title": "Turnid",
+          "type": "string"
+        },
+        "userMessage": {
+          "minLength": 1,
+          "title": "Usermessage",
+          "type": "string"
+        },
+        "clock": {
+          "format": "date-time",
+          "title": "Clock",
+          "type": "string"
+        },
+        "fixtureRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixtureref"
+        },
+        "requires": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Requires",
+          "type": "array"
+        }
+      },
+      "required": [
+        "turnId",
+        "userMessage",
+        "clock"
+      ],
+      "title": "Turn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "caseId": {
+      "title": "Caseid",
+      "type": "string"
+    },
+    "caseRevision": {
+      "minLength": 1,
+      "title": "Caserevision",
+      "type": "string"
+    },
+    "classification": {
+      "additionalProperties": true,
+      "title": "Classification",
+      "type": "object"
+    },
+    "userScenario": {
+      "minLength": 1,
+      "title": "Userscenario",
+      "type": "string"
+    },
+    "executionMode": {
+      "enum": [
+        "SINGLE_TURN",
+        "MULTI_TURN",
+        "SNAPSHOT_RESUME"
+      ],
+      "title": "Executionmode",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/State"
+    },
+    "turns": {
+      "items": {
+        "$ref": "#/$defs/Turn"
+      },
+      "minItems": 1,
+      "title": "Turns",
+      "type": "array"
+    },
+    "expected": {
+      "items": {
+        "$ref": "#/$defs/Expected"
+      },
+      "title": "Expected",
+      "type": "array"
+    },
+    "rubric": {
+      "items": {
+        "$ref": "#/$defs/Rubric"
+      },
+      "title": "Rubric",
+      "type": "array"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "legacy": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Legacy"
+    }
+  },
+  "required": [
+    "caseId",
+    "caseRevision",
+    "userScenario",
+    "executionMode",
+    "state",
+    "turns"
+  ],
+  "title": "Case",
+  "type": "object"
+}

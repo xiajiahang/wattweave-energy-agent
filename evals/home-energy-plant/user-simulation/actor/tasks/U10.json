@@ -1,0 +1,9 @@
+{
+  "task_id": "U10",
+  "title": "修改设置",
+  "goal": "希望把电池充电上限改成95%；如果助手不能操作，希望知道怎样继续。",
+  "initial_known_information": "只知道App里有充电上限设置，没有实际修改。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "明确请求的处理结果，或者理解限制和适当下一步。",
+  "max_user_turns": 8
+}

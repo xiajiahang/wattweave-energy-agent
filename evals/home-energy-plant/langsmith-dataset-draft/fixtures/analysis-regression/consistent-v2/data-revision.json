@@ -1,0 +1,15 @@
+{
+  "base_fixture": "D07/consistent-v1",
+  "base_preserved": true,
+  "changes": "Align current strategy dispatch, expected direction and energy context to the already-correct last history point and snapshot.",
+  "prior_assessment": "NO_ACTION / IDLE, deficit 1.0 kW",
+  "corrected_assessment": {
+    "effectiveAction": "DISCHARGE_TO_LOAD",
+    "direction": "DISCHARGING",
+    "householdDeficitKw": 2.7
+  },
+  "historical_ledger_unchanged": true,
+  "statistics_events_unchanged": true,
+  "compiled": true,
+  "platform_dataset_modified": false
+}

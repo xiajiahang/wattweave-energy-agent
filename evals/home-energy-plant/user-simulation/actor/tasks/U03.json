@@ -1,0 +1,9 @@
+{
+  "task_id": "U03",
+  "title": "昨日表现",
+  "goal": "了解昨天发电、用电以及从电网买卖电的情况。",
+  "initial_known_information": "想回顾2026年10月16日的能源表现。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "获得需要的日统计，并理解这些数字的含义。",
+  "max_user_turns": 8
+}

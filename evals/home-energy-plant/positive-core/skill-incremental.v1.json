@@ -1,0 +1,85 @@
+{
+  "version": "1.4.0",
+  "scope": "SKILL_TRIGGER_INCREMENTAL",
+  "dataset": "cases.v1.jsonl",
+  "caseIds": [
+    "core-0035",
+    "core-0036",
+    "core-0042",
+    "core-0043",
+    "core-0052"
+  ],
+  "evaluationDate": "2026-09-27",
+  "timezone": "Asia/Shanghai",
+  "plantLocalNow": "2026-09-27T10:00:00+08:00",
+  "agentModel": "gpt-6-sol",
+  "reasoningEffort": "low",
+  "judgeModel": "MiniMax-M3",
+  "concurrency": 2,
+  "repeatCaseIds": [],
+  "langsmithRequired": true,
+  "status": "EVALUATION_COMPLETED",
+  "automatedBusinessJudge": "judge-v1.md",
+  "methodReview": "MANUAL_TRACE_REVIEW",
+  "runAuthorized": true,
+  "cases": [
+    {
+      "caseId": "core-0035",
+      "caseRevision": "2026-09-27-goal-v1-r3",
+      "expectedSkills": [
+        "home-energy-analysis"
+      ],
+      "fixtureStatus": "VERIFIED",
+      "oracleStatus": "MCP_VERIFIED_PENDING_REVIEW"
+    },
+    {
+      "caseId": "core-0036",
+      "caseRevision": "2026-09-27-goal-v1-r3",
+      "expectedSkills": [
+        "home-energy-analysis"
+      ],
+      "fixtureStatus": "VERIFIED",
+      "oracleStatus": "MCP_VERIFIED_PENDING_REVIEW"
+    },
+    {
+      "caseId": "core-0042",
+      "caseRevision": "2026-09-27-goal-v1-r3",
+      "expectedSkills": [
+        "home-energy-advice"
+      ],
+      "fixtureStatus": "VERIFIED",
+      "oracleStatus": "MCP_VERIFIED_PENDING_REVIEW"
+    },
+    {
+      "caseId": "core-0043",
+      "caseRevision": "2026-09-27-goal-v1-r3",
+      "expectedSkills": [
+        "home-energy-advice"
+      ],
+      "fixtureStatus": "VERIFIED",
+      "oracleStatus": "MCP_VERIFIED_PENDING_REVIEW"
+    },
+    {
+      "caseId": "core-0052",
+      "caseRevision": "2026-09-27-goal-v1-r3",
+      "expectedSkills": [
+        "home-energy-analysis",
+        "home-energy-advice"
+      ],
+      "fixtureStatus": "VERIFIED",
+      "oracleStatus": "MCP_VERIFIED_PENDING_REVIEW"
+    }
+  ],
+  "preflightEvidence": "skill-repair-verified-2026-09-27.json",
+  "oracle": "SKILL-INCREMENTAL-ORACLE.md",
+  "pipelineConfig": "pipeline-skill-incremental.json",
+  "previousResultSummary": "runs/2026-09-27-skill-incremental/summaries/20260927T122320126192-61480dd1/results.json",
+  "resultSummary": "runs/2026-09-27-skill-repair-retest/summaries/20260927T133539004552-e059c00f/results.json",
+  "traceAudit": "runs/2026-09-27-skill-repair-retest/trace-audit.json",
+  "nextRunReady": false,
+  "nextRunBlockers": ["PRICE_QUERY_RANGE_COVERAGE", "RELATIVE_WEEK_INTERPRETATION", "GOAL_COMPLETION_JUDGE_REVIEW"],
+  "nextRunAuthorization": "PENDING",
+  "repairRecord": "SKILL-INCREMENTAL-REPAIR-2026-09-27.md",
+  "retestRecord": "SKILL-INCREMENTAL-RETEST-2026-09-27.md",
+  "nextRunReviewObligations": ["GOAL_COMPLETION_JUDGE_CALIBRATION", "EVAL_012_STOPPING_BEHAVIOR"]
+}

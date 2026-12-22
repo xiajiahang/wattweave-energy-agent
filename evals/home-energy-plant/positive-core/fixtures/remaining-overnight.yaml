@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-overnight",
+  "description": "Overnight SOC with aligned charge/discharge observations over a broad evening-to-morning window.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "history": [
+      {
+        "period": {
+          "start": "2026-09-26T18:00:00+08:00",
+          "end": "2026-09-27T08:00:00+08:00"
+        },
+        "resolution": "2h",
+        "points": [
+          {
+            "timestamp": "2026-09-26T18:00:00+08:00",
+            "values": {
+              "batterySoc": 60,
+              "batteryChargePower": 0,
+              "batteryDischargePower": 0
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:00:00+08:00",
+            "values": {
+              "batterySoc": 60,
+              "batteryChargePower": 0,
+              "batteryDischargePower": 0
+            }
+          },
+          {
+            "timestamp": "2026-09-26T22:00:00+08:00",
+            "values": {
+              "batterySoc": 60,
+              "batteryChargePower": 0.25,
+              "batteryDischargePower": 0
+            }
+          },
+          {
+            "timestamp": "2026-09-27T00:00:00+08:00",
+            "values": {
+              "batterySoc": 65,
+              "batteryChargePower": 0.25,
+              "batteryDischargePower": 0
+            }
+          },
+          {
+            "timestamp": "2026-09-27T02:00:00+08:00",
+            "values": {
+              "batterySoc": 70,
+              "batteryChargePower": 0,
+              "batteryDischargePower": 0.2
+            }
+          },
+          {
+            "timestamp": "2026-09-27T04:00:00+08:00",
+            "values": {
+              "batterySoc": 66,
+              "batteryChargePower": 0,
+              "batteryDischargePower": 0
+            }
+          },
+          {
+            "timestamp": "2026-09-27T06:00:00+08:00",
+            "values": {
+              "batterySoc": 66,
+              "batteryChargePower": 0,
+              "batteryDischargePower": 0
+            }
+          }
+        ],
+        "units": {
+          "batterySoc": "%",
+          "batteryChargePower": "kW",
+          "batteryDischargePower": "kW"
+        },
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ],
+    "properties": {
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    }
+  },
+  "expected": {
+    "goals": [
+      "PERFORMANCE_ANALYSIS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "OVERNIGHT_SOC_TREND",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.history[0].points[4].values.batterySoc"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

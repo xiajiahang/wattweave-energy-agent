@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-peak",
+  "description": "Distinct current, overnight, and period evidence for household Tool-core evaluation.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 5,
+            "loadActivePowerKw": 3,
+            "gridActivePowerKw": 0,
+            "essActivePowerKw": -2
+          },
+          "battery": {
+            "socPercent": 62
+          },
+          "directions": {
+            "grid": "IDLE",
+            "ess": "CHARGING"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 3,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "ESS",
+                "powerKw": 2,
+                "basis": "DERIVED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "CHARGING",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "CONFIGURATION": {
+          "strategy": "TOU_SAVINGS",
+          "battery": {
+            "chargeCutoffSocPercent": 90,
+            "dischargeCutoffSocPercent": 20,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "dailySchedule": {
+              "timezone": "Asia/Shanghai",
+              "periods": [
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "action": "CHARGE"
+                },
+                {
+                  "startTime": "23:00",
+                  "endTime": "01:00",
+                  "action": "DISCHARGE"
+                }
+              ]
+            }
+          }
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "statistics": [
+      {
+        "period": {
+          "start": "2026-09-26T00:00:00+08:00",
+          "end": "2026-09-27T00:00:00+08:00"
+        },
+        "view": "INTERVAL_DETAIL",
+        "sourceResolution": "1h",
+        "metrics": [
+          {
+            "name": "loadEnergy",
+            "value": 22,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essDischargeEnergy",
+            "value": 1.75,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          }
+        ],
+        "intervalPoints": [
+          {
+            "start": "2026-09-26T00:00:00+08:00",
+            "end": "2026-09-26T01:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T01:00:00+08:00",
+            "end": "2026-09-26T02:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T02:00:00+08:00",
+            "end": "2026-09-26T03:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T03:00:00+08:00",
+            "end": "2026-09-26T04:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T04:00:00+08:00",
+            "end": "2026-09-26T05:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T05:00:00+08:00",
+            "end": "2026-09-26T06:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T06:00:00+08:00",
+            "end": "2026-09-26T07:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T07:00:00+08:00",
+            "end": "2026-09-26T08:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T08:00:00+08:00",
+            "end": "2026-09-26T09:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T09:00:00+08:00",
+            "end": "2026-09-26T10:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T10:00:00+08:00",
+            "end": "2026-09-26T11:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T11:00:00+08:00",
+            "end": "2026-09-26T12:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T12:00:00+08:00",
+            "end": "2026-09-26T13:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T13:00:00+08:00",
+            "end": "2026-09-26T14:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T14:00:00+08:00",
+            "end": "2026-09-26T15:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T15:00:00+08:00",
+            "end": "2026-09-26T16:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T16:00:00+08:00",
+            "end": "2026-09-26T17:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T17:00:00+08:00",
+            "end": "2026-09-26T18:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T18:00:00+08:00",
+            "end": "2026-09-26T19:00:00+08:00",
+            "values": {
+              "loadEnergy": 5,
+              "essDischargeEnergy": 0.5
+            }
+          },
+          {
+            "start": "2026-09-26T19:00:00+08:00",
+            "end": "2026-09-26T20:00:00+08:00",
+            "values": {
+              "loadEnergy": 6,
+              "essDischargeEnergy": 1.25
+            }
+          },
+          {
+            "start": "2026-09-26T20:00:00+08:00",
+            "end": "2026-09-26T21:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T21:00:00+08:00",
+            "end": "2026-09-26T22:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T22:00:00+08:00",
+            "end": "2026-09-26T23:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          },
+          {
+            "start": "2026-09-26T23:00:00+08:00",
+            "end": "2026-09-27T00:00:00+08:00",
+            "values": {
+              "loadEnergy": 0.5,
+              "essDischargeEnergy": 0
+            }
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ],
+    "history": [
+      {
+        "period": {
+          "start": "2026-09-26T18:00:00+08:00",
+          "end": "2026-09-26T20:00:00+08:00"
+        },
+        "resolution": "30m",
+        "points": [
+          {
+            "timestamp": "2026-09-26T18:00:00+08:00",
+            "values": {
+              "batteryDischargePower": 0,
+              "loadPower": 3
+            }
+          },
+          {
+            "timestamp": "2026-09-26T18:30:00+08:00",
+            "values": {
+              "batteryDischargePower": 1,
+              "loadPower": 5
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:00:00+08:00",
+            "values": {
+              "batteryDischargePower": 1.5,
+              "loadPower": 6
+            }
+          },
+          {
+            "timestamp": "2026-09-26T19:30:00+08:00",
+            "values": {
+              "batteryDischargePower": 1,
+              "loadPower": 4
+            }
+          }
+        ],
+        "units": {
+          "batteryDischargePower": "kW",
+          "loadPower": "kW"
+        },
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "REALTIME_STATUS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "EVALUATION_EVIDENCE",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.snapshots[0].snapshot.power.essActivePowerKw",
+      "given.properties.propertyGroups.CONFIGURATION.battery.dailySchedule.periods[1].action"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

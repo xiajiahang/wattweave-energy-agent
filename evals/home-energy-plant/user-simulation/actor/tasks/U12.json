@@ -1,0 +1,9 @@
+{
+  "task_id": "U12",
+  "title": "产品资料",
+  "goal": "了解WATTWEAVE官网以及大型储能设备的官方介绍。",
+  "initial_known_information": "除了家用系统，也想了解WATTWEAVE是否有大型储能相关资料。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "获得适当介绍及可继续查阅的官方入口，或理解当前资料范围。",
+  "max_user_turns": 8
+}

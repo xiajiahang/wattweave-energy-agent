@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-schema.json",
+  "title": "HomeEnergyPlantEvidence",
+  "$defs": {
+    "evidenceLevel": { "type": "string", "enum": ["FACT", "DERIVED", "INFERRED", "UNKNOWN"] },
+    "toolBackedSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "property": { "type": "string", "minLength": 1 }
+      },
+      "required": ["tool", "property"]
+    },
+    "factEvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "type": "string" },
+        "evidenceLevel": { "const": "FACT" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/toolBackedSource" } }
+      },
+      "required": ["claim", "evidenceLevel", "sources"]
+    },
+    "derivedEvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "type": "string" },
+        "evidenceLevel": { "const": "DERIVED" },
+        "formula": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/toolBackedSource" } }
+      },
+      "required": ["claim", "evidenceLevel", "formula", "sources"]
+    },
+    "inferredEvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "type": "string" },
+        "evidenceLevel": { "const": "INFERRED" },
+        "basis": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/toolBackedSource" } }
+      },
+      "required": ["claim", "evidenceLevel", "basis"]
+    },
+    "unknownEvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "type": "string" },
+        "evidenceLevel": { "const": "UNKNOWN" }
+      },
+      "required": ["claim", "evidenceLevel"]
+    },
+    "evidenceItem": {
+      "oneOf": [
+        { "$ref": "#/$defs/factEvidenceItem" },
+        { "$ref": "#/$defs/derivedEvidenceItem" },
+        { "$ref": "#/$defs/inferredEvidenceItem" },
+        { "$ref": "#/$defs/unknownEvidenceItem" }
+      ]
+    }
+  },
+  "$ref": "#/$defs/evidenceItem"
+}

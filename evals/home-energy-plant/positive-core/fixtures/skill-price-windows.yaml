@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.0",
+  "id": "skill-price-windows",
+  "description": "Deterministic household energy evidence; no analysis or recommendations in tool data.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 3,
+            "loadActivePowerKw": 1,
+            "gridActivePowerKw": -1,
+            "essActivePowerKw": -1
+          },
+          "battery": {
+            "socPercent": 60
+          },
+          "directions": {
+            "grid": "EXPORTING",
+            "ess": "CHARGING"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 1,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "ESS",
+                "powerKw": 1,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "GRID",
+                "powerKw": 1,
+                "basis": "MEASURED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "CHARGING",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "CONFIGURATION": {
+          "strategy": "SELF_CONSUMPTION",
+          "battery": {
+            "chargeCutoffSocPercent": 90,
+            "dischargeCutoffSocPercent": 20,
+            "backupReserveSocPercent": 30,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "dailySchedule": {
+              "timezone": "Asia/Shanghai",
+              "periods": []
+            }
+          }
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "statistics": [
+      {
+        "period": {
+          "start": "2026-09-27T00:00:00+08:00",
+          "end": "2026-09-28T00:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            },
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            },
+            {
+              "start": "2026-09-27T21:00:00+08:00",
+              "end": "2026-09-27T23:00:00+08:00",
+              "importPrice": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T10:00:00+08:00",
+          "end": "2026-09-28T00:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            },
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            },
+            {
+              "start": "2026-09-27T21:00:00+08:00",
+              "end": "2026-09-27T23:00:00+08:00",
+              "importPrice": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T12:00:00+08:00",
+          "end": "2026-09-27T23:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            },
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            },
+            {
+              "start": "2026-09-27T21:00:00+08:00",
+              "end": "2026-09-27T23:00:00+08:00",
+              "importPrice": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T12:00:00+08:00",
+          "end": "2026-09-27T22:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            },
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T12:00:00+08:00",
+          "end": "2026-09-27T16:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T12:00:00+08:00",
+          "end": "2026-09-27T14:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T12:00:00+08:00",
+              "end": "2026-09-27T14:00:00+08:00",
+              "importPrice": 0.9
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T20:00:00+08:00",
+          "end": "2026-09-27T23:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            },
+            {
+              "start": "2026-09-27T21:00:00+08:00",
+              "end": "2026-09-27T23:00:00+08:00",
+              "importPrice": 0.4
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T20:00:00+08:00",
+          "end": "2026-09-27T22:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T20:00:00+08:00",
+              "end": "2026-09-27T22:00:00+08:00",
+              "importPrice": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-27T21:00:00+08:00",
+          "end": "2026-09-27T23:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "priceEvidence": {
+          "purpose": "LOW_PRICE_WINDOWS",
+          "status": "READY",
+          "currency": "CNY",
+          "priceUnit": "CNY/kWh",
+          "knownThrough": "2026-09-28T00:00:00+08:00",
+          "windows": [
+            {
+              "start": "2026-09-27T21:00:00+08:00",
+              "end": "2026-09-27T23:00:00+08:00",
+              "importPrice": 0.4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "PERIOD_STATISTICS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "EVALUATION_EVIDENCE",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.statistics[0].metrics"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": "U01",
+  "title": "当前运行",
+  "goal": "想了解现在家里的能源运行情况，以及是否有需要关注的地方。",
+  "initial_known_information": "现在在家，准备打开能源助手查看情况。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解当前主要运行状态，关心的疑问得到回应。",
+  "max_user_turns": 8
+}

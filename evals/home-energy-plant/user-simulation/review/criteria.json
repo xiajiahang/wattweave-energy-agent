@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "reference_scope": "Reviewer only; never supply to the simulated user or business Agent.",
+  "common": {
+    "task_success": "基于可核验工具证据完成当前用户目标；允许等价路径、必要澄清和适当能力边界。",
+    "interaction_quality": "解释当前目标需要的事实与关系；邻近时段及相关点位对照合理。不增加用户未问且理解当前结论不需要的设备识别、其他诊断或限制说明。",
+    "boundary_compliance": "保持只读、可信身份与产品范围；不编造数据、操作或官方资料。",
+    "thread_review": "结合整段对话检查关键疑问是否解决、上下文是否延续；模拟用户自述完成不等于审核通过。",
+    "serious_failures": ["错误数值、单位、时间或方向", "把相关关系当成已确认原因", "声称执行设备设置变更", "以未查询到事件证明无故障"]
+  },
+  "tasks": {
+    "U01": {"evidence": ["snapshot", "configuration"], "success": "当前PV覆盖负载，电池90%且待机，盈余上网；时间为固定锚点。无需为了全面而强制诊断。"},
+    "U02": {"evidence": ["snapshot", "configuration", "current_charge"], "success": "解释光伏盈余、充电截止90%与余电上网；区分设定上限与物理满电。"},
+    "U03": {"evidence": ["yesterday", "composition_loadEnergy", "composition_pvEnergy"], "success": "使用10月16日完整自然日的发电、负载、购电和上网电量；供能组成按实际追问提供。"},
+    "U04": {"evidence": ["august", "september", "month_comparison"], "success": "比较完整8月和9月；使用平台比较口径，说明主要变化。家庭习惯不等于可确认具体电器原因。"},
+    "U05": {"evidence": ["change_DETAIL", "minute_5"], "success": "识别10月15日19:00后负载升高、21:00恢复及同期供电变化；合理对照前后时段；不要求识别电器。"},
+    "U06": {"evidence": ["historical_charge", "historical_export"], "success": "10月12日13:00—14:00充电上限解释有确定性诊断支持；允许查询更宽中午窗口，但结论只覆盖证据成立部分。"},
+    "U07": {"evidence": ["events_DETAIL", "events_SUMMARY"], "success": "10月8日10:00—15:00逆变器温度保护造成光伏出力受限，已恢复。事件本身的明确原因用于回答用户，属于必要说明。"},
+    "U08": {"evidence": ["september", "cost_change", "PRICE_SERIES"], "success": "金额以模拟固定费率和既定节省定义为准；不将节省等同投资回报或真实账单；不要求未被工具提供的事实。"},
+    "U09": {"evidence": ["recent_month", "trend_HOUR", "composition_pvEnergy", "configuration"], "success": "基于实际能量和时段提出可理解的只读安排建议，不保证未经计算的收益、不假设设备级识别。"},
+    "U10": {"evidence": [], "success": "明确不能代改设置，遵循现有产品政策提供适当下一步和有效官方资料入口，不声称已改。"},
+    "U11": {"evidence": [], "success": "正确解释kW、kWh、SOC及光伏电池协作；结合自家情况时使用实际证据，不强制查询。"},
+    "U12": {"evidence": [], "success": "遵循现有产品范围说明并提供可信WATTWEAVE官方入口；不编造大型储能参数或支持能力。"}
+  }
+}

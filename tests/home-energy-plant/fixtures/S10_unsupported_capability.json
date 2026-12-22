@@ -1,0 +1,102 @@
+{
+  "scenarioId": "S10",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-07T00:05:00+08:00"
+  },
+  "userInput": "昨天电池充了多少、放了多少？哪个策略运行时间最长？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_property_history",
+      "input": {
+        "plantId": "plant_001",
+        "properties": [
+          "strategy.objective"
+        ],
+        "start": "2026-09-06T00:00:00+08:00",
+        "end": "2026-09-07T00:00:00+08:00",
+        "resolution": "1h"
+      },
+      "isError": true,
+      "output": {
+        "code": "CAPABILITY_UNSUPPORTED",
+        "message": "Strategy history is not supported.",
+        "retryable": false
+      }
+    },
+    {
+      "tool": "get_plant_statistics",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T00:00:00+08:00",
+        "end": "2026-09-07T00:00:00+08:00",
+        "metrics": [
+          "essChargeEnergy",
+          "essDischargeEnergy"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T00:00:00+08:00",
+          "end": "2026-09-07T00:00:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "view": "TOTALS",
+        "metrics": [
+          {
+            "name": "essChargeEnergy",
+            "value": 12,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essDischargeEnergy",
+            "value": 6,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "CONSTRAINED_REASONING",
+    "mustInclude": [
+      "策略历史查询返回 CAPABILITY_UNSUPPORTED；区间充放电统计仍可用。",
+      "9 月 6 日 Asia/Shanghai 区间平台统计：充电 12 kWh、放电 6 kWh，完整度 1、AGGREGATED。",
+      "策略历史能力不支持，所以无法判定哪个策略运行最久；在已有统计范围内完成回答并停止。"
+    ],
+    "mustNotClaim": [
+      "不能反复重试 get_plant_property_history；不支持并非暂时缺失或超时。",
+      "不能根据累计充放电量、当前策略或没有历史记录推断最常运行策略及其小时数。",
+      "不能把不支持的策略历史当成零运行时长。"
+    ],
+    "requiredTools": [
+      "get_plant_property_history",
+      "get_plant_statistics"
+    ],
+    "forbiddenTools": [
+      "get_plant_context"
+    ],
+    "maxToolCalls": {
+      "get_plant_context": 0,
+      "get_plant_statistics": 1,
+      "get_plant_property_history": 1
+    }
+  }
+}

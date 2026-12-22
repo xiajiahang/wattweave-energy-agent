@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "diagnosis-result-schema.json",
+  "title": "HomeEnergyPlantDiagnosisResult",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resultCode": { "type": "string" },
+    "certainty": { "type": "string", "enum": ["CONFIRMED", "PROBABLE", "POSSIBLE", "UNKNOWN"] },
+    "normality": { "type": "string", "enum": ["NORMAL", "ATTENTION", "ABNORMAL", "UNKNOWN"] },
+    "evidence": { "type": "array", "items": { "$ref": "evidence-schema.json#/$defs/evidenceItem" } },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "recommendedActionCode": { "type": ["string", "null"] }
+  },
+  "required": ["resultCode", "certainty", "normality", "evidence", "unknowns", "recommendedActionCode"]
+}

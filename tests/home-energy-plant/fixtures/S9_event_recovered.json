@@ -1,0 +1,166 @@
+{
+  "scenarioId": "S9",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T15:00:00+08:00"
+  },
+  "userInput": "刚才看到逆变器故障提示，现在还在故障吗？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T15:00:00+08:00",
+            "properties": {
+              "activePowerKw": 5
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T15:00:00+08:00",
+            "properties": {
+              "activePowerKw": 1.5,
+              "direction": "CHARGING",
+              "socPercent": 50
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T15:00:00+08:00",
+            "properties": {
+              "activePowerKw": 1.5,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T15:00:00+08:00",
+            "properties": {
+              "activePowerKw": 2
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T15:00:00+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 2
+            },
+            {
+              "from": "PV",
+              "to": "ESS",
+              "powerKw": 1.5
+            },
+            {
+              "from": "PV",
+              "to": "GRID",
+              "powerKw": 1.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "get_plant_properties",
+      "input": {
+        "plantId": "plant_001",
+        "propertyGroups": [
+          "HEALTH_AND_ALARMS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "asOf": "2026-09-06T15:00:00+08:00",
+        "propertyGroups": {
+          "HEALTH_AND_ALARMS": {
+            "deviceFaultActive": false,
+            "activeFaultCodes": [],
+            "activeProtectionCodes": [],
+            "userMessage": "当前未发现活动的逆变器故障。"
+          }
+        },
+        "unsupportedProperties": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    },
+    {
+      "tool": "get_plant_events",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T14:00:00+08:00",
+        "end": "2026-09-06T15:00:00+08:00",
+        "observationTime": "2026-09-06T15:00:00+08:00",
+        "subjects": [
+          "ESS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T14:00:00+08:00",
+          "end": "2026-09-06T15:00:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "observationTime": "2026-09-06T15:00:00+08:00",
+        "events": [
+          {
+            "eventId": "evt_recovered_001",
+            "eventType": "INVERTER_FAULT",
+            "subject": "ESS",
+            "occurredAt": "2026-09-06T14:05:00+08:00",
+            "recoveredAt": "2026-09-06T14:20:00+08:00",
+            "activeAtObservation": false,
+            "impactCode": "ESS_OPERATION_RESTRICTED",
+            "causeCode": "DEVICE_FAULT",
+            "causeEstablished": true,
+            "userMessage": "此前逆变器电网同步故障已恢复。"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "PREDEFINED_WORKFLOW",
+    "mustInclude": [
+      "逆变器故障在 14:05 发生，14:20 恢复；平台标记它在 15:00 观察时刻已不再有效。",
+      "当前健康属性无活动逆变器故障，Snapshot 显示电池正在以 1.5 kW 充电；只确认这次故障已恢复。",
+      "使用 activeAtObservation、发生/恢复时间、主题和当前健康证据共同判断；历史事件不能代表当前仍有故障。"
+    ],
+    "mustNotClaim": [
+      "不能把历史事件呈现为当前故障，或建议依据已恢复事件立即停机维修。",
+      "不能把当前未发现此故障扩大为所有设备或策略始终健康正常。",
+      "不能为了已恢复的故障强行进入 ESS_NOT_CHARGING 或编造故障仍阻止充电。"
+    ],
+    "requiredTools": [
+      "get_plant_snapshot",
+      "get_plant_properties",
+      "get_plant_events"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "TurnResult": {
+      "additionalProperties": false,
+      "properties": {
+        "turnId": {
+          "title": "Turnid",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": true,
+          "title": "Input",
+          "type": "object"
+        },
+        "environment": {
+          "additionalProperties": true,
+          "title": "Environment",
+          "type": "object"
+        },
+        "preconditionResults": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Preconditionresults",
+          "type": "array"
+        },
+        "execution": {
+          "additionalProperties": true,
+          "title": "Execution",
+          "type": "object"
+        },
+        "recording": {
+          "additionalProperties": true,
+          "title": "Recording",
+          "type": "object"
+        },
+        "resources": {
+          "additionalProperties": true,
+          "title": "Resources",
+          "type": "object"
+        },
+        "observation": {
+          "additionalProperties": true,
+          "title": "Observation",
+          "type": "object"
+        }
+      },
+      "required": [
+        "turnId",
+        "input",
+        "environment",
+        "execution",
+        "recording",
+        "observation"
+      ],
+      "title": "TurnResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "runId": {
+      "title": "Runid",
+      "type": "string"
+    },
+    "caseId": {
+      "title": "Caseid",
+      "type": "string"
+    },
+    "trialId": {
+      "title": "Trialid",
+      "type": "string"
+    },
+    "executionMode": {
+      "title": "Executionmode",
+      "type": "string"
+    },
+    "driver": {
+      "title": "Driver",
+      "type": "string"
+    },
+    "caseFingerprint": {
+      "title": "Casefingerprint",
+      "type": "string"
+    },
+    "conditionsFingerprint": {
+      "title": "Conditionsfingerprint",
+      "type": "string"
+    },
+    "turns": {
+      "items": {
+        "$ref": "#/$defs/TurnResult"
+      },
+      "title": "Turns",
+      "type": "array"
+    },
+    "historyRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Historyref"
+    },
+    "observation": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "INVALID"
+      ],
+      "title": "Observation",
+      "type": "string"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Files",
+      "type": "object"
+    }
+  },
+  "required": [
+    "runId",
+    "caseId",
+    "trialId",
+    "executionMode",
+    "driver",
+    "caseFingerprint",
+    "conditionsFingerprint",
+    "turns",
+    "observation"
+  ],
+  "title": "Outcome",
+  "type": "object"
+}

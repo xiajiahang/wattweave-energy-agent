@@ -1,0 +1,16 @@
+{
+  "dataset": "cases.v1.jsonl",
+  "manifest": "remaining-discharge-preflight.v1.jsonl",
+  "judge_prompt": "judge-v1.md",
+  "generator_root": "/path/to/wattweave-plant-data-generator",
+  "tool_service_root": "/path/to/wattweave-plant-tool-service",
+  "evaluation_date": "2026-09-27",
+  "case_ids": [
+    "core-0039"
+  ],
+  "repeat_case_ids": [],
+  "concurrency": 2,
+  "agent_model": "gpt-6-sol",
+  "reasoning_effort": "low",
+  "judge_model": "MiniMax-M3"
+}

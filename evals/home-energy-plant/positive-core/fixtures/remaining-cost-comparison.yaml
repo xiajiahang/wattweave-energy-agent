@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-cost-comparison",
+  "description": "Distinct current, overnight, and period evidence for household Tool-core evaluation.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 5,
+            "loadActivePowerKw": 3,
+            "gridActivePowerKw": 0,
+            "essActivePowerKw": -2
+          },
+          "battery": {
+            "socPercent": 62
+          },
+          "directions": {
+            "grid": "IDLE",
+            "ess": "CHARGING"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 3,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "ESS",
+                "powerKw": 2,
+                "basis": "DERIVED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "CHARGING",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "CONFIGURATION": {
+          "strategy": "TOU_SAVINGS",
+          "battery": {
+            "chargeCutoffSocPercent": 90,
+            "dischargeCutoffSocPercent": 20,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "dailySchedule": {
+              "timezone": "Asia/Shanghai",
+              "periods": [
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "action": "CHARGE"
+                },
+                {
+                  "startTime": "23:00",
+                  "endTime": "01:00",
+                  "action": "DISCHARGE"
+                }
+              ]
+            }
+          }
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "statistics": [
+      {
+        "period": {
+          "start": "2026-09-07T00:00:00+08:00",
+          "end": "2026-09-14T00:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [
+          {
+            "name": "pvEnergy",
+            "value": 120,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "loadEnergy",
+            "value": 175,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridImportEnergy",
+            "value": 91,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridExportEnergy",
+            "value": 36,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essChargeEnergy",
+            "value": 14,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essDischargeEnergy",
+            "value": 14,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "importCost",
+            "value": 72.8,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "exportRevenue",
+            "value": 10.8,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      },
+      {
+        "period": {
+          "start": "2026-09-14T00:00:00+08:00",
+          "end": "2026-09-21T00:00:00+08:00"
+        },
+        "view": "TOTALS",
+        "metrics": [
+          {
+            "name": "pvEnergy",
+            "value": 120,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "loadEnergy",
+            "value": 161,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridImportEnergy",
+            "value": 77,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "gridExportEnergy",
+            "value": 36,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essChargeEnergy",
+            "value": 14,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "essDischargeEnergy",
+            "value": 14,
+            "unit": "kWh",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "importCost",
+            "value": 92.4,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          },
+          {
+            "name": "exportRevenue",
+            "value": 10.8,
+            "unit": "CNY",
+            "completeness": 1,
+            "calculationType": "AGGREGATED"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "comparison": {
+          "status": "READY",
+          "basis": "PREVIOUS_EQUIVALENT_PERIOD",
+          "baselinePeriod": {
+            "start": "2026-09-07T00:00:00+08:00",
+            "end": "2026-09-14T00:00:00+08:00"
+          },
+          "metrics": [
+            {
+              "name": "pvEnergy",
+              "currentValue": 120,
+              "baselineValue": 120,
+              "absoluteDifference": 0,
+              "relativeDifferencePercent": 0.0,
+              "unit": "kWh"
+            },
+            {
+              "name": "loadEnergy",
+              "currentValue": 161,
+              "baselineValue": 175,
+              "absoluteDifference": -14,
+              "relativeDifferencePercent": -8.0,
+              "unit": "kWh"
+            },
+            {
+              "name": "gridImportEnergy",
+              "currentValue": 77,
+              "baselineValue": 91,
+              "absoluteDifference": -14,
+              "relativeDifferencePercent": -15.384615,
+              "unit": "kWh"
+            },
+            {
+              "name": "gridExportEnergy",
+              "currentValue": 36,
+              "baselineValue": 36,
+              "absoluteDifference": 0,
+              "relativeDifferencePercent": 0.0,
+              "unit": "kWh"
+            },
+            {
+              "name": "essChargeEnergy",
+              "currentValue": 14,
+              "baselineValue": 14,
+              "absoluteDifference": 0,
+              "relativeDifferencePercent": 0.0,
+              "unit": "kWh"
+            },
+            {
+              "name": "essDischargeEnergy",
+              "currentValue": 14,
+              "baselineValue": 14,
+              "absoluteDifference": 0,
+              "relativeDifferencePercent": 0.0,
+              "unit": "kWh"
+            },
+            {
+              "name": "importCost",
+              "currentValue": 92.4,
+              "baselineValue": 72.8,
+              "absoluteDifference": 19.6,
+              "relativeDifferencePercent": 26.923077,
+              "unit": "CNY"
+            },
+            {
+              "name": "exportRevenue",
+              "currentValue": 10.8,
+              "baselineValue": 10.8,
+              "absoluteDifference": 0.0,
+              "relativeDifferencePercent": 0.0,
+              "unit": "CNY"
+            }
+          ],
+          "reasonCodes": [],
+          "unresolvedItems": []
+        }
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "REALTIME_STATUS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "EVALUATION_EVIDENCE",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.snapshots[0].snapshot.power.essActivePowerKw",
+      "given.properties.propertyGroups.CONFIGURATION.battery.dailySchedule.periods[1].action"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

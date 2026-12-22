@@ -1,0 +1,11 @@
+{
+  "name": "家庭电站业主",
+  "language": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "perceived_current_time": "2026-10-17T14:00:00+08:00",
+  "household": "家里安装了光伏和储能电池，平时主要关心用电、电费和系统是否正常。",
+  "energy_knowledge": "知道太阳能可以供家里用电、给电池充电和送到电网；不熟悉功率与电量、SOC、充放电上限等专业概念。",
+  "communication": "使用自然中文，根据回答选择是否追问；不固定套用开场白或满意话术。",
+  "known_history": "系统已经运行约六个月，可以在App里看到基础运行信息。",
+  "max_user_turns": 8
+}

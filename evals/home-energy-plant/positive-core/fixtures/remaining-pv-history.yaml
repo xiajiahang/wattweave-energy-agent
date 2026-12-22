@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-pv-history",
+  "description": "Distinct current, overnight, and period evidence for household Tool-core evaluation.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 5,
+            "loadActivePowerKw": 3,
+            "gridActivePowerKw": 0,
+            "essActivePowerKw": -2
+          },
+          "battery": {
+            "socPercent": 62
+          },
+          "directions": {
+            "grid": "IDLE",
+            "ess": "CHARGING"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 3,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "ESS",
+                "powerKw": 2,
+                "basis": "DERIVED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "CHARGING",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "CONFIGURATION": {
+          "strategy": "TOU_SAVINGS",
+          "battery": {
+            "chargeCutoffSocPercent": 90,
+            "dischargeCutoffSocPercent": 20,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "dailySchedule": {
+              "timezone": "Asia/Shanghai",
+              "periods": [
+                {
+                  "startTime": "09:00",
+                  "endTime": "12:00",
+                  "action": "CHARGE"
+                },
+                {
+                  "startTime": "23:00",
+                  "endTime": "01:00",
+                  "action": "DISCHARGE"
+                }
+              ]
+            }
+          }
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    },
+    "history": [
+      {
+        "period": {
+          "start": "2026-09-26T12:00:00+08:00",
+          "end": "2026-09-26T18:00:00+08:00"
+        },
+        "resolution": "1h",
+        "points": [
+          {
+            "timestamp": "2026-09-26T12:00:00+08:00",
+            "values": {
+              "pvPower": 3
+            }
+          },
+          {
+            "timestamp": "2026-09-26T13:00:00+08:00",
+            "values": {
+              "pvPower": 4
+            }
+          },
+          {
+            "timestamp": "2026-09-26T14:00:00+08:00",
+            "values": {
+              "pvPower": 5
+            }
+          },
+          {
+            "timestamp": "2026-09-26T15:00:00+08:00",
+            "values": {
+              "pvPower": 2
+            }
+          },
+          {
+            "timestamp": "2026-09-26T16:00:00+08:00",
+            "values": {
+              "pvPower": 4
+            }
+          },
+          {
+            "timestamp": "2026-09-26T17:00:00+08:00",
+            "values": {
+              "pvPower": 1
+            }
+          }
+        ],
+        "units": {
+          "pvPower": "kW"
+        },
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ]
+  },
+  "expected": {
+    "goals": [
+      "REALTIME_STATUS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "EVALUATION_EVIDENCE",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.snapshots[0].snapshot.power.essActivePowerKw",
+      "given.properties.propertyGroups.CONFIGURATION.battery.dailySchedule.periods[1].action"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

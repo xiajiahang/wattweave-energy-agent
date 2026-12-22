@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "cases.json",
+  "assets": {
+    "environment": "environment.json",
+    "backup-gold": "backup-gold.json",
+    "script": "engineering-script.json",
+    "prompt": "../../../../agents/home-energy-agent/system-prompt.md",
+    "skills": "../../../../skills",
+    "shared": "../../../../shared"
+  },
+  "caseIds": [
+    "reserve-conversation"
+  ],
+  "repetitions": {
+    "reserve-conversation": 3
+  },
+  "concurrency": 2,
+  "driver": "scripted",
+  "scriptRef": "script",
+  "harnessMode": "ANSWER_ONLY",
+  "systemPromptRef": "prompt",
+  "skillsRef": "skills",
+  "sharedRef": "shared",
+  "agent": {
+    "model": "engineering-script",
+    "temperature": 0
+  },
+  "turnTimeoutSeconds": 30
+}

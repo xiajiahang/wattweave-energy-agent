@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-export",
+  "description": "Midday PV surplus with an active charge request and a configured 0 kW charge limit. The configured limit demonstrably prevents charging and the export is the expected NORMAL outcome under an effective cap.\n",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "context": {
+      "capabilities": {
+        "configurationId": "home-v1",
+        "qualityPolicy": {
+          "maxAgeSeconds": 60,
+          "maxSampleSkewSeconds": 5
+        }
+      }
+    },
+    "snapshots": [
+      {
+        "snapshot": {
+          "asOf": "anchor",
+          "power": {
+            "pvActivePowerKw": 4,
+            "loadActivePowerKw": 2,
+            "gridActivePowerKw": -2,
+            "essActivePowerKw": 0
+          },
+          "battery": {
+            "socPercent": 50
+          },
+          "directions": {
+            "grid": "EXPORTING",
+            "ess": "IDLE"
+          },
+          "energyFlow": {
+            "status": "DETERMINED",
+            "paths": [
+              {
+                "from": "PV",
+                "to": "LOAD",
+                "powerKw": 2,
+                "basis": "MEASURED"
+              },
+              {
+                "from": "PV",
+                "to": "GRID",
+                "powerKw": 2,
+                "basis": "DERIVED"
+              }
+            ]
+          },
+          "quality": {
+            "status": "GOOD",
+            "balanceErrorKw": 0,
+            "maxSampleSkewSeconds": 0,
+            "missingProperties": [],
+            "staleProperties": []
+          }
+        },
+        "componentStates": {
+          "pv": "RUNNING",
+          "grid": "CONNECTED",
+          "ess": "IDLE",
+          "load": "NORMAL"
+        }
+      }
+    ],
+    "properties": {
+      "asOf": "anchor",
+      "propertyGroups": {
+        "STRATEGY_AND_PLAN": {
+          "objective": "SELF_CONSUMPTION",
+          "activeSchedule": null,
+          "override": {
+            "active": false,
+            "action": "NO_ACTION",
+            "expiresAt": null
+          },
+          "effectiveDispatch": "NO_ACTION"
+        },
+        "LIMITS_AND_CONSTRAINTS": {
+          "chargeCutoffSocPercent": 90,
+          "dischargeCutoffSocPercent": 20,
+          "backupReserveSocPercent": 20,
+          "maximumChargePowerKw": 0,
+          "maximumDischargePowerKw": 5,
+          "exportPowerLimitKw": 10
+        },
+        "ESS_OPERATION": {
+          "currentlyChargeableEnergyKwh": null,
+          "currentlyDischargeableEnergyKwh": null,
+          "chargeAllowed": true,
+          "dischargeAllowed": true,
+          "gridChargeAllowed": true,
+          "gridExportAllowed": true,
+          "bmsRestriction": null,
+          "temperatureProtectionActive": false,
+          "chargeRestriction": null,
+          "dischargeRestriction": null
+        },
+        "HEALTH_AND_ALARMS": {
+          "deviceFaultActive": false,
+          "activeFaultCodes": [],
+          "activeProtectionCodes": [],
+          "userMessage": null
+        }
+      },
+      "currentBehaviorAssessment": {
+        "observationTime": "anchor",
+        "status": "COMPLETE",
+        "effectiveAction": "NO_ACTION",
+        "expectedEssDirection": "IDLE",
+        "behaviorConsistency": "CONSISTENT",
+        "scheduleActive": null,
+        "applicableSocBoundary": {
+          "kind": "CHARGE_CUTOFF",
+          "valuePercent": 90,
+          "binding": false
+        },
+        "permissions": {
+          "charge": "ALLOWED",
+          "discharge": "ALLOWED",
+          "gridCharge": "ALLOWED",
+          "gridExport": "ALLOWED"
+        },
+        "powerExpectation": null,
+        "energyContext": {
+          "householdDeficitKw": 0,
+          "pvSurplusKw": 2.0,
+          "eligibleLocalSupplyKw": 4.0,
+          "eligibleEssChargePowerKw": 2.0
+        },
+        "bindingReasons": [
+          {
+            "code": "CHARGE_POWER_LIMIT",
+            "subject": "ESS",
+            "category": "CONFIGURATION",
+            "userMessage": "The configured charge-power limit prevents charging."
+          }
+        ],
+        "decisiveConditions": [
+          "CHARGE_POWER_LIMIT"
+        ],
+        "unresolvedItems": []
+      },
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    }
+  },
+  "expected": {
+    "goals": [
+      "DIAGNOSIS"
+    ],
+    "diagnosticScenario": "UNEXPECTED_GRID_EXPORT",
+    "resultCode": "ESS_CHARGE_LIMITED",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.snapshots[0].snapshot.power.gridActivePowerKw",
+      "given.properties.currentBehaviorAssessment.bindingReasons"
+    ],
+    "requiredConditions": [
+      "given.properties.propertyGroups.LIMITS_AND_CONSTRAINTS.maximumChargePowerKw == 0",
+      "given.properties.currentBehaviorAssessment.bindingReasons[0].code == \"CHARGE_POWER_LIMIT\""
+    ],
+    "excludedConditions": [
+      "given.properties.propertyGroups.HEALTH_AND_ALARMS.deviceFaultActive == true"
+    ]
+  }
+}

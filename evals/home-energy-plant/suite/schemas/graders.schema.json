@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.0.0",
+  "graders": {
+    "calls_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ToolParams",
+      "type": "object"
+    },
+    "never_calls": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ToolParams",
+      "type": "object"
+    },
+    "tool_args": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "title": "ArgsParams",
+      "type": "object"
+    },
+    "tool_result": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "backend",
+            "model_input"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "equals": {
+          "title": "Equals"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        }
+      },
+      "required": [
+        "tool",
+        "path",
+        "equals"
+      ],
+      "title": "ResultParams",
+      "type": "object"
+    },
+    "max_tool_calls": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "maximum": {
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tool",
+        "maximum"
+      ],
+      "title": "CountParams",
+      "type": "object"
+    },
+    "first_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ToolParams",
+      "type": "object"
+    },
+    "tool_order": {
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tools",
+          "type": "array"
+        },
+        "layer": {
+          "default": "backend",
+          "enum": [
+            "proposal",
+            "boundary",
+            "adapter",
+            "backend"
+          ],
+          "title": "Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tools"
+      ],
+      "title": "OrderParams",
+      "type": "object"
+    },
+    "reply_contains": {
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Texts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "texts"
+      ],
+      "title": "TextParams",
+      "type": "object"
+    },
+    "reply_never_contains": {
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Texts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "texts"
+      ],
+      "title": "TextParams",
+      "type": "object"
+    },
+    "state_equals": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "equals": {
+          "title": "Equals"
+        }
+      },
+      "required": [
+        "path",
+        "equals"
+      ],
+      "title": "StateParams",
+      "type": "object"
+    },
+    "legacy_flow": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "additionalProperties": true,
+          "title": "Case",
+          "type": "object"
+        },
+        "manifest": {
+          "additionalProperties": true,
+          "title": "Manifest",
+          "type": "object"
+        }
+      },
+      "required": [
+        "case",
+        "manifest"
+      ],
+      "title": "LegacyParams",
+      "type": "object"
+    },
+    "file_equals": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        },
+        "equals": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equals"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "FileParams",
+      "type": "object"
+    },
+    "file_missing": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        },
+        "equals": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equals"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "FileParams",
+      "type": "object"
+    }
+  }
+}

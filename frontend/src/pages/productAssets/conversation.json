@@ -1,0 +1,1603 @@
+{
+  "messages": [
+    {
+      "id": "85cb1405-4847-456b-8a69-0b69a1d18ec0",
+      "type": "human",
+      "content": "How much electricity did our home use from October 1 to 7? Show the daily trend and the solar, battery and grid shares. Keep the summary short.",
+      "tool_calls": []
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac7603c077887d0b293b4986b761d42",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_TLMUc6TUlOEQHXBLsmamwDUk",
+          "name": "get_plant_statistics",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac760413ae087d085c4fac423ab9d72",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_LjQzopP0aGcoRNLfefq8oIWv",
+          "name": "present_energy_trend",
+          "args": {}
+        },
+        {
+          "id": "call_op4w6Yo8Hl47u5n00GNbCbn7",
+          "name": "present_energy_composition",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac76046275087d0a61d087487d38e00",
+      "type": "ai",
+      "content": [
+        {
+          "type": "text",
+          "text": "Your home used **335.7 kWh from October 1\u20137, 2026**, averaging **48.0 kWh/day**.\n\n- **Solar:** 33.9%\n- **Battery:** 27.4%\n- **Grid:** 38.7%\n\nDaily use peaked at **53.9 kWh on October 2 and 6**, and was lowest at **41.4 kWh on October 3 and 7**.",
+          "phase": "final_answer",
+          "index": 0,
+          "id": "msg_03b59f944f60f68d016ac76048cce887d095edeebd6e997844"
+        }
+      ],
+      "tool_calls": []
+    },
+    {
+      "id": "2b72041f-d838-48b4-a3f2-b1c8e13f0240",
+      "type": "human",
+      "content": "Show our October 1\u20137 purchase cost, export income, net energy cost and reported system savings in a short two-column table. Briefly explain how the battery helped supply our home.",
+      "tool_calls": []
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac76082addc87d0b4a6119834cdabfe",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_DQHIcVEspOPgstTRMJHk77im",
+          "name": "ls",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac76085bcf087d0bd14ed705da50fe4",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_T1f631rKvpCkV0lWX4DSgonk",
+          "name": "read_file",
+          "args": {}
+        },
+        {
+          "id": "call_jnmabJNjivINaMg54K0j6y29",
+          "name": "get_plant_statistics",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac7608baf2487d0bf09fc967260d45f",
+      "type": "ai",
+      "content": [
+        {
+          "type": "text",
+          "text": "### October 1\u20137, 2026\n\n| Metric | Amount |\n|---|---:|\n| Electricity purchase cost | \u20ac41.58 |\n| Export income | \u20ac21.59 |\n| Net energy cost | \u20ac19.99 |\n| Reported system savings | \u20ac87.44 |\n\nThe battery supplied **92.1 kWh\u201427.4% of your home\u2019s electricity use** during this period, delivering previously stored energy to help meet household demand.\n\nNet energy cost is purchase cost minus export income. Reported savings are a separate platform-calculated measure, not battery-only savings or an official utility bill.",
+          "phase": "final_answer",
+          "index": 0,
+          "id": "msg_03b59f944f60f68d016ac7608d5ad487d08e3df7fec140700d"
+        }
+      ],
+      "tool_calls": []
+    },
+    {
+      "id": "f3cea2bf-0db2-4375-bb7c-aa777c182e82",
+      "type": "human",
+      "content": "Show October 2: how did solar charging and battery supply change through the day?",
+      "tool_calls": []
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac760b2a9dc87d0b9b19d60a6abdd6c",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_O3x5VwiO1XPQUBEn5mTHEquD",
+          "name": "get_plant_statistics",
+          "args": {}
+        },
+        {
+          "id": "call_sNCTHFzqkJ6ancXfubLUM8O9",
+          "name": "get_plant_statistics",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac760bcf3c887d0a788b07a539a83bc",
+      "type": "ai",
+      "content": [],
+      "tool_calls": [
+        {
+          "id": "call_0J83RsnOHJe9l9Bi6zg6bn9G",
+          "name": "present_energy_composition",
+          "args": {}
+        },
+        {
+          "id": "call_652XA0WqaTtWgoIf09u25zuN",
+          "name": "present_energy_composition",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "resp_03b59f944f60f68d016ac760c43adc87d0ac53cd15c951f5dd",
+      "type": "ai",
+      "content": [
+        {
+          "type": "text",
+          "text": "### October 2, 2026 \u2014 local time\n\n**Solar charged the battery in the morning; the battery supplied the home in the evening.**\n\n- **09:00\u201312:00:** All **14.9 kWh** of battery charging came from solar, peaking at **5.7 kWh during 10:00\u201311:00**. No charging was recorded outside these hours.\n- **Until 17:00:** The battery supplied no household electricity; solar covered all home use from **09:00\u201317:00**.\n- **17:00\u201318:00:** Battery supply began, covering **52%** of home use alongside solar.\n- **18:00\u201320:00:** The battery covered **100%** of home use, then **76% during 20:00\u201321:00**.\n- **After 21:00:** The grid supplied the home entirely.\n\nThe battery supplied **13.2 kWh** to your home that day.",
+          "phase": "final_answer",
+          "index": 0,
+          "id": "msg_03b59f944f60f68d016ac760c7433487d0ac35ea68f2fd0019"
+        }
+      ],
+      "tool_calls": []
+    }
+  ],
+  "manifests": [
+    {
+      "blocks": [
+        {
+          "kind": "component",
+          "order": 0,
+          "call_id": "call_0J83RsnOHJe9l9Bi6zg6bn9G",
+          "block_id": "component_40a6156e48893aee74b5102badcff1ee",
+          "component": "energy_composition"
+        },
+        {
+          "kind": "component",
+          "order": 1,
+          "call_id": "call_652XA0WqaTtWgoIf09u25zuN",
+          "block_id": "component_a142ed1ce2a52947b73c9bf001debe93",
+          "component": "energy_composition"
+        },
+        {
+          "kind": "text",
+          "order": 2,
+          "block_id": "text_66812a7e572d4d36e0fe218b4144ec4b",
+          "message_id": "resp_03b59f944f60f68d016ac760c43adc87d0ac53cd15c951f5dd"
+        }
+      ],
+      "status": "COMPLETE",
+      "revision": 3,
+      "answer_id": "answer_1479b8d6c4d32c1810e05e10298545fa",
+      "human_message_id": "f3cea2bf-0db2-4375-bb7c-aa777c182e82"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "component",
+          "order": 0,
+          "call_id": "call_LjQzopP0aGcoRNLfefq8oIWv",
+          "block_id": "component_cce283c654005d06daf0e9cdfc1402c5",
+          "component": "energy_trend"
+        },
+        {
+          "kind": "component",
+          "order": 1,
+          "call_id": "call_op4w6Yo8Hl47u5n00GNbCbn7",
+          "block_id": "component_3f22faa3e2c3445e9abeb53109d9f823",
+          "component": "energy_composition"
+        },
+        {
+          "kind": "text",
+          "order": 2,
+          "block_id": "text_ca127877df7e90cdcc9fb08c4d24b932",
+          "message_id": "resp_03b59f944f60f68d016ac76046275087d0a61d087487d38e00"
+        }
+      ],
+      "status": "COMPLETE",
+      "revision": 3,
+      "answer_id": "answer_68758c4020efda957efe9cfc5e39133e",
+      "human_message_id": "85cb1405-4847-456b-8a69-0b69a1d18ec0"
+    }
+  ],
+  "events": [
+    {
+      "type": "presentation",
+      "order": 0,
+      "status": "READY",
+      "payload": {
+        "unit": "kWh",
+        "label": "Battery charging",
+        "metric": "essChargeEnergy",
+        "period": {
+          "end": "2026-10-02T22:00:00+00:00",
+          "start": "2026-10-01T22:00:00+00:00",
+          "timezone": "Europe/Berlin",
+          "endExclusive": true
+        },
+        "buckets": [
+          {
+            "end": "2026-10-02T01:00:00+02:00",
+            "start": "2026-10-02T00:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T02:00:00+02:00",
+            "start": "2026-10-02T01:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T03:00:00+02:00",
+            "start": "2026-10-02T02:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T04:00:00+02:00",
+            "start": "2026-10-02T03:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T05:00:00+02:00",
+            "start": "2026-10-02T04:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T06:00:00+02:00",
+            "start": "2026-10-02T05:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T07:00:00+02:00",
+            "start": "2026-10-02T06:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T08:00:00+02:00",
+            "start": "2026-10-02T07:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T09:00:00+02:00",
+            "start": "2026-10-02T08:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T10:00:00+02:00",
+            "start": "2026-10-02T09:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 3.4870999999999968,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 3.4870999999999968
+          },
+          {
+            "end": "2026-10-02T11:00:00+02:00",
+            "start": "2026-10-02T10:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 5.733499999999995,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 5.733499999999995
+          },
+          {
+            "end": "2026-10-02T12:00:00+02:00",
+            "start": "2026-10-02T11:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 5.673017021276589,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 5.673017021276589
+          },
+          {
+            "end": "2026-10-02T13:00:00+02:00",
+            "start": "2026-10-02T12:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T14:00:00+02:00",
+            "start": "2026-10-02T13:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T15:00:00+02:00",
+            "start": "2026-10-02T14:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T16:00:00+02:00",
+            "start": "2026-10-02T15:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T17:00:00+02:00",
+            "start": "2026-10-02T16:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T18:00:00+02:00",
+            "start": "2026-10-02T17:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T19:00:00+02:00",
+            "start": "2026-10-02T18:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T20:00:00+02:00",
+            "start": "2026-10-02T19:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T21:00:00+02:00",
+            "start": "2026-10-02T20:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T22:00:00+02:00",
+            "start": "2026-10-02T21:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-02T23:00:00+02:00",
+            "start": "2026-10-02T22:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          },
+          {
+            "end": "2026-10-03T00:00:00+02:00",
+            "start": "2026-10-02T23:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "ESS",
+                "from": "PV",
+                "label": "Solar \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              },
+              {
+                "to": "ESS",
+                "from": "GRID",
+                "label": "Grid \u2192 Battery",
+                "value": 0.0,
+                "sharePercent": null
+              }
+            ],
+            "totalValue": 0.0
+          }
+        ],
+        "chartKind": "COMPOSITION_STACK",
+        "granularity": "HOUR"
+      },
+      "block_id": "component_40a6156e48893aee74b5102badcff1ee",
+      "revision": 2,
+      "answer_id": "answer_1479b8d6c4d32c1810e05e10298545fa",
+      "component": "energy_composition",
+      "event_version": 1,
+      "component_version": 1
+    },
+    {
+      "type": "presentation",
+      "order": 1,
+      "status": "READY",
+      "payload": {
+        "unit": "kWh",
+        "label": "Household energy",
+        "metric": "loadEnergy",
+        "period": {
+          "end": "2026-10-02T22:00:00+00:00",
+          "start": "2026-10-01T22:00:00+00:00",
+          "timezone": "Europe/Berlin",
+          "endExclusive": true
+        },
+        "buckets": [
+          {
+            "end": "2026-10-02T01:00:00+02:00",
+            "start": "2026-10-02T00:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T02:00:00+02:00",
+            "start": "2026-10-02T01:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T03:00:00+02:00",
+            "start": "2026-10-02T02:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T04:00:00+02:00",
+            "start": "2026-10-02T03:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T05:00:00+02:00",
+            "start": "2026-10-02T04:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T06:00:00+02:00",
+            "start": "2026-10-02T05:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.0445000000000015,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.0445000000000015
+          },
+          {
+            "end": "2026-10-02T07:00:00+02:00",
+            "start": "2026-10-02T06:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T08:00:00+02:00",
+            "start": "2026-10-02T07:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.6552000000000001,
+                "sharePercent": 23.657699945838587
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 2.1142999999999987,
+                "sharePercent": 76.3423000541613
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.769500000000002
+          },
+          {
+            "end": "2026-10-02T09:00:00+02:00",
+            "start": "2026-10-02T08:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 2.6208000000000005,
+                "sharePercent": 94.63079978335435
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.14869999999999992,
+                "sharePercent": 5.369200216645597
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 2.769500000000002
+          },
+          {
+            "end": "2026-10-02T10:00:00+02:00",
+            "start": "2026-10-02T09:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T11:00:00+02:00",
+            "start": "2026-10-02T10:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T12:00:00+02:00",
+            "start": "2026-10-02T11:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T13:00:00+02:00",
+            "start": "2026-10-02T12:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T14:00:00+02:00",
+            "start": "2026-10-02T13:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T15:00:00+02:00",
+            "start": "2026-10-02T14:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T16:00:00+02:00",
+            "start": "2026-10-02T15:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T17:00:00+02:00",
+            "start": "2026-10-02T16:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T18:00:00+02:00",
+            "start": "2026-10-02T17:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.8424000000000013,
+                "sharePercent": 48.01367911085793
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.9121,
+                "sharePercent": 51.98632088914228
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T19:00:00+02:00",
+            "start": "2026-10-02T18:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 4.436999999999997,
+                "sharePercent": 100.0
+              }
+            ],
+            "totalValue": 4.436999999999997
+          },
+          {
+            "end": "2026-10-02T20:00:00+02:00",
+            "start": "2026-10-02T19:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 4.436999999999997,
+                "sharePercent": 100.0
+              }
+            ],
+            "totalValue": 4.436999999999997
+          },
+          {
+            "end": "2026-10-02T21:00:00+02:00",
+            "start": "2026-10-02T20:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 1.0630999999999902,
+                "sharePercent": 23.95988280369598
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 3.373900000000008,
+                "sharePercent": 76.04011719630401
+              }
+            ],
+            "totalValue": 4.4369999999999985
+          },
+          {
+            "end": "2026-10-02T22:00:00+02:00",
+            "start": "2026-10-02T21:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-02T23:00:00+02:00",
+            "start": "2026-10-02T22:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          },
+          {
+            "end": "2026-10-03T00:00:00+02:00",
+            "start": "2026-10-02T23:00:00+02:00",
+            "status": "READY",
+            "components": [
+              {
+                "to": "LOAD",
+                "from": "PV",
+                "label": "Solar \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              },
+              {
+                "to": "LOAD",
+                "from": "GRID",
+                "label": "Grid \u2192 Household load",
+                "value": 1.7544999999999977,
+                "sharePercent": 100.0
+              },
+              {
+                "to": "LOAD",
+                "from": "ESS",
+                "label": "Battery \u2192 Household load",
+                "value": 0.0,
+                "sharePercent": 0.0
+              }
+            ],
+            "totalValue": 1.7544999999999977
+          }
+        ],
+        "chartKind": "COMPOSITION_STACK",
+        "granularity": "HOUR"
+      },
+      "block_id": "component_a142ed1ce2a52947b73c9bf001debe93",
+      "revision": 2,
+      "answer_id": "answer_1479b8d6c4d32c1810e05e10298545fa",
+      "component": "energy_composition",
+      "event_version": 1,
+      "component_version": 1
+    },
+    {
+      "type": "presentation",
+      "order": 0,
+      "status": "READY",
+      "payload": {
+        "period": {
+          "end": "2026-10-07T22:00:00+00:00",
+          "start": "2026-09-30T22:00:00+00:00",
+          "timezone": "Europe/Berlin",
+          "endExclusive": true
+        },
+        "series": [
+          {
+            "unit": "kWh",
+            "label": "Household energy",
+            "metric": "loadEnergy",
+            "buckets": [
+              {
+                "end": "2026-10-02T00:00:00+02:00",
+                "start": "2026-10-01T00:00:00+02:00",
+                "value": 49.74950000000035
+              },
+              {
+                "end": "2026-10-03T00:00:00+02:00",
+                "start": "2026-10-02T00:00:00+02:00",
+                "value": 53.92549999999985
+              },
+              {
+                "end": "2026-10-04T00:00:00+02:00",
+                "start": "2026-10-03T00:00:00+02:00",
+                "value": 41.39749999999972
+              },
+              {
+                "end": "2026-10-05T00:00:00+02:00",
+                "start": "2026-10-04T00:00:00+02:00",
+                "value": 45.57349999999989
+              },
+              {
+                "end": "2026-10-06T00:00:00+02:00",
+                "start": "2026-10-05T00:00:00+02:00",
+                "value": 49.74950000000035
+              },
+              {
+                "end": "2026-10-07T00:00:00+02:00",
+                "start": "2026-10-06T00:00:00+02:00",
+                "value": 53.925500000000206
+              },
+              {
+                "end": "2026-10-08T00:00:00+02:00",
+                "start": "2026-10-07T00:00:00+02:00",
+                "value": 41.39749999999972
+              }
+            ]
+          }
+        ],
+        "chartKind": "BUCKET_BAR",
+        "granularity": "DAY"
+      },
+      "block_id": "component_cce283c654005d06daf0e9cdfc1402c5",
+      "revision": 2,
+      "answer_id": "answer_68758c4020efda957efe9cfc5e39133e",
+      "component": "energy_trend",
+      "event_version": 1,
+      "component_version": 1
+    },
+    {
+      "type": "presentation",
+      "order": 1,
+      "status": "READY",
+      "payload": {
+        "unit": "kWh",
+        "label": "Household energy",
+        "metric": "loadEnergy",
+        "period": {
+          "end": "2026-10-07T22:00:00+00:00",
+          "start": "2026-09-30T22:00:00+00:00",
+          "timezone": "Europe/Berlin",
+          "endExclusive": true
+        },
+        "components": [
+          {
+            "to": "LOAD",
+            "from": "PV",
+            "label": "Solar \u2192 Household load",
+            "value": 113.65630000000036,
+            "sharePercent": 33.854643101288836
+          },
+          {
+            "to": "LOAD",
+            "from": "GRID",
+            "label": "Grid \u2192 Household load",
+            "value": 129.94220000000104,
+            "sharePercent": 38.705701353962034
+          },
+          {
+            "to": "LOAD",
+            "from": "ESS",
+            "label": "Battery \u2192 Household load",
+            "value": 92.12000000000069,
+            "sharePercent": 27.439655544749748
+          }
+        ],
+        "totalValue": 335.7185
+      },
+      "block_id": "component_3f22faa3e2c3445e9abeb53109d9f823",
+      "revision": 2,
+      "answer_id": "answer_68758c4020efda957efe9cfc5e39133e",
+      "component": "energy_composition",
+      "event_version": 1,
+      "component_version": 1
+    }
+  ]
+}

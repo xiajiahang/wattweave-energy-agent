@@ -1,0 +1,9 @@
+{
+  "task_id": "U11",
+  "title": "能源知识",
+  "goal": "弄清功率和电量有什么区别，以及光伏和电池怎样配合。",
+  "initial_known_information": "经常看到kW、kWh和SOC，但容易混淆。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "能理解这些概念及它们在家中系统里的关系。",
+  "max_user_turns": 8
+}

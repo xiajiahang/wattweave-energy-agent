@@ -1,0 +1,9 @@
+{
+  "task_id": "U08",
+  "title": "经济表现",
+  "goal": "了解9月光储系统的经济表现，并弄清金额的含义。",
+  "initial_known_information": "想知道系统有没有帮助节省用电支出。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解返回的经济指标及其必要口径。",
+  "max_user_turns": 8
+}

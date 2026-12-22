@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "id": "remaining-discharge-cutoff",
+  "description": "Historical discharge is blocked by the effective discharge cutoff throughout the requested interval.",
+  "plant": {
+    "template": "standard-home",
+    "timezone": "Asia/Shanghai"
+  },
+  "clock": {
+    "anchor": "2026-09-27T10:00:00+08:00"
+  },
+  "given": {
+    "history": [
+      {
+        "period": {
+          "start": "2026-09-26T19:00:00+08:00",
+          "end": "2026-09-26T22:00:00+08:00"
+        },
+        "resolution": "1h",
+        "points": [
+          {
+            "timestamp": "2026-09-26T19:00:00+08:00",
+            "values": {
+              "essDirection": "IDLE",
+              "essDischargeReason": "DISCHARGE_CUTOFF_REACHED",
+              "batterySoc": 20
+            }
+          },
+          {
+            "timestamp": "2026-09-26T20:00:00+08:00",
+            "values": {
+              "essDirection": "IDLE",
+              "essDischargeReason": "DISCHARGE_CUTOFF_REACHED",
+              "batterySoc": 20
+            }
+          },
+          {
+            "timestamp": "2026-09-26T21:00:00+08:00",
+            "values": {
+              "essDirection": "IDLE",
+              "essDischargeReason": "DISCHARGE_CUTOFF_REACHED",
+              "batterySoc": 20
+            }
+          }
+        ],
+        "units": {
+          "batterySoc": "%"
+        },
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    ],
+    "properties": {
+      "quality": {
+        "status": "GOOD",
+        "completeness": 1,
+        "missingItems": [],
+        "staleItems": [],
+        "inconsistentItems": []
+      }
+    }
+  },
+  "expected": {
+    "goals": [
+      "BEHAVIOR_DIAGNOSIS"
+    ],
+    "diagnosticScenario": "REALTIME",
+    "resultCode": "DISCHARGE_CUTOFF_REACHED",
+    "certainty": "CONFIRMED",
+    "normality": "NORMAL"
+  },
+  "rationale": {
+    "decisiveEvidence": [
+      "given.history[0].points[0].values.essDischargeReason"
+    ],
+    "requiredConditions": [],
+    "excludedConditions": []
+  }
+}

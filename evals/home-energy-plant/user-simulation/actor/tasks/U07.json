@@ -1,0 +1,9 @@
+{
+  "task_id": "U07",
+  "title": "设备提醒",
+  "goal": "了解10月8日设备提醒的内容、影响以及现在是否恢复。",
+  "initial_known_information": "记得10月8日收到过光伏相关提醒，没有保存具体内容。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解事件发生与恢复情况以及与问题有关的影响。",
+  "max_user_turns": 8
+}

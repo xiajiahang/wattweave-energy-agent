@@ -1,0 +1,33 @@
+{
+  "dataset": "cases.v1.jsonl",
+  "manifest": "remaining-preflight.v1.jsonl",
+  "judge_prompt": "judge-v1.md",
+  "generator_root": "/path/to/wattweave-plant-data-generator",
+  "tool_service_root": "/path/to/wattweave-plant-tool-service",
+  "evaluation_date": "2026-09-27",
+  "case_ids": [
+    "core-0028",
+    "core-0029",
+    "core-0030",
+    "core-0031",
+    "core-0032",
+    "core-0033",
+    "core-0034",
+    "core-0037",
+    "core-0038",
+    "core-0040",
+    "core-0044",
+    "core-0045",
+    "core-0046",
+    "core-0047",
+    "core-0048",
+    "core-0049",
+    "core-0050",
+    "core-0051"
+  ],
+  "repeat_case_ids": [],
+  "concurrency": 2,
+  "agent_model": "gpt-6-sol",
+  "reasoning_effort": "low",
+  "judge_model": "MiniMax-M3"
+}

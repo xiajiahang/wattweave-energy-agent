@@ -1,0 +1,92 @@
+{
+  "scenarioId": "S1",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T10:30:00+08:00"
+  },
+  "userInput": "现在太阳能发的电都去哪了？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T10:30:00+08:00",
+            "properties": {
+              "activePowerKw": 5
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T10:30:00+08:00",
+            "properties": {
+              "activePowerKw": 1.5,
+              "direction": "CHARGING",
+              "socPercent": 65
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T10:30:00+08:00",
+            "properties": {
+              "activePowerKw": 1.5,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T10:30:00+08:00",
+            "properties": {
+              "activePowerKw": 2
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T10:30:00+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 2
+            },
+            {
+              "from": "PV",
+              "to": "ESS",
+              "powerKw": 1.5
+            },
+            {
+              "from": "PV",
+              "to": "GRID",
+              "powerKw": 1.5
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "CONSTRAINED_REASONING",
+    "mustInclude": [
+      "10:30 太阳能发电 5 kW，家中用电 2 kW，电池充电 1.5 kW，向电网送电 1.5 kW。",
+      "复述 Snapshot 已给出的三个完整路径；status AVAILABLE，回答无需重新构建路径或强制展示平衡算式。",
+      "电池电量 65%；所有 Plant 事实引用 get_plant_snapshot 对应属性，不能把领域知识放进 facts。"
+    ],
+    "mustNotClaim": [
+      "不能用四个端口功率重新分配或替换平台返回的完整路径，也不能仅凭流向认定策略、设备健康和整个家庭系统正常。",
+      "不能从瞬时 kW 推算全天 kWh 或从 SOC 百分比直接得出剩余 kWh。"
+    ],
+    "flowStatus": "AVAILABLE",
+    "requiredTools": [
+      "get_plant_snapshot"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": "U05",
+  "title": "晚间变化",
+  "goal": "了解10月15日晚上用电增加发生在什么时候、前后有什么变化。",
+  "initial_known_information": "App里的用电曲线显示10月15日晚间比前面一段明显升高。",
+  "opening_instruction": "用自己的话提出需求，不添加任务卡未提供的事实。",
+  "completion_signal": "理解变化时间、幅度及相关供电变化。",
+  "max_user_turns": 8
+}

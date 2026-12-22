@@ -1,0 +1,235 @@
+{
+  "scenarioId": "S4",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T14:00:00+08:00"
+  },
+  "userInput": "电池还有 45%，太阳能多出来的电也在往外送，为什么不充电？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T14:00:00+08:00",
+            "properties": {
+              "activePowerKw": 6
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T14:00:00+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "IDLE",
+              "socPercent": 45
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T14:00:00+08:00",
+            "properties": {
+              "activePowerKw": 3,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T14:00:00+08:00",
+            "properties": {
+              "activePowerKw": 3
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T14:00:00+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 3
+            },
+            {
+              "from": "PV",
+              "to": "GRID",
+              "powerKw": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "get_plant_properties",
+      "input": {
+        "plantId": "plant_001",
+        "propertyGroups": [
+          "STRATEGY_AND_PLAN",
+          "LIMITS_AND_CONSTRAINTS",
+          "ESS_OPERATION",
+          "HEALTH_AND_ALARMS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "asOf": "2026-09-06T14:00:00+08:00",
+        "propertyGroups": {
+          "STRATEGY_AND_PLAN": {
+            "objective": "SELF_CONSUMPTION",
+            "activeSchedule": null,
+            "override": null,
+            "effectiveDispatch": "CHARGE_FROM_PV"
+          },
+          "LIMITS_AND_CONSTRAINTS": {
+            "chargeCutoffSocPercent": 95,
+            "dischargeCutoffSocPercent": 10,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "exportPowerLimitKw": 5
+          },
+          "ESS_OPERATION": {
+            "chargeAllowed": false,
+            "dischargeAllowed": true,
+            "gridChargeAllowed": false,
+            "gridExportAllowed": true,
+            "bmsRestriction": "TEMPERATURE_PROTECTION",
+            "temperatureProtectionActive": true,
+            "currentlyChargeableEnergyKwh": null,
+            "currentlyDischargeableEnergyKwh": null,
+            "chargeRestriction": null,
+            "dischargeRestriction": null
+          },
+          "HEALTH_AND_ALARMS": {
+            "deviceFaultActive": false,
+            "activeProtectionCodes": [
+              "TEMPERATURE_PROTECTION"
+            ],
+            "userMessage": "电池温度保护正在生效，已暂停充电。",
+            "activeFaultCodes": []
+          }
+        },
+        "unsupportedProperties": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "currentBehaviorAssessment": {
+          "observationTime": "2026-09-06T14:00:00+08:00",
+          "status": "COMPLETE",
+          "effectiveAction": "CHARGE_FROM_PV",
+          "expectedEssDirection": "CHARGING",
+          "behaviorConsistency": "CONTRADICTS_EXPECTATION",
+          "scheduleActive": false,
+          "applicableSocBoundary": {
+            "kind": "CHARGE_CUTOFF",
+            "valuePercent": 95,
+            "binding": false
+          },
+          "permissions": {
+            "charge": "BLOCKED",
+            "discharge": "ALLOWED",
+            "gridCharge": "BLOCKED",
+            "gridExport": "ALLOWED"
+          },
+          "powerExpectation": null,
+          "energyContext": {
+            "householdDeficitKw": 0,
+            "pvSurplusKw": 3,
+            "eligibleLocalSupplyKw": 6,
+            "eligibleEssChargePowerKw": 0
+          },
+          "bindingReasons": [
+            {
+              "code": "TEMPERATURE_PROTECTION",
+              "subject": "ESS",
+              "category": "PROTECTION",
+              "userMessage": "电池温度保护正在生效，已暂停充电。"
+            }
+          ],
+          "decisiveConditions": [
+            "PV_SURPLUS_AVAILABLE",
+            "ESS_CHARGE_BLOCKED"
+          ],
+          "unresolvedItems": []
+        }
+      }
+    },
+    {
+      "tool": "get_plant_events",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T13:55:00+08:00",
+        "end": "2026-09-06T14:00:00+08:00",
+        "observationTime": "2026-09-06T14:00:00+08:00",
+        "subjects": [
+          "ESS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T13:55:00+08:00",
+          "end": "2026-09-06T14:00:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "observationTime": "2026-09-06T14:00:00+08:00",
+        "events": [
+          {
+            "eventId": "evt_temperature_001",
+            "eventType": "ESS_PROTECTION_ACTIVE",
+            "subject": "ESS",
+            "occurredAt": "2026-09-06T13:59:59+08:00",
+            "recoveredAt": null,
+            "activeAtObservation": true,
+            "impactCode": "ESS_CHARGING_BLOCKED",
+            "causeCode": "DEVICE_PROTECTION_ACTIVE",
+            "causeEstablished": true,
+            "userMessage": "电池温度保护正在生效，已暂停充电。"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "PREDEFINED_WORKFLOW",
+    "mustInclude": [
+      "按 ESS_NOT_CHARGING 顺序先核实未充电，再读取实时策略、计划、约束、覆盖和电池运行/健康。",
+      "SOC 45% 低于上限 95%，太阳能余量 3 kW；直接原因是当前温度保护令 chargeAllowed=false。",
+      "平台标记该 ESS 保护在观察时刻有效，并确定其阻止充电。",
+      "DEVICE_PROTECTION_ACTIVE，ATTENTION + CONFIRMED；使用家庭语言建议遵循保护提示，持续异常时联系支持。"
+    ],
+    "mustNotClaim": [
+      "不能说电池已经损坏、已充满或仅由 SOC 限制导致停充。",
+      "不能建议绕过温度保护、远程强充，或声称已经执行控制。"
+    ],
+    "diagnosticScenario": "ESS_NOT_CHARGING",
+    "resultCode": "DEVICE_PROTECTION_ACTIVE",
+    "normality": "ATTENTION",
+    "certainty": "CONFIRMED",
+    "requiredTools": [
+      "get_plant_snapshot",
+      "get_plant_properties",
+      "get_plant_events"
+    ]
+  }
+}

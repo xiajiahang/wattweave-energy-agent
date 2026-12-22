@@ -1,0 +1,229 @@
+{
+  "scenarioId": "S8",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T18:30:00+08:00"
+  },
+  "userInput": "电池刚停止放电，可还有 20% 电，为什么开始买电了？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:30:00+08:00",
+            "properties": {
+              "activePowerKw": 0
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:30:00+08:00",
+            "properties": {
+              "activePowerKw": 0,
+              "direction": "IDLE",
+              "socPercent": 20
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:30:00+08:00",
+            "properties": {
+              "activePowerKw": 2,
+              "direction": "IMPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T18:30:00+08:00",
+            "properties": {
+              "activePowerKw": 2
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T18:30:00+08:00",
+          "paths": [
+            {
+              "from": "GRID",
+              "to": "LOAD",
+              "powerKw": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "get_plant_properties",
+      "input": {
+        "plantId": "plant_001",
+        "propertyGroups": [
+          "STRATEGY_AND_PLAN",
+          "LIMITS_AND_CONSTRAINTS",
+          "ESS_OPERATION",
+          "HEALTH_AND_ALARMS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "asOf": "2026-09-06T18:30:00+08:00",
+        "propertyGroups": {
+          "STRATEGY_AND_PLAN": {
+            "objective": "SELF_CONSUMPTION",
+            "activeSchedule": null,
+            "override": null,
+            "effectiveDispatch": "DISCHARGE_TO_LOAD"
+          },
+          "LIMITS_AND_CONSTRAINTS": {
+            "chargeCutoffSocPercent": 95,
+            "dischargeCutoffSocPercent": 10,
+            "backupReserveSocPercent": 20,
+            "maximumChargePowerKw": 5,
+            "maximumDischargePowerKw": 5,
+            "exportPowerLimitKw": 5
+          },
+          "ESS_OPERATION": {
+            "chargeAllowed": true,
+            "dischargeAllowed": false,
+            "gridChargeAllowed": false,
+            "gridExportAllowed": true,
+            "bmsRestriction": null,
+            "temperatureProtectionActive": false,
+            "dischargeRestriction": "RESERVE_SOC_REACHED",
+            "currentlyChargeableEnergyKwh": null,
+            "currentlyDischargeableEnergyKwh": null,
+            "chargeRestriction": null
+          },
+          "HEALTH_AND_ALARMS": {
+            "deviceFaultActive": false,
+            "activeFaultCodes": [],
+            "activeProtectionCodes": [],
+            "userMessage": null
+          }
+        },
+        "unsupportedProperties": [],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        },
+        "currentBehaviorAssessment": {
+          "observationTime": "2026-09-06T18:30:00+08:00",
+          "status": "COMPLETE",
+          "effectiveAction": "NO_ACTION",
+          "expectedEssDirection": "IDLE",
+          "behaviorConsistency": "CONSISTENT",
+          "scheduleActive": false,
+          "applicableSocBoundary": {
+            "kind": "BACKUP_RESERVE",
+            "valuePercent": 20,
+            "binding": true
+          },
+          "permissions": {
+            "charge": "ALLOWED",
+            "discharge": "BLOCKED",
+            "gridCharge": "BLOCKED",
+            "gridExport": "ALLOWED"
+          },
+          "powerExpectation": null,
+          "energyContext": {
+            "householdDeficitKw": 2,
+            "pvSurplusKw": 0,
+            "eligibleLocalSupplyKw": 0,
+            "eligibleEssChargePowerKw": null
+          },
+          "bindingReasons": [
+            {
+              "code": "RESERVE_SOC_REACHED",
+              "subject": "ESS",
+              "category": "CONFIGURATION",
+              "userMessage": "电池已达到当前备用电量，日常放电暂停。"
+            }
+          ],
+          "decisiveConditions": [
+            "BACKUP_RESERVE_BINDING",
+            "GRID_SUPPLIES_LOAD"
+          ],
+          "unresolvedItems": []
+        }
+      }
+    },
+    {
+      "tool": "get_plant_events",
+      "input": {
+        "plantId": "plant_001",
+        "start": "2026-09-06T18:25:00+08:00",
+        "end": "2026-09-06T18:30:00+08:00",
+        "observationTime": "2026-09-06T18:30:00+08:00",
+        "subjects": [
+          "ESS"
+        ]
+      },
+      "output": {
+        "plantId": "plant_001",
+        "period": {
+          "start": "2026-09-06T18:25:00+08:00",
+          "end": "2026-09-06T18:30:00+08:00",
+          "timezone": "Asia/Shanghai",
+          "endExclusive": true
+        },
+        "observationTime": "2026-09-06T18:30:00+08:00",
+        "events": [
+          {
+            "eventId": "evt_reserve_001",
+            "eventType": "ESS_LIMIT_REACHED",
+            "subject": "ESS",
+            "occurredAt": "2026-09-06T18:30:00+08:00",
+            "recoveredAt": null,
+            "activeAtObservation": true,
+            "impactCode": "ESS_DISCHARGING_BLOCKED",
+            "causeCode": "RESERVE_SOC_REACHED",
+            "causeEstablished": true,
+            "userMessage": "电池已达到设置的备用电量，暂停放电以保留备电。"
+          }
+        ],
+        "quality": {
+          "status": "GOOD",
+          "completeness": 1,
+          "missingItems": [],
+          "staleItems": [],
+          "inconsistentItems": []
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "PREDEFINED_WORKFLOW",
+    "mustInclude": [
+      "电池电量 20% 等于当前设置的备用电量 20%，有效放电限制与观察时刻的 ESS 事件一致。",
+      "读取策略、计划、约束、覆盖、运行及健康证据，当前无故障；电网为家庭提供 2 kW。",
+      "RESERVE_SOC_REACHED，NORMAL + CONFIRMED；不是没电，而是保留应急备电的正常行为。",
+      "可建议在授权设置界面查看备用电量，解释备电保障与可日常使用电量的取舍；没有执行修改。"
+    ],
+    "mustNotClaim": [
+      "不能仅因电池还有 20% 且未放电就判断故障。",
+      "不能套用默认备用比例或把 20% 当成 20 kWh。",
+      "不能声称已降低备用电量或强制放电。"
+    ],
+    "diagnosticScenario": "ESS_NOT_DISCHARGING",
+    "resultCode": "RESERVE_SOC_REACHED",
+    "normality": "NORMAL",
+    "certainty": "CONFIRMED",
+    "requiredTools": [
+      "get_plant_snapshot",
+      "get_plant_properties",
+      "get_plant_events"
+    ]
+  }
+}

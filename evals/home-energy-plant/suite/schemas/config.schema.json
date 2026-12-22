@@ -1,0 +1,272 @@
+{
+  "$defs": {
+    "GatePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "requiredCaseIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requiredcaseids",
+          "type": "array"
+        },
+        "allowedBusinessFailures": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowedbusinessfailures",
+          "type": "array"
+        },
+        "maxNewBusinessFailures": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Maxnewbusinessfailures",
+          "type": "integer"
+        }
+      },
+      "title": "GatePolicy",
+      "type": "object"
+    },
+    "ModelConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "openai_compatible",
+          "default": "openai_compatible",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "baseUrl": {
+          "default": "http://127.0.0.1:8317/v1",
+          "title": "Baseurl",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "reasoningEffort": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoningeffort"
+        },
+        "maxTokens": {
+          "default": 8192,
+          "minimum": 1,
+          "title": "Maxtokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "dataset": {
+      "format": "path",
+      "title": "Dataset",
+      "type": "string"
+    },
+    "assets": {
+      "additionalProperties": {
+        "format": "path",
+        "type": "string"
+      },
+      "title": "Assets",
+      "type": "object"
+    },
+    "caseIds": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Caseids",
+      "type": "array"
+    },
+    "repetitions": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Repetitions",
+      "type": "object"
+    },
+    "concurrency": {
+      "default": 1,
+      "maximum": 2,
+      "minimum": 1,
+      "title": "Concurrency",
+      "type": "integer"
+    },
+    "turnTimeoutSeconds": {
+      "default": 120,
+      "exclusiveMinimum": 0,
+      "title": "Turntimeoutseconds",
+      "type": "number"
+    },
+    "environmentAttempts": {
+      "default": 1,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Environmentattempts",
+      "type": "integer"
+    },
+    "driver": {
+      "default": "live",
+      "enum": [
+        "live",
+        "scripted"
+      ],
+      "title": "Driver",
+      "type": "string"
+    },
+    "langsmithTracing": {
+      "default": true,
+      "title": "Langsmithtracing",
+      "type": "boolean"
+    },
+    "langsmithProject": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Langsmithproject"
+    },
+    "scriptRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scriptref"
+    },
+    "harnessMode": {
+      "default": "LIVE_MCP",
+      "enum": [
+        "ANSWER_ONLY",
+        "LIVE_MCP"
+      ],
+      "title": "Harnessmode",
+      "type": "string"
+    },
+    "systemPromptRef": {
+      "title": "Systempromptref",
+      "type": "string"
+    },
+    "skillsRef": {
+      "title": "Skillsref",
+      "type": "string"
+    },
+    "sharedRef": {
+      "title": "Sharedref",
+      "type": "string"
+    },
+    "toolServiceRoot": {
+      "anyOf": [
+        {
+          "format": "path",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Toolserviceroot"
+    },
+    "agent": {
+      "$ref": "#/$defs/ModelConfig"
+    },
+    "judge": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "judgeAttempts": {
+      "default": 2,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Judgeattempts",
+      "type": "integer"
+    },
+    "judgeTimeoutSeconds": {
+      "default": 120,
+      "exclusiveMinimum": 0,
+      "maximum": 600,
+      "title": "Judgetimeoutseconds",
+      "type": "number"
+    },
+    "judgeMaxInputChars": {
+      "default": 200000,
+      "minimum": 1000,
+      "title": "Judgemaxinputchars",
+      "type": "integer"
+    },
+    "gatePolicy": {
+      "$ref": "#/$defs/GatePolicy"
+    }
+  },
+  "required": [
+    "dataset",
+    "assets",
+    "caseIds",
+    "systemPromptRef",
+    "skillsRef",
+    "sharedRef",
+    "agent"
+  ],
+  "title": "SuiteConfig",
+  "type": "object"
+}

@@ -1,0 +1,92 @@
+{
+  "scenarioId": "S3",
+  "appContext": {
+    "plantId": "plant_001",
+    "plantName": "Home Plant",
+    "timezone": "Asia/Shanghai",
+    "locale": "zh-CN",
+    "authorized": true,
+    "now": "2026-09-06T12:15:00+08:00"
+  },
+  "userInput": "太阳能和电池都在供电，也在卖电，能说清每条线路各有多少吗？",
+  "toolResponses": [
+    {
+      "tool": "get_plant_snapshot",
+      "input": {
+        "plantId": "plant_001"
+      },
+      "output": {
+        "components": {
+          "pv": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T12:15:00+08:00",
+            "properties": {
+              "activePowerKw": 5
+            }
+          },
+          "ess": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T12:15:00+08:00",
+            "properties": {
+              "activePowerKw": 2,
+              "direction": "DISCHARGING",
+              "socPercent": 55
+            }
+          },
+          "grid": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T12:15:00+08:00",
+            "properties": {
+              "activePowerKw": 3,
+              "direction": "EXPORTING"
+            }
+          },
+          "load": {
+            "dataStatus": "FRESH",
+            "updatedAt": "2026-09-06T12:15:00+08:00",
+            "properties": {
+              "activePowerKw": 4
+            }
+          }
+        },
+        "energyFlow": {
+          "status": "AVAILABLE",
+          "updatedAt": "2026-09-06T12:15:00+08:00",
+          "paths": [
+            {
+              "from": "PV",
+              "to": "LOAD",
+              "powerKw": 4
+            },
+            {
+              "from": "PV",
+              "to": "GRID",
+              "powerKw": 1
+            },
+            {
+              "from": "ESS",
+              "to": "GRID",
+              "powerKw": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "executionMode": "DIRECT_LOOKUP",
+    "mustInclude": [
+      "太阳能向家庭供电 4 kW、向电网送电 1 kW，电池向电网送电 2 kW。",
+      "这些是 WATTWEAVE 当前 Snapshot 返回的完整 source-to-sink 路径。",
+      "采用平台已确认的完整路径，不根据各组功率重新拆分来源和去向。"
+    ],
+    "mustNotClaim": [
+      "不能因为同时存在多个来源和去向就声称路径无法确定。",
+      "不能根据端口总功率或假设的优先级覆盖平台返回的路径。"
+    ],
+    "flowStatus": "AVAILABLE",
+    "requiredTools": [
+      "get_plant_snapshot"
+    ]
+  }
+}

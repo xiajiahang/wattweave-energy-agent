@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "response-schema.json",
+  "title": "HomeEnergyPlantResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "outcome": { "const": "PREMISE_NOT_OBSERVED", "description": "Optional shared non-diagnostic exit when accepted evidence disproves the requested behavior; omit for ordinary answers." },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["KNOWLEDGE", "REALTIME_STATUS", "ENERGY_FLOW", "PERIOD_STATISTICS", "PERFORMANCE_ANALYSIS", "ECONOMIC_ANALYSIS", "STRATEGY_EXPLANATION", "DIAGNOSIS", "OPTIMIZATION_ADVICE", "CONTROL_REQUEST"] }
+    },
+    "plantId": { "type": ["string", "null"] },
+    "asOf": { "type": ["string", "null"], "format": "date-time" },
+    "summary": { "type": "string" },
+    "normality": { "type": "string", "enum": ["NORMAL", "ATTENTION", "ABNORMAL", "UNKNOWN"] },
+    "facts": { "type": "array", "items": { "$ref": "evidence-schema.json#/$defs/factEvidenceItem" } },
+    "derived": { "type": "array", "items": { "$ref": "evidence-schema.json#/$defs/derivedEvidenceItem" } },
+    "inferences": { "type": "array", "items": { "$ref": "evidence-schema.json#/$defs/inferredEvidenceItem" } },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "recommendedActions": { "type": "array", "items": { "type": "string" } },
+    "uiActions": {
+      "type": "array",
+      "maxItems": 1,
+      "description": "Optional semantic client actions. The App owns labels, routes, and execution.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "actionCode": { "type": "string", "enum": ["OPEN_SUPPORT"] }
+        },
+        "required": ["actionCode"]
+      }
+    }
+  },
+  "required": ["goals", "summary", "facts", "derived", "inferences", "unknowns", "recommendedActions"],
+  "allOf": [{
+    "if": { "required": ["outcome"] },
+    "then": {
+      "properties": {
+        "normality": { "const": "UNKNOWN" },
+        "inferences": { "maxItems": 0 },
+        "facts": { "minItems": 1 }
+      }
+    }
+  }]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "semantic-cases.json",
+  "assets": {
+    "environment": "environment.json",
+    "backup-gold": "backup-gold.json",
+    "prompt": "../../../../agents/home-energy-agent/system-prompt.md",
+    "skills": "../../../../skills",
+    "shared": "../../../../shared"
+  },
+  "caseIds": [
+    "reserve-semantic"
+  ],
+  "repetitions": {
+    "reserve-semantic": 3
+  },
+  "concurrency": 2,
+  "driver": "live",
+  "harnessMode": "ANSWER_ONLY",
+  "systemPromptRef": "prompt",
+  "skillsRef": "skills",
+  "sharedRef": "shared",
+  "agent": {
+    "model": "gpt-6.1-sol",
+    "baseUrl": "http://127.0.0.1:8317/v1",
+    "temperature": null,
+    "reasoningEffort": "low"
+  },
+  "turnTimeoutSeconds": 30,
+  "judge": {
+    "model": "MiniMax-M3",
+    "baseUrl": "https://api.minimax.cn/v1",
+    "temperature": 0,
+    "reasoningEffort": null
+  }
+}

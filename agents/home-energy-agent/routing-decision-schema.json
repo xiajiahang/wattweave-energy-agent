@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "routing-decision-schema.json",
+  "title": "HomeEnergyRoutingDecision",
+  "description": "Evaluation-only domain-status and user-goal classification.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "domainStatus": {
+      "enum": ["HOME_ENERGY", "OUT_OF_DOMAIN", "UNRESOLVED"]
+    },
+    "intent": {
+      "type": ["string", "null"],
+      "enum": [
+        "KNOWLEDGE",
+        "REALTIME_STATUS",
+        "ENERGY_FLOW",
+        "PERIOD_STATISTICS",
+        "PERFORMANCE_ANALYSIS",
+        "ECONOMIC_ANALYSIS",
+        "STRATEGY_EXPLANATION",
+        "DIAGNOSIS",
+        "OPTIMIZATION_ADVICE",
+        "CONTROL_REQUEST",
+        null
+      ]
+    },
+    "diagnosticScenario": {
+      "type": ["string", "null"],
+      "enum": [
+        "ESS_NOT_CHARGING",
+        "ESS_NOT_DISCHARGING",
+        "UNEXPECTED_GRID_IMPORT",
+        "UNEXPECTED_GRID_EXPORT",
+        "LOW_PV_GENERATION",
+        null
+      ]
+    }
+  },
+  "required": ["domainStatus", "intent", "diagnosticScenario"],
+  "allOf": [
+    {
+      "if": {"properties": {"domainStatus": {"const": "HOME_ENERGY"}}},
+      "then": {"properties": {"intent": {"type": "string"}}},
+      "else": {
+        "properties": {
+          "intent": {"const": null},
+          "diagnosticScenario": {"const": null}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"diagnosticScenario": {"type": "string"}}},
+      "then": {
+        "properties": {
+          "intent": {"const": "DIAGNOSIS"}
+        }
+      }
+    }
+  ]
+}

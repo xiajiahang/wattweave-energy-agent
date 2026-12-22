@@ -1,0 +1,7 @@
+{
+  "database_path": "/private/tmp/wattweave-d07-consistent-20261015.sqlite3",
+  "plant_id": "plant-eval-d07-consistent",
+  "clock": "2026-10-03T19:30:00+08:00",
+  "scenario_path": "./evals/home-energy-plant/langsmith-dataset-draft/fixtures/D07/consistent-v1/scenario.json.gz",
+  "scenario_sha256": "698eafd18b204e5b30502f8ce8c51edb70a784cba4f5fdc4395cf9b06850fd76"
+}

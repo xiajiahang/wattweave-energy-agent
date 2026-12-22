@@ -1,0 +1,41 @@
+{
+  "case_id": "S01",
+  "status": "deterministic_target_verified",
+  "llm_calls": 0,
+  "judge_calibration": "pending",
+  "target_module": "src/wattweave_energy_agent/evaluation/langsmith_s01.py",
+  "target_sha256": "1ad48a3a8ea585af0d0c8528d2235e0868734266e8b71180490837282e87e807",
+  "target_tests": {
+    "passed": 13,
+    "includes_real_fixed_clock_mcp": true,
+    "includes_native_sdk_offline_example_association": true,
+    "includes_judge_settings_tests": true
+  },
+  "ruff_src_tests": "passed",
+  "mypy_src": "passed",
+  "scoped_diff_check": "passed",
+  "full_suite": {
+    "passed": 503,
+    "failed": 2,
+    "skipped": 34,
+    "failures": [
+      "test_explicit_resume_only_appends_not_started_turns",
+      "test_all_project_documentation_local_links_resolve"
+    ],
+    "resume_test_isolated_rerun": "passed",
+    "known_broken_link": "docs/writing/demo/README.md -> video/.hyperframes/expanded-prompt.md"
+  },
+  "dependency_environment": "uv.lock frozen with current required langfuse added; lockfile not modified",
+  "dataset_status": "S01 execution_ready=true; other 46=false; schema draft-5",
+  "judge_connection_configuration": {
+    "model": "MiniMax-M3",
+    "base_url": "https://api.minimax.cn/v1",
+    "configuration_source": "JudgeSettings (.env / environment)",
+    "credentials_stored_in_report": false,
+    "initialized_without_invocation": true,
+    "provider_connectivity_tested": false
+  },
+  "evaluation_execution": "langsmith_platform_dataset_bindings",
+  "local_sdk_evaluators": [],
+  "platform_registration_record": "evals/home-energy-plant/langsmith-dataset-draft/platform/registration.json"
+}
