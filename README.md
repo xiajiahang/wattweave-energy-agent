@@ -1,9 +1,29 @@
 # WattWeave Energy Agent
 
-WattWeave 是基于 Deep Agents 的家庭能源对话助手，面向已经登录并绑定当前家庭 Plant 的终端用户。它使用全局执行约束、按需知识、分析/建议专项 Skill 和七个只读 Plant Tool，支持家庭能源知识、状态、能流、统计、分析、建议和五类确定性诊断。
+WattWeave 是基于 Deep Agents 的家庭能源对话助手，面向已经登录并绑定当前家庭 Plant 的终端用户。它能解释家庭用电和光伏发电情况，分析能量流向与费用变化，并结合五类确定性诊断给出建议。当前开源版提供七个只读 Plant 工具，可以查询电站配置，尚未开放配置写入。
 
 > [!IMPORTANT]
 > 当前项目处于开发与评估阶段。已实现 CLI/Python Agent、LIVE_MCP Adapter、确定性 Fixture Tool 链路及模拟 App 的 HTTP/SSE 聊天入口；真实用户身份授权与 IoT 云数据接入尚未完成。
+
+## 项目展示
+
+### 家庭能源流向
+
+白天，光伏发出的电去了哪里？入夜后，谁在给家庭供电？下面的模拟动画依次展示光伏供电、夜间电池放电和电网充电。
+
+[![光伏、电池、电网与家庭负载之间的能量流向](docs/media/energy-flow.gif)](https://xiajiahang-site.vercel.app/demos/home-energy/index.html)
+
+[切换场景查看交互演示](https://xiajiahang-site.vercel.app/demos/home-energy/index.html) · 房屋由 AI 生成，动画改编自 [Node-RED Energy Overview](https://github.com/pakerfeldt/node-red-dashboard-2-energy-overview)（[Apache-2.0](LICENSE)）。
+
+### 对话中的 UI 组件
+
+用户问“昨天电池电量怎么变化？”，助手用折线图展示充放电过程。追问“上周买电比前一周省钱吗？”，助手用分组柱状图逐日对比购电费用。悬停在图表上可以查看具体数值。
+
+<p align="center">
+  <a href="https://xiajiahang-site.vercel.app/demos/ui-tools/interaction.mp4"><img src="docs/media/interaction.gif" width="380" alt="聊天中生成电池电量折线图和两周购电费用对比柱状图"></a>
+</p>
+
+[播放完整视频（30 秒）](https://xiajiahang-site.vercel.app/demos/ui-tools/interaction.mp4) · [下载 MP4](docs/media/interaction.mp4) · [阅读项目设计文章](https://xiajiahang-site.vercel.app/projects/home-energy-agent/)
 
 ## 一条命令启动聊天
 
