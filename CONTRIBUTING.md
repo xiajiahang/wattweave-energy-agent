@@ -1,10 +1,12 @@
-# 参与 WattWeave 开发
+# Contributing to WattWeave
 
-从 [README](README.md) 的本地模拟聊天开始。模拟服务使用内存数据和固定回答，重启后会话清空。请仅绑定本机回环地址。无需填写模型密钥，也无需启动其他仓库。
+**English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-## 本地检查
+Start with the [local chat demo](README.md#quick-start). Mock mode uses scripted replies and stores sessions in memory until restart. Bind the service to localhost only. You do not need a model key or any other repositories.
 
-准备 Python 3.11 或更高版本、uv、Node.js、pnpm、ripgrep 和 jq。首次安装依赖、分词资源和浏览器需要联网或已有缓存。以下命令在仓库根目录执行。
+## Local checks
+
+Install Python 3.11 or later, uv, Node.js, pnpm, ripgrep, and jq. The first setup downloads dependencies, tokenizer data, and a browser unless already cached. Run these commands from the repository root.
 
 ```bash
 uv sync --frozen --extra dev
@@ -18,18 +20,18 @@ pnpm --dir frontend build
 pnpm --dir frontend test
 pnpm --dir frontend exec playwright install chromium
 pnpm --dir frontend e2e
-# Docker Compose v2，使用隔离的本地测试模型
+# Docker Compose v2 with an isolated local model stub
 bash tests/demo_smoke.sh
 ```
 
-聊天端到端测试会在 8002 和 5174 端口启动独立测试服务，并仅在该开发服务器开启执行详情。它覆盖发送、流式回复、历史会话和用量限制。图表与评测工作台使用独立配置。
+The chat end-to-end tests start dedicated services on ports 8002 and 5174. Only the test development server exposes execution details. The tests cover message submission, streaming, conversation history, and usage limits. Charts and the evaluation workbench have separate configurations.
 
-## 外部依赖
+## External dependencies
 
-- 未配置外部数据库、工具服务或数据生成器时，对应集成测试会跳过。
-- 历史遥测、探针记录与增量评测运行目录未随源码分发。缺失时相关证据检查会跳过，测试报告中可用 `-rs` 查看原因。示例数据不能证明线上质量。
-- 请勿直接运行会写入远程评测平台的脚本。先在自己的隔离环境配置数据集、权限、预算和凭据。不要将真实电站数据、身份信息、密钥或调用记录放入提交或问题报告。
+- Integration tests skip when their database, tool service, or data generator is unavailable.
+- Historical telemetry, probe records, and incremental evaluation runs are excluded from the repository. Use `pytest -rs` to see why evidence checks skipped. Sample data cannot establish production quality.
+- Before running scripts that write to remote evaluation platforms, configure datasets, permissions, budgets, and credentials in an isolated environment. Keep real site data, identities, credentials, and request logs out of commits and issue reports.
 
-## 提交前
+## Before submitting
 
-保持电站工具只读。修改接口或运行时行为时，补充确定性测试，并同步更新 [README](README.md) 和相关工具契约。报告问题时请附复现步骤、依赖版本、预期结果和脱敏后的实际结果。
+Keep site tools read-only. When changing interfaces or runtime behavior, add deterministic tests and update both README translations and relevant tool contracts. Include reproduction steps, dependency versions, expected results, and redacted actual results in bug reports.

@@ -1,16 +1,18 @@
 # WattWeave
 
-WattWeave 是基于 Deep Agents、LangGraph 和 MCP 构建的家庭能源助手。你可以在对话中查看光伏发电、家庭用电和电池充放电情况，用图表比较不同时间段的用电量与购电费用。
+**English** · [简体中文](README.zh-CN.md)
 
-## 项目展示
+WattWeave is a home energy assistant built with Deep Agents, LangGraph, and MCP. Ask how much electricity your solar panels generated, where that energy went, or when your battery charged and discharged. Compare electricity use and grid costs across days or weeks with interactive charts.
 
-![家庭能源流向](docs/media/energy-flow.gif)
+## Demo
 
-[<img src="docs/media/interaction.gif" width="380" alt="对话中的电池电量趋势和购电费用对比">](docs/media/interaction.mp4)
+![Home energy flows](docs/media/energy-flow.gif)
 
-## 快速开始
+[<img src="docs/media/interaction.gif" width="380" alt="Battery charge levels and weekly electricity costs in chat">](docs/media/interaction.mp4)
 
-安装 Docker 和 Docker Compose v2，运行以下命令。
+## Quick start
+
+Install Docker and Docker Compose v2, then run these commands.
 
 ```bash
 git clone https://github.com/xiajiahang/wattweave-energy-agent.git
@@ -18,11 +20,11 @@ cd wattweave-energy-agent
 docker compose up -d --build --wait
 ```
 
-打开 [本地聊天页面](http://127.0.0.1:8080/)。默认的 `mock` 模式无需密钥，使用固定回复演示聊天界面和流式输出。
+Open [WattWeave](http://127.0.0.1:8080/). The default `mock` mode streams scripted replies so you can try the chat interface without an API key.
 
-### 用自己的模型体验能源分析
+### Analyze energy data with your own model
 
-在仓库根目录的 `.env` 中填写支持工具调用的 OpenAI 兼容模型配置。
+Choose an OpenAI-compatible model that supports tool calling. Add these settings to `.env` in the repository root.
 
 ```dotenv
 WATTWEAVE_MODE=demo
@@ -31,18 +33,18 @@ OPENAI_BASE_URL=https://your-provider.example/v1
 LLM_API_KEY=your-api-key
 ```
 
-运行 `docker compose up -d --wait`，刷新聊天页面。此时 Agent 会调用你配置的模型，通过内置 MCP 服务查询模拟家庭电站的数据。模型调用可能产生费用。
+Run `docker compose up -d --wait` and refresh the page. The agent now uses your model to query simulated household data through the built-in MCP server. Your model provider may charge for these requests.
 
-可以先问「我家的光伏装机容量和电池容量分别是多少？」。示例电站的光伏装机容量为 **5 kW**，电池容量为 **10 kWh**。再问「昨天电池电量是怎么变化的？用折线图展示」，查看一天中的充放电过程。
+Try asking “What are my solar and battery capacities?” The demo home has **5 kW** of solar panels and **10 kWh** of battery storage. Then ask “Show me a line chart of yesterday’s battery charge level.”
 
-演示会话保存在内存中，服务重启后清空。运行 `docker compose down` 停止服务。
+Demo conversations stay in memory and reset when the service restarts. Run `docker compose down` to stop the service.
 
-## 工作原理
+## How it works
 
-- [主 Agent](src/wattweave_energy_agent/agent.py) 理解问题、调度工具，并将复杂分析委派给[分析子 Agent](skills/home-energy-analysis/SKILL.md)。
-- [MCP 工具](shared/home-energy/assets/tool-schemas.json) 提供电站概况、实时快照、配置、时序数据、事件、统计和诊断。当前公开版可查询配置，不能下发设备控制指令。
-- [聊天界面](frontend/) 接收流式回复，在对话中展示文字和交互式图表。
+- The [main agent](src/wattweave_energy_agent/agent.py) interprets questions, selects tools, and delegates complex analyses to a specialist using the [energy analysis skill](skills/home-energy-analysis/SKILL.md).
+- Seven [MCP tools](shared/home-energy/assets/tool-schemas.json) provide site details, current readings, configuration, time series, events, statistics, and diagnostics. The public version can read settings but cannot send device commands.
+- The [chat interface](frontend/) streams responses and displays interactive charts alongside the text.
 
-接入外部电站服务时，`production` 模式需要兼容上述工具契约的 MCP 服务、PostgreSQL 和 Redis。当前使用开发身份验证，请勿直接暴露到公网。
+To connect an external energy system in `production` mode, provide an MCP server that implements the tool contract, PostgreSQL, and Redis. The app uses development credentials. Keep it off the public internet.
 
-[开发与测试](CONTRIBUTING.md) · [Apache-2.0 许可证](LICENSE)
+[Development and testing](CONTRIBUTING.md) · [Apache-2.0 license](LICENSE)
